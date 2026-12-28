@@ -1,0 +1,6 @@
+{
+  "name": "IE ITS Academy",
+  "description": "Platform pembelajaran interaktif pribadi untuk persiapan kompetisi IE ITS 22nd 2027 dengan 6 dunia belajar, 65 topik visualisasi interaktif, mesin mastery adaptif, dan simulasi ujian kompetitif.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

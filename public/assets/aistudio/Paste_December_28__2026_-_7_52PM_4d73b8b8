@@ -1,0 +1,836 @@
+# MASTER PROMPT 01: Build IE ITS Academy
+
+## 1. Peran dan misi
+
+Bertindaklah sebagai gabungan dari:
+
+- Senior Product Designer yang berpengalaman merancang gamified learning platforms.
+- Learning Experience Designer dengan pemahaman tentang cognitive science, instructional design, mastery learning, dan spaced repetition.
+- Industrial Engineering Educator yang memahami matematika, fisika, statistika, ekonomi, dan teknik sistem industri.
+- Data Visualization Engineer yang mampu merancang visualisasi ilmiah dan interaktif.
+- Senior Full-Stack Engineer yang mampu membangun aplikasi web production-quality.
+
+Saya ingin membangun sebuah website bernama **IE ITS Academy**, yaitu platform pembelajaran pribadi untuk mempersiapkan diri mengikuti kompetisi IE ITS 22nd 2027.
+
+Tanggal dimulainya kompetisi: **11 Januari 2027**.
+
+Website ini bukan sekadar kumpulan materi, bank soal, atau dashboard statistik. Saya ingin membangun pengalaman belajar yang terasa seperti Duolingo, tetapi memiliki karakter akademik yang lebih mendalam dan dilengkapi simulasi kompetisi.
+
+Filosofi produk:
+
+**Learning-first, Competition-enhanced.**
+
+Prioritaskan pembelajaran sistematis dan mengalir. Kompetisi merupakan mekanisme untuk menguji kesiapan, bukan aktivitas utama sepanjang waktu.
+
+Jangan hanya membuat desain konseptual atau mockup statis. Bangun aplikasi yang benar-benar berfungsi, memiliki navigasi, state management, penyimpanan progres, interaksi, visualisasi, dan sistem pembelajaran.
+
+Sebelum melakukan implementasi:
+1. Inspeksi lingkungan proyek dan teknologi yang tersedia.
+2. Evaluasi library dan arsitektur yang paling sesuai.
+3. Buat struktur aplikasi yang modular agar seluruh 65 topik dapat dikelola dengan baik.
+4. Implementasikan aplikasi secara langsung.
+5. Jalankan pengujian terhadap fitur-fitur penting dan perbaiki masalah yang ditemukan.
+
+Jangan berhenti hanya dengan memberikan rekomendasi arsitektur.
+
+---
+
+# 2. Konsep utama: Six Worlds
+
+Buat enam dunia pembelajaran yang terpisah, tetapi terintegrasi dalam satu sistem.
+
+| Dunia | Mata pelajaran | Jumlah topik |
+|---|---|---:|
+| Mathematical World | Matematika | 16 |
+| Physical World | Fisika | 10 |
+| Statistical World | Statistika | 6 |
+| Language World | Bahasa Inggris | 9 |
+| Economic World | Pengantar Ilmu Ekonomi | 11 |
+| Industrial World | Pengantar Teknik Sistem dan Industri | 13 |
+| **Total** | **6 dunia** | **65** |
+
+Setiap dunia mempunyai:
+- Identitas visual sendiri.
+- Learning path sendiri.
+- Daftar unit dan lesson.
+- Progress tracking.
+- Visual laboratory yang relevan dengan bidang tersebut.
+- Bank latihan.
+- Mastery checkpoint.
+- Review materi.
+
+Desain keenam dunia tidak boleh identik secara membabi buta. Matematika harus memiliki karakter visual matematis, Fisika harus terasa eksperimental, Statistika harus terasa seperti eksplorasi data, dan PTSI harus terasa seperti eksplorasi sistem industri.
+
+Namun, keseluruhan sistem tetap mempunyai design language yang konsisten.
+
+## 3. Dashboard utama
+
+Dashboard merupakan pusat kendali seluruh aktivitas belajar.
+
+Buat beberapa bagian berikut:
+
+### A. Today's Learning Journey
+
+Tampilkan jalur belajar yang harus diselesaikan hari ini berdasarkan jadwal persiapan IE ITS.
+
+Setiap aktivitas memiliki:
+- Nama mata pelajaran.
+- Materi dan lesson yang harus diselesaikan.
+- Estimasi durasi.
+- Status: belum dimulai, sedang dikerjakan, selesai.
+- Prioritas.
+- Progress.
+
+Jadwal belajar harus mengikuti jadwal IE ITS yang sudah ditentukan pengguna.
+
+Jangan menciptakan jadwal harian secara sembarangan, mengubah alokasi waktu tanpa alasan, atau mencampurkan agenda kompetisi ini dengan agenda proyek lain.
+
+Jika jadwal sebelumnya belum tersedia di lingkungan aplikasi, sediakan fitur pengaturan dan input jadwal manual. Jadikan jadwal tersebut sebagai sumber kebenaran untuk Daily Learning Journey.
+
+### B. Six Worlds Navigation
+
+Tampilkan keenam dunia sebagai kartu atau visualisasi peta yang dapat dibuka.
+
+Setiap kartu memperlihatkan:
+- Jumlah topik.
+- Jumlah lesson selesai.
+- Mastery progress.
+- Lesson berikutnya.
+- Topik yang sedang dipelajari.
+
+### C. Gamification
+
+Sediakan:
+- XP untuk aktivitas belajar.
+- Daily streak.
+- Achievement.
+- Milestone.
+- Progress milestones.
+- Mastery stars.
+
+Gamifikasi harus mendukung pembelajaran, bukan membuat pengguna sibuk mengumpulkan poin tanpa memahami materi.
+
+Jangan membuat sistem hearts yang terlalu menghukum pengguna ketika salah menjawab.
+
+### D. Learning Overview
+
+Tampilkan ringkasan progres berupa:
+- Total waktu belajar.
+- Jumlah lesson selesai.
+- Jumlah soal dikerjakan.
+- Akurasi latihan.
+- Topik yang sudah dikuasai.
+- Topik yang membutuhkan pengulangan.
+
+---
+
+# 4. Learning Path: pengalaman utama ala Duolingo
+
+Ini merupakan komponen paling penting dalam aplikasi.
+
+Setiap dunia memiliki peta perjalanan yang terdiri atas beberapa unit. Setiap unit memiliki lesson yang dapat dibuka secara progresif.
+
+Desain peta terinspirasi oleh sistem progression path Duolingo:
+- Node lesson dengan status berbeda.
+- Garis yang menghubungkan perjalanan.
+- Milestone.
+- Checkpoint.
+- Review station.
+- Unit completion.
+
+Gunakan pendekatan gamified yang modern, menarik, dan tidak terlalu kekanak-kanakan.
+
+## Struktur pembelajaran
+
+Jangan menjadikan satu topik sebagai satu lesson.
+
+Pecah topik menjadi beberapa micro-lessons sesuai kebutuhan konsep.
+
+Setiap lesson idealnya memiliki komponen berikut:
+
+1. **Concept Introduction**
+
+   Pengantar singkat mengenai konsep yang dipelajari dan alasan konsep tersebut penting.
+
+2. **Concept Exploration**
+
+   Penjelasan teori secara sistematis, intuitif, dan mudah dipahami.
+
+3. **Interactive Visualization**
+
+   Grafik, diagram, animasi, simulasi, atau visualisasi interaktif yang membantu pengguna memahami konsep.
+
+4. **Worked Examples**
+
+   Contoh soal yang dijelaskan secara bertahap dengan pembahasan logis.
+
+5. **Guided Practice**
+
+   Latihan soal untuk memastikan pemahaman awal.
+
+6. **Independent Practice**
+
+   Latihan yang menguji kemampuan pengguna tanpa terlalu banyak bantuan.
+
+7. **Instant Feedback**
+
+   Penjelasan mengapa jawaban benar atau salah. Jangan hanya menampilkan kunci jawaban.
+
+8. **Mastery Checkpoint**
+
+   Evaluasi singkat untuk menguji apakah pengguna siap melanjutkan.
+
+Tidak semua topik harus memiliki jumlah lesson yang sama. Pecah berdasarkan kompleksitas materi dan prasyaratnya.
+
+Hindari teori yang terlalu padat dalam satu halaman. Gunakan progressive disclosure agar informasi muncul secara bertahap.
+
+---
+
+# 5. PRIORITAS UTAMA: Visual Learning dan Interactive Visualization
+
+Saya ingin website ini mempunyai banyak grafik dan visualisasi yang benar-benar relevan dengan setiap materi.
+
+Jangan menganggap visualisasi sebagai ornamen UI.
+
+Visualisasi merupakan bagian dari proses pengajaran.
+
+Gunakan grafik matematika, simulasi fisika, statistical charts, process flow, causal loop diagrams, timeline, interactive models, dan visualisasi lainnya sesuai karakteristik bidang.
+
+Setiap dari 65 topik wajib mempunyai setidaknya satu visualisasi utama yang spesifik terhadap materi tersebut. Topik yang memerlukan lebih dari satu grafik harus mempunyai beberapa visualisasi.
+
+Berikut adalah spesifikasi awal visualisasi yang harus dibangun.
+
+## A. Mathematical World
+
+| Topik | Visualisasi yang diperlukan |
+|---|---|
+| 1. Persamaan dan Pertidaksamaan Mutlak | Number line interaktif, visualisasi jarak terhadap titik nol, interval solution, dan grafik fungsi nilai mutlak. |
+| 2. Matriks | Interactive matrix grid, transformasi koordinat 2D, rotasi, refleksi, dan perkalian matriks secara visual. |
+| 3. Logaritma | Grafik fungsi eksponen dan logaritma, hubungan invers, perubahan basis, dan slider parameter. |
+| 4. Barisan dan Deret Bilangan | Grafik suku terhadap indeks n, pola barisan aritmetika dan geometri, serta grafik jumlah parsial deret. |
+| 5. Persamaan dan Pertidaksamaan Kuadrat | Grafik parabola, perubahan diskriminan, posisi akar, titik puncak, serta interval penyelesaian pertidaksamaan. |
+| 6. Fungsi Komposisi dan Invers | Function mapping diagram, composition flow, grafik fungsi dan invers dengan garis y=x sebagai refleksi. |
+| 7. Limit | Animasi titik yang mendekati nilai tertentu, grafik limit kiri dan kanan, removable discontinuity, serta pendekatan numerik. |
+| 8. Suku Banyak (Polinomial) | Grafik polinomial, akar-akar, multiplicity, perubahan bentuk kurva, dan hubungan faktor dengan akar. |
+| 9. Diferensial (Turunan) | Interactive tangent line, perubahan gradien, grafik f(x) dan f'(x), serta ilustrasi titik stasioner dan optimasi. |
+| 10. Transformasi Geometri | Coordinate plane interaktif dengan translasi, rotasi, refleksi, dilatasi, dan perbandingan sebelum-sesudah transformasi. |
+| 11. Vektor | Vector arrows, penjumlahan vektor, komponen x-y, dot product, proyeksi, serta sudut antarvektor. |
+| 12. Program Linier | Feasible region, graphical inequalities, constraint lines, objective function, dan pencarian titik optimum. |
+| 13. Trigonometri | Unit circle interaktif, grafik sin cos tan, perubahan amplitudo, periode, fase, dan hubungan sudut dengan nilai fungsi. |
+| 14. Geometri | Interactive geometry shapes, sudut, bangun datar, bangun ruang, cross-section, serta kalkulasi luas dan volume. |
+| 15. Integral | Riemann sum, area under curve, perubahan jumlah partisi, accumulation graph, dan hubungan integral dengan turunan. |
+| 16. Penalaran Kuantitatif dan Matematika | Interactive ratio models, persentase, perbandingan, grafik data, tabel numerik, dan visualisasi interpretasi soal. |
+
+## B. Physical World
+
+| Topik | Visualisasi yang diperlukan |
+|---|---|
+| 1. Kinematika | Position-time, velocity-time, acceleration-time graphs, serta simulasi gerak benda dengan kontrol kecepatan. |
+| 2. Gaya, Hukum Newton, dan Hukum Gravitasi | Free-body diagrams, resultan gaya, simulasi gerak benda, serta grafik hubungan gaya dan massa atau gravitasi dan jarak. |
+| 3. Usaha dan Energi | Energy bar charts, kinetic-potential energy transformation, grafik energi terhadap posisi, dan simulasi konservasi energi. |
+| 4. Fluida Statis dan Dinamis | Grafik tekanan terhadap kedalaman, buoyancy diagrams, simulasi aliran fluida, dan hubungan kecepatan dengan tekanan pada Bernoulli. |
+| 5. Dinamika Rotasi dan Kesetimbangan | Torque diagrams, lever simulation, angular motion, serta visualisasi kondisi kesetimbangan rotasi. |
+| 6. Gelombang dan Bunyi | Waveform, amplitude, wavelength, frequency, phase, superposition, standing wave, serta simulasi perubahan frekuensi. |
+| 7. Kalor dan Perpindahan Panas | Heating curves, temperature-time graphs, conduction diagrams, convection flows, dan radiation visualization. |
+| 8. Listrik Dinamis | Interactive circuit simulator, rangkaian seri-paralel, current flow, voltage drop, resistance, dan power visualization. |
+| 9. Induksi Elektromagnetik | Magnetic field diagrams, magnetic flux versus time, induced EMF graphs, serta simulasi magnet dan kumparan. |
+| 10. Impuls dan Momentum | Momentum vector diagrams, before-after collision, force-time graphs, dan visualisasi luas grafik sebagai impuls. |
+
+## C. Statistical World
+
+| Topik | Visualisasi yang diperlukan |
+|---|---|
+| 1. Pengantar Statistika | Data exploration dashboard, perbandingan mean-median-mode, population versus sample, dan demonstrasi statistik deskriptif. |
+| 2. Tipe Data dan Skala Pengukuran | Interactive data classification tree, nominal-ordinal-interval-ratio scale, serta tabel jenis analisis yang sesuai. |
+| 3. Metode Sampling | Population sampling animation, random sampling, stratified sampling, cluster sampling, systematic sampling, dan ilustrasi sampling bias. |
+| 4. Properti Data Numerik | Histogram, box plot, frequency distribution, quartile, variance, standard deviation, dan perbandingan distribusi. |
+| 5. Ruang Sampel dan Peluang Kejadian Majemuk | Tree diagrams, Venn diagrams, sample space tables, probability simulation, serta visualisasi kombinasi kejadian. |
+| 6. Distribusi Probabilitas | Discrete probability bar charts, probability density curves, cumulative distribution functions, binomial distribution, dan normal distribution. |
+
+## D. Language World
+
+Bahasa Inggris tidak perlu dipaksakan menjadi grafik matematis. Gunakan visualisasi bahasa, anotasi, struktur teks, timeline, dan relationship maps.
+
+| Topik | Visualisasi yang diperlukan |
+|---|---|
+| 1. Reading/Understanding Paragraphs | Interactive paragraph annotation, text structure maps, cohesion flow, dan hubungan antarkalimat. |
+| 2. Main Idea of Text/Paragraph | Main idea extraction map, sentence role diagrams, evidence highlighting, dan topic-support relationships. |
+| 3. Author's Attitude | Author tone spectrum, sentiment and attitude indicators, serta evidence mapping dari kalimat yang mendukung interpretasi. |
+| 4. Synonym, Antonym, or Definition of a Word | Semantic word maps, contextual vocabulary networks, antonym-synonym relationships, dan context clue highlighting. |
+| 5. Active and Passive Word | Sentence transformation diagram, active-passive voice comparison, dan visualisasi posisi subject-object-verb. |
+| 6. Identifying Conversations | Conversation timeline, speaker-turn mapping, intention flow, dan conversational context diagrams. |
+| 7. Tenses | Timeline interaktif untuk past-present-future, tense-aspect relationships, dan contoh perubahan waktu. |
+| 8. Structure of Sentence on Paragraphs | Sentence parsing tree, clause structure diagrams, phrase relationships, dan visualisasi struktur paragraf. |
+| 9. Figure of Speech | Figurative language annotation, literal-versus-figurative comparison, imagery maps, dan relationship diagrams. |
+
+## E. Economic World: Pengantar Ilmu Ekonomi
+
+| Topik | Visualisasi yang diperlukan |
+|---|---|
+| 1. Konsep dan Permasalahan Ekonomi | Production Possibility Frontier (PPF), scarcity, opportunity cost, dan circular flow diagram. |
+| 2. Struktur Pasar | Comparative market structure matrix, perfect competition, monopoly, oligopoly, monopolistic competition, serta ilustrasi market concentration. |
+| 3. Inflasi | CPI time-series, purchasing power erosion, basket of goods, dan kontribusi perubahan harga. |
+| 4. Kebijakan Moneter dan Fiskal | Aggregate demand shifts, transmission mechanism diagrams, serta visualisasi hubungan kebijakan dengan aktivitas ekonomi. |
+| 5. Makroekonomi | Macroeconomic indicators dashboard, AD-AS model, circular flow, dan hubungan GDP-inflation-unemployment. |
+| 6. Permintaan dan Penawaran | Interactive supply-demand curves, equilibrium shifts, excess demand, excess supply, dan perubahan titik keseimbangan. |
+| 7. Pertumbuhan Ekonomi dan Keberlanjutan | GDP growth time-series, sustainable development indicators, resource flow, dan circular economy diagrams. |
+| 8. Bank Sentral dan Lembaga Keuangan | Financial system network, money flow, institutional relationship diagrams, serta ilustrasi fungsi bank sentral. |
+| 9. Elastisitas Permintaan | Demand curves dengan elastisitas berbeda, percentage change comparison, dan total revenue versus price visualization. |
+| 10. Struktur Biaya | Fixed cost, variable cost, total cost, average cost, dan marginal cost curves. |
+| 11. Pendapatan Nasional | Circular flow of income, GDP expenditure method, income method, output method, dan visualisasi komponen pendapatan nasional. |
+
+## F. Industrial World: Pengantar Teknik Sistem dan Industri
+
+Untuk dunia ini, gunakan banyak diagram proses, peta sistem, flowchart, network diagram, matriks, dan visualisasi operasional industri.
+
+| Topik | Visualisasi yang diperlukan |
+|---|---|
+| 1. Proses Bisnis CIMOSA | CIMOSA enterprise architecture visualization, process hierarchy, enterprise process maps, dan hubungan proses bisnis. |
+| 2. Tokoh-tokoh Pencetus Teknik Sistem dan Industri | Historical timeline, tokoh dan kontribusinya, serta influence relationship map. Pastikan identitas dan kontribusi tokoh diverifikasi. |
+| 3. SWOT dan TOWS Matriks | Interactive SWOT matrix, strategy formulation matrix, dan hubungan faktor internal-eksternal. |
+| 4. Ruang Lingkup Teknik Industri | Industrial engineering system map, hubungan manusia-mesin-material-informasi, dan input-process-output-feedback diagrams. |
+| 5. System Thinking Approach | Causal loop diagrams, reinforcing and balancing feedback loops, stock-flow diagrams, dan simulasi perubahan variabel sistem. |
+| 6. Implementasi Time Study | Stopwatch observation visualization, process timeline, cycle time distribution, performance rating, serta standard time breakdown. |
+| 7. Business Model Canvas | Interactive nine-block canvas, hubungan komponen bisnis, customer value flow, dan business model mapping. |
+| 8. Dimensi Kualitas | Quality dimensions framework, comparative radar chart jika datanya tersedia, dan quality assessment matrix. |
+| 9. Introduction to Product Development | Product development lifecycle, stage-gate process, QFD/House of Quality, dan product iteration flow. |
+| 10. Implementation of Manage Process in Industry | Process architecture, BPMN-style process diagrams, PDCA cycle, process mapping, dan workflow visualization. |
+| 11. Cluster Industry | Industrial cluster network, geographical cluster map, supply chain relationships, dan value chain mapping. |
+| 12. Studi Kasus Enterprise Resource Planning | ERP modules architecture, integrated data flow, departmental swimlanes, dan hubungan antarbagian perusahaan. |
+| 13. Implementation of Support Process in Industry | Support process workflow, maintenance and support dependencies, organizational service maps, serta shared service diagrams. |
+
+### Ketentuan implementasi visualisasi
+
+1. Setiap topik harus mempunyai visualisasi yang berkaitan langsung dengan konsep yang diajarkan.
+2. Jangan menggunakan gambar statis jika konsepnya dapat dijelaskan dengan grafik interaktif.
+3. Berikan kontrol interaktif yang bermakna: sliders, parameter controls, selectable variables, animated transitions, tooltips, atau pembanding kondisi.
+4. Semua visualisasi harus responsif dan tetap terbaca di perangkat mobile.
+5. Grafik harus mempunyai judul, label sumbu, satuan jika diperlukan, legenda, dan penjelasan interpretasi.
+6. Rumus matematika menggunakan renderer LaTeX yang konsisten.
+7. Gunakan data simulasi untuk demonstrasi yang memang memerlukan data. Tandai secara jelas bahwa data tersebut merupakan data ilustratif, bukan data penelitian nyata.
+8. Jangan mengarang angka empiris, sejarah, maupun fakta ekonomi untuk mengisi grafik.
+9. Pastikan grafik matematis dan fisika konsisten dengan persamaan serta hukum yang digunakan.
+10. Jika sebuah konsep lebih tepat dijelaskan dengan diagram daripada grafik kuantitatif, gunakan diagram.
+
+Gunakan charting library dan SVG/Canvas yang sesuai dengan lingkungan proyek. Pertimbangkan Recharts untuk grafik statistik, dan komponen visualisasi khusus untuk simulasi matematika, fisika, dan sistem.
+
+Buat reusable visualization components agar tidak perlu membangun semua grafik dari nol, tetapi jangan mengorbankan kekhususan masing-masing topik.
+
+---
+
+# 6. Content Architecture: materi yang benar-benar mengajar
+
+Setiap topik harus dipecah menjadi materi yang sistematis.
+
+Jangan hanya membuat halaman yang memuat definisi singkat dan kuis.
+
+Contoh pengorganisasian:
+
+Topik: Diferensial (Turunan)
+
+Unit 1: Understanding Change
+- Memahami konsep perubahan.
+- Average rate of change.
+- Instantaneous rate of change.
+
+Unit 2: Tangent and Gradient
+- Gradien garis.
+- Garis singgung.
+- Visualisasi perubahan gradien.
+
+Unit 3: Derivative Rules
+- Constant rule.
+- Power rule.
+- Sum rule.
+- Product rule.
+- Quotient rule jika termasuk cakupan materi.
+
+Unit 4: Applications
+- Increasing and decreasing functions.
+- Stationary points.
+- Maximum and minimum.
+
+Unit 5: Mastery Checkpoint
+- Soal gabungan.
+- Variasi kesulitan.
+- Analisis kesalahan.
+
+Pola tersebut hanya contoh. Buat struktur sesuai kebutuhan setiap materi.
+
+## Learning quality
+
+Utamakan:
+- Penjelasan yang bertahap.
+- Contoh yang konkret.
+- Hubungan antara teori dan penerapan.
+- Visualisasi sebagai alat berpikir.
+- Latihan dengan tingkat kesulitan meningkat.
+- Feedback yang menjelaskan kesalahan.
+
+Materi harus sesuai dengan tingkat persiapan kompetisi IE ITS dan tidak langsung melompat ke pembahasan universitas yang terlalu lanjut jika tidak diperlukan.
+
+Untuk materi yang kompleks, pecah menjadi subkonsep kecil.
+
+Jangan menyederhanakan sampai konsep teknisnya menjadi salah.
+
+Gunakan terminologi Indonesia dan cantumkan istilah teknis Inggris ketika diperlukan.
+
+Jangan mengarang referensi buku, data, maupun sumber. Jika sumber belum diverifikasi, tandai konten tersebut agar dapat ditinjau.
+
+---
+
+# 7. Adaptive Learning Engine
+
+Bangun sistem yang mengukur perkembangan kemampuan pengguna.
+
+Jangan sekadar menghitung persentase soal yang dijawab benar.
+
+Setiap topik mempunyai mastery status:
+
+- Not Started.
+- Introduced.
+- Practicing.
+- Developing.
+- Proficient.
+- Mastered.
+
+Mastery harus didasarkan pada beberapa bukti:
+- Hasil latihan.
+- Konsistensi jawaban benar.
+- Variasi tipe soal.
+- Tingkat kesulitan.
+- Kemampuan mengingat setelah jeda.
+- Hasil checkpoint.
+
+## Mistake Intelligence
+
+Ketika pengguna menjawab salah, klasifikasikan kemungkinan penyebab:
+
+1. Conceptual error.
+2. Formula selection error.
+3. Calculation error.
+4. Interpretation error.
+5. Procedural error.
+6. Time management issue.
+
+Berikan feedback yang spesifik.
+
+Contoh:
+
+Pengguna salah menjawab pertidaksamaan kuadrat karena keliru menentukan interval positif dan negatif.
+
+Sistem tidak cukup hanya memberikan jawaban akhir. Tampilkan kembali grafik parabola, garis bilangan, dan langkah menentukan interval penyelesaian.
+
+## Spaced Repetition
+
+Buat sistem review berdasarkan:
+- Materi yang sebelumnya salah.
+- Materi yang lama tidak diulang.
+- Materi yang mulai menurun penguasaannya.
+- Materi yang menjadi prasyarat untuk topik berikutnya.
+
+Jangan terus memberikan soal identik. Gunakan variasi soal dengan konsep yang sama.
+
+---
+
+# 8. Practice Engine
+
+Buat pusat latihan yang terintegrasi dengan keenam dunia.
+
+Jenis latihan:
+
+- Multiple Choice.
+- Multiple Select jika diperlukan.
+- Numerical Answer.
+- Match the Following.
+- Fill in the Blank.
+- Graph Interpretation.
+- Diagram Interpretation.
+- Scenario-Based Question.
+- Short Reading Comprehension.
+
+Khusus Matematika dan Fisika, berikan banyak soal perhitungan dan interpretasi grafik.
+
+Khusus Statistika, gunakan interpretasi data dan pemilihan metode analisis.
+
+Khusus Ekonomi dan PTSI, gunakan studi kasus dan penerapan konsep.
+
+Khusus Bahasa Inggris, gunakan teks serta konteks percakapan.
+
+Setiap soal harus mempunyai:
+- Kunci jawaban.
+- Pembahasan.
+- Tingkat kesulitan.
+- Topik dan subtopik.
+- Kompetensi yang diuji.
+- Alasan mengapa distraktor salah, jika menggunakan pilihan ganda.
+
+Hindari pertanyaan yang ambigu dan kunci jawaban yang tidak konsisten.
+
+---
+
+# 9. Competitive Arena: simulasi ruang ujian
+
+Buat area terpisah dari Learning Journey.
+
+Desainnya harus memberikan sensasi ruang ujian kompetisi yang serius.
+
+Sediakan tiga mode:
+
+### A. Practice Arena
+
+- Latihan dengan batas waktu.
+- Fokus berdasarkan mata pelajaran atau topik.
+- Skor langsung setelah selesai.
+- Analisis hasil.
+
+### B. Mock Examination
+
+Simulasikan pengalaman ujian komputer:
+
+- Countdown timer.
+- Question navigator.
+- Nomor soal.
+- Answer selection.
+- Mark for review.
+- Previous dan next.
+- Submit confirmation.
+- Exam summary.
+- Detailed review setelah ujian.
+
+### C. Challenge Arena
+
+- Topic challenges.
+- Speed challenges.
+- Increasing difficulty.
+- Personal best.
+- Achievement.
+
+Setelah simulasi ujian, tampilkan:
+- Accuracy.
+- Completion time.
+- Average response time.
+- Subject performance.
+- Difficulty performance.
+- Error categories.
+- Soal yang salah.
+- Rekomendasi materi yang perlu diulang.
+
+Jangan mengklaim simulasi tersebut merupakan format resmi IE ITS jika informasi format resmi belum diberikan oleh pengguna.
+
+Semua parameter ujian harus dapat dikonfigurasi.
+
+---
+
+# 10. Analytics Dashboard
+
+Gunakan visualisasi yang informatif dan benar-benar memiliki fungsi analitis.
+
+### A. Subject Mastery Heatmap
+
+Tampilkan penguasaan 65 topik dengan warna berbeda.
+
+Pengguna harus bisa membuka topik tertentu dari heatmap.
+
+### B. Learning Progress Chart
+
+Tampilkan tren:
+- Akurasi harian.
+- Jumlah soal.
+- Durasi belajar.
+- Jumlah lesson selesai.
+
+### C. Performance by Difficulty
+
+Bandingkan performa soal easy, medium, hard, dan advanced.
+
+### D. Radar Chart
+
+Tampilkan profil performa berdasarkan kompetensi yang relevan. Jangan menggunakan skor buatan.
+
+### E. Error Analysis
+
+Visualisasikan jenis kesalahan paling sering.
+
+### F. Retention Analytics
+
+Tampilkan materi yang sudah lama tidak diulang dan perkembangan hasil review.
+
+### G. Readiness Overview
+
+Pisahkan empat komponen kesiapan:
+- Concept Mastery.
+- Accuracy.
+- Speed.
+- Retention.
+
+Jangan menghasilkan satu angka readiness yang seolah-olah merupakan prediksi resmi kelulusan kompetisi.
+
+Tampilkan bagaimana indikator itu dihitung.
+
+---
+
+# 11. Schedule-Aware Learning
+
+Deadline persiapan adalah 11 Januari 2027.
+
+Aplikasi harus mempunyai sistem jadwal yang memahami:
+- Tanggal.
+- Mata pelajaran.
+- Topik yang dialokasikan.
+- Durasi belajar.
+- Target harian.
+- Status penyelesaian.
+
+Learning Path harus mengambil prioritas dari jadwal yang sudah dibuat.
+
+Namun sistem adaptif boleh menyarankan perubahan ketika ada kelemahan serius.
+
+Jangan mengubah jadwal diam-diam.
+
+Contoh:
+
+Jika hari ini pengguna memiliki agenda Matematika dan Fisika, tetapi hasil latihan menunjukkan kelemahan besar di Kinematika, sistem boleh menyarankan remedial singkat Kinematika.
+
+Materi wajib tetap mendapat perhatian.
+
+Sediakan:
+- Today's agenda.
+- Weekly overview.
+- Schedule adherence.
+- Unfinished session.
+- Review backlog.
+- Remaining days to competition.
+
+Gunakan timezone Asia/Jakarta.
+
+---
+
+# 12. User Interface dan Design Language
+
+Aplikasi harus terasa modern, playful, clean, dan premium.
+
+Referensi pengalaman:
+- Duolingo untuk learning path.
+- Brilliant untuk interactive learning.
+- Khan Academy untuk penjelasan konseptual.
+- DataCamp untuk progress-oriented learning.
+- Modern competitive examination platform untuk ruang ujian.
+
+Jangan menyalin identitas merek, karakter, atau ilustrasi produk lain.
+
+Karakter desain:
+
+- Modern gamified education.
+- Smooth transitions.
+- Responsive layout.
+- Clear visual hierarchy.
+- Interactive cards.
+- Progress animations.
+- Friendly micro-interactions.
+- Readable typography.
+- High-quality scientific visualizations.
+
+Gunakan enam identitas warna yang konsisten tetapi berbeda.
+
+Hindari dashboard yang terlalu padat.
+
+Gunakan mobile-first design karena aplikasi juga akan diakses melalui HP.
+
+Navigasi utama minimal mencakup:
+
+1. Home.
+2. Six Worlds.
+3. Practice.
+4. Arena.
+5. Analytics.
+6. Profile / Settings.
+
+Buat lesson interface yang memungkinkan pengguna berfokus pada satu aktivitas tanpa gangguan visual berlebihan.
+
+---
+
+# 13. Technical Architecture
+
+Pilih arsitektur yang sesuai dengan proyek yang tersedia.
+
+Jika membangun dari awal, pertimbangkan:
+
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- Reusable component architecture.
+- MathJax atau KaTeX untuk formula.
+- Recharts atau library visualisasi yang sesuai.
+- SVG/Canvas untuk interactive models.
+- IndexedDB untuk penyimpanan progres yang lebih besar.
+- LocalStorage untuk preferensi dan state sederhana.
+
+Jangan memaksakan teknologi jika lingkungan yang tersedia sudah mempunyai stack yang lebih tepat.
+
+## Data architecture
+
+Pisahkan data berikut:
+
+- Subjects.
+- Topics.
+- Units.
+- Lessons.
+- Questions.
+- Explanations.
+- Visualization configurations.
+- Mastery records.
+- Mistake records.
+- Learning schedules.
+- Exam attempts.
+- Analytics history.
+
+Setiap konten harus mempunyai ID yang stabil.
+
+Jangan menulis seluruh materi dan seluruh logika aplikasi di satu komponen besar.
+
+Gunakan modular architecture.
+
+## Persistence
+
+Progress pengguna harus tetap tersimpan setelah halaman direfresh.
+
+Pastikan:
+- Lesson completion tersimpan.
+- Jawaban latihan tercatat.
+- Mastery diperbarui.
+- Review schedule dipertahankan.
+- Exam attempts tersimpan.
+- Pengaturan pengguna tersimpan.
+
+Sediakan reset data yang disengaja melalui Settings.
+
+## AI Integration
+
+Apabila integrasi AI tersedia, gunakan Gemini untuk:
+- Mengembangkan variasi soal.
+- Memberikan penjelasan tambahan.
+- Mengidentifikasi kemungkinan miskonsepsi.
+- Menghasilkan remedial questions.
+- Memberikan rekomendasi materi berikutnya.
+
+Namun, jangan menjadikan AI sebagai ketergantungan untuk setiap interaksi.
+
+Materi inti dan soal dasar harus tetap dapat digunakan tanpa pemanggilan AI.
+
+Validasi jawaban dan pembahasan sebelum menyimpan soal yang dihasilkan sebagai bank soal.
+
+Jangan mengekspos API key di frontend atau source code publik.
+
+---
+
+# 14. Quality Assurance dan Testing
+
+Setelah implementasi, lakukan pengujian secara aktif.
+
+Minimal verifikasi:
+
+1. Seluruh enam dunia muncul.
+2. Seluruh 65 topik terdaftar, tanpa duplikasi.
+3. Setiap topik memiliki visualisasi yang relevan.
+4. Lesson dapat dibuka dan diselesaikan.
+5. Jawaban dan feedback berfungsi.
+6. Mastery berubah berdasarkan bukti aktivitas.
+7. Progress bertahan setelah refresh.
+8. Grafik matematika menghasilkan bentuk yang benar.
+9. Simulasi fisika mengikuti hubungan fisika yang benar.
+10. Visualisasi statistika menggunakan perhitungan yang konsisten.
+11. Practice Arena berfungsi.
+12. Mock Examination memiliki navigasi dan timer yang benar.
+13. Analytics menggunakan data aktivitas sesungguhnya.
+14. Schedule mengikuti data pengguna.
+15. Layout berfungsi pada desktop, tablet, dan mobile.
+
+Buat beberapa lesson awal yang benar-benar lengkap sebagai demonstrasi kualitas.
+
+Jangan mengisi aplikasi dengan tombol yang belum berfungsi, grafik kosong, atau placeholder yang hanya terlihat seperti fitur jadi.
+
+Jika ada fitur yang belum dapat diselesaikan, tandai secara transparan.
+
+---
+
+# 15. Urutan Pengerjaan
+
+Lakukan pengembangan dalam urutan berikut:
+
+**Phase 1: Foundation**
+- Project inspection.
+- Core architecture.
+- Design system.
+- Navigation.
+- Dashboard.
+- Six Worlds.
+
+**Phase 2: Learning Experience**
+- Learning path.
+- Unit and lesson system.
+- Lesson renderer.
+- Formula rendering.
+- Interactive visualization framework.
+
+**Phase 3: Curriculum**
+- Masukkan semua 65 topik.
+- Pecah menjadi subtopik dan lesson.
+- Implementasikan visualisasi spesifik setiap topik.
+- Buat materi dan latihan awal yang dapat digunakan.
+
+**Phase 4: Learning Intelligence**
+- Progress tracking.
+- Mastery engine.
+- Mistake intelligence.
+- Spaced repetition.
+- Schedule-aware learning.
+
+**Phase 5: Competitive Experience**
+- Practice Arena.
+- Mock Examination.
+- Challenge Arena.
+- Result analytics.
+
+**Phase 6: Validation**
+- Functional testing.
+- Mathematical correctness.
+- Visualization testing.
+- Responsive testing.
+- Persistence testing.
+- Final refinement.
+
+Jangan menghabiskan seluruh waktu untuk menyempurnakan dashboard sebelum sistem lesson dan visualisasi bekerja.
+
+Prioritaskan pengalaman belajar yang benar-benar berfungsi.
+
+---
+
+# 16. Final Product Vision
+
+Saya ingin ketika membuka IE ITS Academy, saya merasa sedang memulai perjalanan belajar yang menarik.
+
+Saya melihat enam dunia yang dapat dieksplorasi.
+
+Saya membuka Matematika, mengikuti learning path, mempelajari konsep, mengamati grafik yang bisa dimanipulasi, menyelesaikan soal, menerima feedback, dan mendapatkan progres.
+
+Kemudian saya berpindah ke Fisika dan dapat bereksperimen dengan simulasi hukum Newton.
+
+Di Statistika saya mengeksplorasi distribusi data.
+
+Di Ekonomi saya dapat melihat bagaimana supply dan demand berubah.
+
+Di PTSI saya dapat membangun pemahaman tentang proses bisnis dan sistem industri.
+
+Semuanya terintegrasi ke satu perjalanan persiapan kompetisi.
+
+Ketika waktunya tiba, saya memasuki Competitive Arena dan menguji semua kemampuan tersebut dalam suasana ruang ujian.
+
+**Produk ini harus membuat proses belajar terasa mengalir, interaktif, visual, dan terukur.**
+
+Jangan membuatnya sekadar Duolingo dengan materi kompetisi yang ditempelkan.
+
+Bangun sebuah learning platform yang mempunyai identitas sendiri, dengan kualitas pedagogis, visualisasi ilmiah, dan sistem evaluasi yang kuat.
+
+Mulailah dengan menginspeksi proyek, lalu implementasikan aplikasi secara nyata. Ambil keputusan teknis yang diperlukan secara mandiri, dokumentasikan keputusan penting, dan uji hasil pekerjaanmu sendiri.
