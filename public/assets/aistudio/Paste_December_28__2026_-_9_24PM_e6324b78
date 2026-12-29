@@ -1,0 +1,2470 @@
+# IE ITS ACADEMY
+# RECONSTRUCTION PROMPT 03
+## STATISTICAL WORLD + PHYSICS WORLD
+### Curriculum Reconstruction, Interactive Simulation Engineering & Competition-Oriented Learning
+
+---
+
+# PART 1. PROJECT CONTEXT
+
+We are continuing the development of:
+
+**IE ITS Academy**
+
+GitHub Repository:
+https://github.com/aktamamuska2-arch/IE-ITS-22nd-2027
+
+IE ITS Academy is a personal gamified learning platform designed to prepare for IE Games 22nd Edition 2027.
+
+The platform contains six learning worlds:
+
+1. Mathematical World.
+2. Physical World.
+3. Statistical World.
+4. Language World.
+5. Economic World.
+6. Industrial World.
+
+The project follows this philosophy:
+
+**Learning-first, Competition-enhanced.**
+
+The primary experience should feel like a continuous, engaging learning journey similar to Duolingo, but with greater academic depth, interactive experimentation, rich visualization, meaningful exercises, and a competitive examination environment.
+
+This assignment focuses exclusively on:
+
+- Statistical World: Statistika.
+- Physics World: Fisika.
+
+Economic World and Industrial World have their own reconstruction process. Do not unnecessarily modify them.
+
+Mathematical World is also undergoing separate reconstruction.
+
+Do not rebuild the entire application.
+
+Inspect the actual repository, understand its architecture, and implement the reconstruction directly.
+
+This is an implementation assignment, not merely a planning exercise.
+
+---
+
+# PART 2. IMPORTANT: EXISTING GUIDEBOOK AND SOURCE MATERIAL
+
+The official document:
+
+**GUIDEBOOK IE 101 | IE GAMES 22ND EDITION**
+
+has already been provided in the previous development stage.
+
+Before asking me to provide a document again, inspect:
+- Existing attachments.
+- Previously supplied reference documents.
+- Available project storage.
+- Existing conversation or workspace context.
+- Any previously indexed guidebook files.
+
+Do not immediately request another upload.
+
+Use the existing guidebook if it is available.
+
+If it genuinely cannot be accessed in the current environment, explicitly report that limitation and continue with the available syllabus and academic references. Do not pretend to have inspected unavailable content.
+
+## A. Statistical World: Guidebook-Grounded Reconstruction
+
+The guidebook contains detailed Statistics materials, approximately PDF pages 116–150.
+
+These materials must be used as the primary source for the Statistical World curriculum.
+
+Inspect the actual pages, not merely the extracted table of contents.
+
+Include:
+- Explanatory paragraphs.
+- Diagrams.
+- Tables.
+- Formulas.
+- Examples.
+- Classification frameworks.
+- Statistical calculations.
+- Graphs and illustrations.
+
+Every core learning objective must be traceable to the guidebook.
+
+## B. Physics World: Syllabus-Grounded Academic Reconstruction
+
+The guidebook provides the official Physics topic list, but does not provide a dedicated detailed Physics learning module comparable to the Statistics module.
+
+Therefore, Physics must be reconstructed using:
+
+1. The official competition topic list as the curriculum boundary.
+2. Credible academic Physics references for explanations, formulas, and worked examples.
+3. Appropriate educational visualizations and mathematical models.
+
+Use reliable sources such as established introductory Physics textbooks and reputable educational institutions.
+
+Examples of suitable references include:
+- Halliday, Resnick, and Walker, Fundamentals of Physics.
+- Serway and Jewett, Physics for Scientists and Engineers.
+- Young and Freedman, University Physics.
+- Verified educational materials from established universities and educational institutions.
+
+Use references appropriate to the competition's high-school-level scope.
+
+Do not expand Physics into unnecessarily advanced university material.
+
+Every Physics content item must be traceable to an academic reference.
+
+Never invent book editions, chapter numbers, page numbers, or citations.
+
+## C. Source Classification
+
+Use two distinct content classifications:
+
+**CORE**
+
+Official competition curriculum content, explicitly included in the official topic list or supported by the Statistics guidebook.
+
+**ENRICHMENT**
+
+Additional explanations, examples, intuition, applications, and visualizations that help the user understand core concepts.
+
+Enrichment must never be presented as an official competition topic.
+
+For Statistics, record:
+- Document name.
+- PDF page.
+- Printed page, when available.
+- Section or heading.
+- Verification status.
+
+For Physics, record:
+- Reference title.
+- Author or institution.
+- Edition, when verified.
+- Chapter or section.
+- Page, only when verified.
+- Verification status.
+
+Use these verification statuses:
+
+- Pending Verification.
+- Source Matched.
+- Mathematically Validated.
+- Verified Against Guidebook.
+- Verified Against Academic Reference.
+
+Do not automatically mark all current content as verified.
+
+---
+
+# PART 3. COMPETITION ALIGNMENT
+
+The official Preliminary examination consists of 80 questions.
+
+The subject distribution is:
+
+| Subject | Questions |
+|---|---:|
+| Mathematics | 10 |
+| Physics | 10 |
+| Statistics | 15 |
+| English | 15 |
+| Pengantar Ilmu Ekonomi | 15 |
+| Pengantar Teknik Sistem dan Industri | 15 |
+| Total | 80 |
+
+This means:
+
+- Statistics contributes 15 questions.
+- Physics contributes 10 questions.
+
+Preserve these examination weights.
+
+The official competition examination uses multiple-choice questions and a time-limited examination environment.
+
+Use the scoring and difficulty rules established in the official guidebook and existing project configuration.
+
+Do not invent difficulty allocations or examination rules that are not documented.
+
+Keep the two experiences distinct:
+
+**Learning Mode**
+- Concept exploration.
+- Interactive visualizations.
+- Worked examples.
+- Guided practice.
+- Independent practice.
+- Mastery tracking.
+
+**Competitive Arena**
+- Timed examination.
+- Official multiple-choice format.
+- Competition-aligned difficulty.
+- Examination scoring.
+- Performance analytics.
+
+The learning environment should remain more important than the competition simulation.
+
+---
+
+# PART 4. REPOSITORY AUDIT
+
+Inspect these files:
+
+```text
+src/data/topics_stats_lang.ts
+src/data/topics_math_physics.ts
+src/data/questions.ts
+src/data/curriculum.ts
+
+src/components/visualizations/StatsLabs.tsx
+src/components/visualizations/PhysicsLabs.tsx
+src/components/visualizations/TopicVisualizer.tsx
+
+src/components/views/LessonRunner.tsx
+
+src/lib/mathEval.ts
+src/lib/mastery.ts
+src/lib/academy.test.ts
+```
+
+Inspect other dependencies where necessary.
+
+## Problems already identified
+
+### A. Generic lesson generator
+
+Statistical World currently uses `stdLessons()`.
+
+Physics World uses `makeStandardLessons()`.
+
+Both generate three generic lessons per topic.
+
+The structure is insufficiently differentiated.
+
+Reconstruct the lesson architecture so that every topic is divided into meaningful, competency-specific micro-lessons.
+
+Do not simply rename the existing three generic lessons.
+
+### B. Question scarcity
+
+The current question bank contains:
+
+- 6 Statistics questions.
+- 10 Physics questions.
+
+Each official topic currently has approximately one associated question.
+
+This is insufficient for sustained learning, adaptive practice, and competitive preparation.
+
+### C. Statistics visualization coverage
+
+`StatsLabs.tsx` has five explicit visualization branches:
+
+- `stat_intro`
+- `stat_scales`
+- `stat_sampling`
+- `stat_dispersion`
+- `stat_probability`
+
+The final rendering path implicitly handles Distribution Probabilities, but the visualization architecture is not sufficiently explicit.
+
+Distribution visualization currently focuses on Binomial and Normal.
+
+Many distributions discussed in the guidebook are missing.
+
+### D. Physics visualization coverage
+
+`PhysicsLabs.tsx` contains nine explicit topic visualizations.
+
+The momentum visualization is currently handled through the final fallback branch.
+
+Create an explicit visualization branch for `phys_momentum`.
+
+Inspect every visualization against its title, caption, formulas, and actual calculations.
+
+Examples of known discrepancies:
+
+1. Kinematics promises x(t), v(t), and a(t), but currently plots position and velocity without a dedicated acceleration graph.
+2. The Newton simulation uses a simplified friction model and does not properly distinguish static and kinetic friction.
+3. The Fluid visualization claims pressure reduction from Bernoulli but does not calculate the downstream pressure consistently.
+4. The rotational visualization primarily demonstrates torque balance and does not meaningfully explore moment of inertia.
+5. Heat visualizes a heating curve, but the heat-transfer mechanisms are not independently explored.
+6. Momentum promises a force-time visualization, but no corresponding graph currently exists.
+
+Inspect for additional issues.
+
+These are initial findings, not an exhaustive bug list.
+
+---
+
+# PART 5. STATISTICAL WORLD
+## DESIGN PHILOSOPHY: DATA-TO-DECISION LABORATORY
+
+Statistical World must help users understand how raw observations become meaningful information and how information supports rational decisions.
+
+Its pedagogical identity should emphasize:
+
+- Data classification.
+- Data collection.
+- Sampling.
+- Data visualization.
+- Descriptive statistics.
+- Probability.
+- Probability distributions.
+- Interpretation of uncertainty.
+
+The central learning process is:
+
+**Data → Classification → Collection → Analysis → Probability → Distribution → Interpretation → Decision.**
+
+Statistics should not become a collection of formulas to memorize.
+
+Users should actively manipulate data, observe distributions, compare statistical measures, and understand why particular methods are appropriate.
+
+Use:
+- Interactive histograms.
+- Pie charts.
+- Line charts.
+- Box plots.
+- Distribution curves.
+- Sampling simulations.
+- Venn diagrams.
+- Contingency tables.
+- Tree diagrams.
+- Interactive probability models.
+- Statistical calculators.
+- Data interpretation exercises.
+
+Every visualization must be mathematically correct and pedagogically meaningful.
+
+---
+
+# PART 6. STATISTICAL WORLD CURRICULUM
+
+Preserve all six official topics.
+
+## STAT-01. Pengantar Statistika
+
+### Core curriculum
+
+Inspect the guidebook and reconstruct its full coverage, including:
+
+- Pengertian statistik.
+- Pengertian statistika.
+- Characteristics of statistics.
+- Benefits of statistics.
+- Descriptive statistics.
+- Inferential statistics.
+- Data presentation.
+- Histogram.
+- Pie Chart.
+- Line Chart.
+- Estimation.
+- Hypothesis testing.
+
+Do not treat this topic as only an introduction to mean and median.
+
+### Required micro-lessons
+
+Develop distinct lessons such as:
+
+1. Mengenal Statistik dan Statistika.
+2. Fungsi dan Manfaat Statistika.
+3. Statistika Deskriptif.
+4. Statistika Inferensial.
+5. Penyajian Data dengan Histogram.
+6. Pie Chart dan Proporsi.
+7. Line Chart dan Tren.
+8. Pengantar Estimasi dan Uji Hipotesis.
+
+Adjust the actual lesson count based on the guidebook's coverage.
+
+### Required visualizations
+
+**A. Statistics Foundations Explorer**
+
+An interactive overview of the role and scope of statistics.
+
+**B. Data Presentation Laboratory**
+
+Display the same dataset through:
+- Histogram.
+- Pie chart.
+- Line chart.
+
+Explain why each representation is appropriate for different types of data.
+
+**C. Descriptive vs Inferential Explorer**
+
+Show the distinction between:
+- Summarizing observed data.
+- Making conclusions about a larger population.
+
+**D. Mean and Median Laboratory**
+
+Preserve and improve the current outlier manipulation visualization.
+
+Users should be able to observe changes in statistical measures when individual data values change.
+
+**E. Statistical Decision Scenario**
+
+Present simple real-world scenarios and ask users whether descriptive or inferential statistics is being used.
+
+Avoid introducing advanced hypothesis testing procedures unless they are supported by the guidebook.
+
+---
+
+## STAT-02. Tipe Data dan Skala Pengukuran
+
+This topic needs a broader classification system.
+
+### Core curriculum
+
+Cover:
+
+**1. Classification by nature**
+- Quantitative data.
+- Qualitative data.
+- Discrete data.
+- Continuous data.
+
+**2. Classification by data acquisition**
+- Primary data.
+- Secondary data.
+
+**3. Classification by collection time**
+- Cross-sectional data.
+- Time-series data.
+
+**4. Measurement scales**
+- Nominal.
+- Ordinal.
+- Interval.
+- Ratio.
+
+Preserve the definitions and examples in the guidebook.
+
+### Required micro-lessons
+
+1. Data Kualitatif dan Kuantitatif.
+2. Data Diskrit dan Kontinu.
+3. Data Primer dan Sekunder.
+4. Cross-sectional dan Time-series.
+5. Skala Nominal dan Ordinal.
+6. Skala Interval dan Rasio.
+7. Klasifikasi Dataset.
+
+### Required visualizations
+
+**A. Data Classification Tree**
+
+Build a complete interactive classification tree.
+
+The user selects a dataset or variable and discovers:
+- Its nature.
+- Its source.
+- Its collection-time structure.
+- Its measurement scale.
+
+**B. NOIR Explorer**
+
+Preserve and enhance the existing nominal, ordinal, interval, and ratio interaction.
+
+**C. Dataset Classification Challenge**
+
+Present examples such as:
+- Machine temperatures.
+- Employee satisfaction ratings.
+- Product defect categories.
+- Monthly sales.
+- Production weights.
+- Machine identification codes.
+
+Users identify the correct classifications and explain their reasoning.
+
+Do not present statistical operations as universally valid for every measurement scale.
+
+Make clear that the appropriate analysis depends on the nature and properties of the measurement.
+
+---
+
+## STAT-03. Metode Sampling
+
+### Core curriculum
+
+Cover:
+
+- Pengertian sampling.
+- Population.
+- Sample.
+- Parameter.
+- Statistic.
+- Variable.
+- Probability sampling.
+- Non-probability sampling.
+- Sampling errors.
+
+### Probability Sampling
+
+1. Simple Random Sampling.
+2. Stratified Sampling.
+3. Systematic Sampling.
+4. Cluster Sampling.
+
+### Non-Probability Sampling
+
+1. Quota Sampling.
+2. Convenience / Accidental Sampling.
+3. Purposive / Judgement Sampling.
+4. Saturation Sampling / Census.
+5. Snowball Sampling.
+
+### Sampling errors and survey problems
+
+Include:
+
+- Coverage error / selection bias.
+- Nonresponse error.
+- Sampling error.
+- Measurement error.
+
+Ensure that these errors are clearly distinguished.
+
+### Required micro-lessons
+
+1. Population, Sampel, Parameter, dan Statistik.
+2. Dasar Probability Sampling.
+3. Simple Random Sampling.
+4. Stratified Sampling.
+5. Systematic Sampling.
+6. Cluster Sampling.
+7. Non-Probability Sampling.
+8. Kesalahan dalam Survei.
+9. Memilih Teknik Sampling yang Tepat.
+
+### Required visualizations
+
+**A. Sampling Simulator**
+
+Create a visual population containing selectable individuals or units.
+
+The user selects the sampling method and observes the resulting sample.
+
+**B. Probability Sampling Laboratory**
+
+Experiment with:
+- Simple random selection.
+- Stratification.
+- Systematic intervals.
+- Cluster selection.
+
+**C. Non-Probability Sampling Explorer**
+
+Compare the five non-probability methods with concrete examples.
+
+**D. Sampling Allocation Calculator**
+
+For proportional stratified sampling, implement the relationship:
+
+\[
+n_h = \left(\frac{N_h}{N}\right)n
+\]
+
+Show how sample allocation changes when population strata sizes change.
+
+**E. Sampling Error Laboratory**
+
+Demonstrate how poor population coverage, nonresponse, measurement problems, and sample variability can affect survey quality.
+
+**F. Sampling Method Selection Challenge**
+
+Present a research scenario and ask the user to choose an appropriate sampling method.
+
+### Important implementation requirement
+
+The current sampling visualization uses preselected population indices.
+
+Replace static deterministic examples with a genuinely functioning sampling simulation where appropriate.
+
+Use random selection only where random selection is conceptually required.
+
+For automated testing, provide deterministic random seeds or injectable random generators.
+
+Clearly distinguish illustrative sampling from a statistically validated survey design.
+
+---
+
+## STAT-04. Properti Data Numerik
+
+This should become one of the richest topics in Statistical World.
+
+The guidebook presents three major aspects:
+
+### A. Central Tendency
+
+- Mean.
+- Median.
+- Modus.
+
+Include:
+- Ungrouped data.
+- Grouped data.
+- Sample mean.
+- Population mean.
+
+For grouped data, use the appropriate class midpoint and frequency.
+
+### B. Variation
+
+- Range.
+- Quartiles.
+- Interquartile Range.
+- Variance.
+- Standard Deviation.
+
+Distinguish:
+- Sample variance.
+- Population variance.
+- Grouped-data calculations.
+- Ungrouped-data calculations.
+
+### C. Shape
+
+- Symmetric distribution.
+- Left-skewed distribution.
+- Right-skewed distribution.
+- Skewness.
+- Relationship between mean, median, and mode.
+
+### D. Empirical Rule
+
+Cover:
+
+- Approximately 68% within μ ± 1σ.
+- Approximately 95% within μ ± 2σ.
+- Approximately 99.7% within μ ± 3σ.
+
+Explain that the empirical rule applies to an approximately normal or bell-shaped distribution.
+
+### E. Outlier Detection
+
+Include:
+
+- Meaning of outliers.
+- Potential causes.
+- Z-score.
+- Box plot.
+- Five-number summary.
+- Inner fence.
+- Outer fence.
+- Suspected outliers.
+- Highly suspected outliers.
+
+### Required micro-lessons
+
+1. Memahami Central Tendency.
+2. Mean Data Tunggal.
+3. Mean Data Kelompok.
+4. Median dan Modus.
+5. Range dan Kuartil.
+6. Interquartile Range.
+7. Varians Sampel dan Populasi.
+8. Standar Deviasi.
+9. Bentuk Distribusi dan Skewness.
+10. Empirical Rule.
+11. Z-score.
+12. Box Plot dan Deteksi Outlier.
+13. Interpretasi Data Numerik.
+
+Adapt the lesson count according to the actual complexity.
+
+### Required visualizations
+
+**A. Distribution Explorer**
+
+Build an interactive histogram.
+
+Allow users to change individual observations, frequencies, and distribution profiles.
+
+Display:
+- Mean.
+- Median.
+- Mode where applicable.
+- Distribution shape.
+
+**B. Central Tendency Laboratory**
+
+Show the effect of outliers and data changes on mean, median, and mode.
+
+**C. Variation Laboratory**
+
+Visualize:
+- Range.
+- Q1.
+- Q2.
+- Q3.
+- IQR.
+- Variance.
+- Standard deviation.
+
+**D. Sample vs Population Variance**
+
+Allow users to compare calculations using different denominators.
+
+This is essential.
+
+The current `descriptiveStats()` implementation uses population variance with denominator n.
+
+Create explicitly named and tested calculations for sample and population statistics.
+
+Do not silently use one convention for both.
+
+**E. Skewness Laboratory**
+
+Compare:
+- Left-skewed.
+- Symmetric.
+- Right-skewed.
+
+Show the relationships among mean, median, and mode.
+
+**F. Empirical Rule Laboratory**
+
+Allow users to manipulate μ and σ while observing the 1σ, 2σ, and 3σ intervals.
+
+Clearly explain that this is an approximate rule for normal distributions.
+
+**G. Outlier Detection Laboratory**
+
+Implement:
+- Z-score.
+- Box plot.
+- Inner fences.
+- Outer fences.
+
+Explain the difference between suspected and highly suspected outliers as described by the guidebook.
+
+**H. Grouped Data Calculator**
+
+Provide interactive frequency tables where users can calculate grouped mean, median, mode, and variance.
+
+Show the computational steps.
+
+### Mathematical correctness
+
+Every statistical formula must use the correct convention.
+
+Pay special attention to:
+- Sample versus population variance.
+- Quartile calculation conventions.
+- Grouped-data formulas.
+- Skewness.
+- Outlier boundaries.
+
+The guidebook uses a particular quartile position and rounding procedure. Preserve its convention when reproducing guidebook examples.
+
+If another convention exists, explain the difference instead of silently replacing the guidebook method.
+
+---
+
+## STAT-05. Ruang Sampel dan Peluang Kejadian Majemuk
+
+### Core curriculum
+
+Cover:
+
+- Pengertian ruang sampel.
+- Countable sample space.
+- Continuous sample space.
+- Sample points.
+- Listing method.
+- Venn diagram.
+- Contingency table.
+- Tree diagram.
+
+### Counting methods
+
+- Multiplication rule.
+- Factorial.
+- Permutations without repetition.
+- Permutations with repetition.
+- Permutations involving repeated objects.
+- Circular permutations.
+- Combinations without repetition.
+- Combinations with repetition.
+
+Preserve distinctions between permutations and combinations.
+
+### Compound probability
+
+- Addition rule.
+- Mutually exclusive events.
+- Conditional probability.
+- Multiplication rule.
+- Independent events.
+- Dependent events.
+- Intersection.
+- Union.
+- Joint probability.
+- Marginal probability.
+
+### Required micro-lessons
+
+1. Mengenal Ruang Sampel.
+2. Representasi Ruang Sampel.
+3. Multiplication Rule.
+4. Faktorial.
+5. Permutasi.
+6. Permutasi dengan Pengulangan.
+7. Permutasi Melingkar.
+8. Kombinasi.
+9. Aturan Penjumlahan Peluang.
+10. Peluang Bersyarat.
+11. Kejadian Independen dan Dependen.
+12. Menghitung Peluang Majemuk.
+
+### Required visualizations
+
+**A. Sample Space Explorer**
+
+Display the four representations:
+- Listing.
+- Venn.
+- Contingency table.
+- Tree diagram.
+
+**B. Tree Diagram Laboratory**
+
+Users select a multistage experiment and explore the outcomes.
+
+**C. Permutation and Combination Laboratory**
+
+Allow users to manipulate n and r and observe the difference between ordered arrangements and unordered selections.
+
+**D. Repetition Explorer**
+
+Show the difference between:
+- No repetition.
+- Repetition allowed.
+
+Include circular permutations where appropriate.
+
+**E. Venn Diagram Laboratory**
+
+Users manipulate events A and B and observe:
+- Union.
+- Intersection.
+- Complement.
+- Mutually exclusive relationships.
+
+**F. Contingency Table Laboratory**
+
+Build a dynamic two-variable contingency table.
+
+Display joint and marginal probabilities.
+
+**G. Conditional Probability Simulator**
+
+Demonstrate how knowing that one event occurred changes the probability of another event.
+
+**H. Independence Challenge**
+
+Help users distinguish independence from mutual exclusivity.
+
+This distinction is essential and should receive dedicated exercises.
+
+### Probability correctness
+
+The current implementation permits invalid probability combinations.
+
+For example, it constrains the intersection using only the minimum of P(A) and P(B).
+
+Implement the full valid bounds:
+
+\[
+\max(0,P(A)+P(B)-1)
+\leq P(A\cap B)
+\leq \min(P(A),P(B))
+\]
+
+Ensure that:
+- All probabilities remain between 0 and 1.
+- Conditional probability handles zero denominators.
+- Union probabilities remain consistent.
+- Independence tests are mathematically correct.
+
+---
+
+## STAT-06. Distribusi Probabilitas
+
+This topic needs substantial expansion.
+
+The current visualization supports only Binomial and Normal distributions.
+
+The guidebook discusses a broader collection of probability distributions.
+
+### A. Discrete Distributions
+
+Include:
+
+1. Bernoulli.
+2. Binomial.
+3. Multinomial.
+4. Negative Binomial.
+5. Geometric.
+6. Hypergeometric.
+7. Poisson.
+
+### B. Continuous Distributions
+
+Include:
+
+1. Uniform.
+2. Exponential.
+3. Normal / Gaussian.
+4. Gamma.
+5. Beta.
+6. Weibull.
+
+Preserve the guidebook's distinctions between discrete and continuous distributions.
+
+### C. Distribution coverage levels
+
+Do not assume every listed distribution receives identical mathematical depth.
+
+Use this hierarchy:
+
+**Level 1: Full Core Exploration**
+
+Give deeper explanations, formula demonstrations, worked examples, and interactive experiments to the distributions explicitly discussed in detail by the guidebook, especially:
+
+- Binomial.
+- Poisson.
+- Normal.
+
+**Level 2: Distribution Recognition**
+
+Teach the defining characteristics and selection conditions for the other distributions listed in the guidebook.
+
+**Level 3: Comparative Application**
+
+Create scenarios where users determine which distribution is most appropriate.
+
+Do not silently omit distributions merely because they have less detailed explanation in the source.
+
+### Required micro-lessons
+
+1. Pengertian Distribusi Probabilitas.
+2. Diskrit vs Kontinu.
+3. Bernoulli.
+4. Binomial.
+5. Multinomial.
+6. Binomial Negatif.
+7. Geometrik.
+8. Hipergeometrik.
+9. Poisson.
+10. Uniform.
+11. Eksponensial.
+12. Normal.
+13. Gamma.
+14. Beta.
+15. Weibull.
+16. Pemilihan Distribusi.
+17. Mastery Challenge.
+
+The actual number and depth of lessons should reflect the guidebook's detail.
+
+### Required visualizations
+
+**A. Distribution Comparison Explorer**
+
+Compare discrete and continuous distributions.
+
+**B. Discrete Distribution Laboratory**
+
+Explore:
+- Bernoulli.
+- Binomial.
+- Multinomial.
+- Negative Binomial.
+- Geometric.
+- Hypergeometric.
+- Poisson.
+
+**C. Continuous Distribution Laboratory**
+
+Explore:
+- Uniform.
+- Exponential.
+- Normal.
+- Gamma.
+- Beta.
+- Weibull.
+
+**D. Binomial Probability Simulator**
+
+Allow users to change:
+- Number of trials.
+- Probability of success.
+- Target number of successes.
+
+Show probability values and the distribution.
+
+**E. Poisson Process Laboratory**
+
+Allow users to manipulate the expected event rate λ.
+
+Show probabilities for different event counts.
+
+Use appropriate units and time or spatial intervals.
+
+**F. Normal Distribution Laboratory**
+
+Allow users to change:
+- μ.
+- σ.
+- Selected observation.
+- Z-score.
+
+Visualize the probability area and empirical-rule intervals.
+
+**G. Distribution Selection Challenge**
+
+Provide cases such as:
+- Number of defective units.
+- Number of arrivals.
+- Time between arrivals.
+- Random measurements.
+- Sampling without replacement.
+
+Users identify the most appropriate probability model and explain why.
+
+### Important mathematics requirements
+
+Implement probability mass functions for discrete distributions and probability density functions for continuous distributions.
+
+Do not confuse:
+- Probability at one exact continuous value.
+- Probability over a continuous interval.
+- Probability density.
+
+When showing continuous distributions, use area under the density curve to represent probability.
+
+Ensure the total probability is normalized.
+
+Do not display an ordinary continuous density curve as though its individual bar heights were discrete probabilities.
+
+---
+
+# PART 7. STATISTICAL WORLD LEARNING EXPERIENCE
+
+Organize the six topics into a coherent learning journey.
+
+Suggested organization:
+
+## Unit 1: Statistical Foundations
+
+- Pengantar Statistika.
+- Tipe Data dan Skala Pengukuran.
+
+## Unit 2: Data Collection and Exploration
+
+- Metode Sampling.
+- Properti Data Numerik.
+
+## Unit 3: Probability and Uncertainty
+
+- Ruang Sampel dan Peluang Kejadian Majemuk.
+- Distribusi Probabilitas.
+
+Preserve all official topic names and IDs.
+
+The sequence may use prerequisite dependencies, but users should not be unnecessarily locked out of useful learning paths.
+
+For each topic, provide:
+- Specific learning objectives.
+- Explanatory content.
+- Key terminology.
+- Relevant formulas.
+- Visual exploration.
+- Worked examples.
+- Practice assignments.
+- Interpretation questions.
+- Mastery checkpoints.
+
+The learning experience must be progressive.
+
+Example:
+
+A user learning sampling should first understand population and samples, then probability sampling, then the different techniques, then common sources of survey error.
+
+Do not immediately present difficult sampling scenarios before the concepts are introduced.
+
+---
+
+# PART 8. PHYSICS WORLD
+## DESIGN PHILOSOPHY: PHYSICAL PHENOMENA SIMULATION LABORATORY
+
+Physics World must provide a different pedagogical identity from Statistical World.
+
+Statistics explores data.
+
+Physics explores physical phenomena and the relationships between physical quantities.
+
+The central learning process is:
+
+**Observe → Understand → Manipulate → Visualize → Calculate → Interpret → Apply.**
+
+Users should be able to see how changing a physical variable changes the behavior of a system.
+
+Visualizations should connect physical phenomena to their mathematical equations.
+
+Use:
+- Animated motion.
+- Coordinate systems.
+- Free-body diagrams.
+- Force vectors.
+- Energy diagrams.
+- Pressure models.
+- Fluid flow models.
+- Wave simulations.
+- Heating curves.
+- Heat-transfer diagrams.
+- Electrical circuit diagrams.
+- Magnetic flux graphs.
+- Force-time graphs.
+- Collision simulations.
+
+Do not use decorative animation that is unrelated to the learning objective.
+
+---
+
+# PART 9. PHYSICS WORLD CURRICULUM
+
+Preserve all ten official topics.
+
+Because the guidebook does not contain a detailed Physics module, reconstruct the full explanations using academically credible Physics references.
+
+Keep the subject at the appropriate high-school and introductory competition level.
+
+Clearly distinguish core syllabus content from enrichment.
+
+## PHYS-01. Kinematika
+
+### Core coverage
+
+Investigate and teach:
+- Position.
+- Distance.
+- Displacement.
+- Speed.
+- Velocity.
+- Acceleration.
+- Gerak Lurus Beraturan (GLB).
+- Gerak Lurus Berubah Beraturan (GLBB).
+- Position-time graphs.
+- Velocity-time graphs.
+- Acceleration-time graphs.
+- Vertical motion or free fall where appropriate.
+
+### Required micro-lessons
+
+1. Memahami Gerak.
+2. Posisi, Jarak, dan Perpindahan.
+3. Kelajuan dan Kecepatan.
+4. Percepatan.
+5. GLB.
+6. GLBB.
+7. Gerak Vertikal.
+8. Grafik x-t, v-t, dan a-t.
+9. Interpretasi Grafik Gerak.
+
+### Required visualizations
+
+**A. Motion Simulator**
+
+Animate an object moving along a coordinate axis.
+
+Allow users to manipulate initial velocity, acceleration, and observation time.
+
+**B. Three-Graph Laboratory**
+
+Display three linked graphs:
+
+- x(t).
+- v(t).
+- a(t).
+
+All graphs must derive from the same kinematic model.
+
+**C. Graph Interpretation**
+
+Help users understand:
+- Slope of x-t.
+- Slope of v-t.
+- Area under v-t.
+- Area under a-t.
+
+Clearly distinguish displacement and distance when the object changes direction.
+
+**D. Motion Comparison**
+
+Compare GLB and GLBB.
+
+The visualizations must use consistent units and coordinate conventions.
+
+---
+
+## PHYS-02. Gaya, Hukum Newton, dan Hukum Gravitasi
+
+### Core coverage
+
+Include:
+- Force.
+- Resultant force.
+- Newton's First Law.
+- Newton's Second Law.
+- Newton's Third Law.
+- Mass and weight.
+- Normal force.
+- Tension.
+- Friction.
+- Static and kinetic friction.
+- Free-body diagrams.
+- Universal gravitation.
+- Inverse-square relationship.
+
+Use additional inclined-plane or system examples when relevant to the competition level.
+
+### Required micro-lessons
+
+1. Konsep Gaya.
+2. Resultan Gaya dan Vektor.
+3. Hukum I Newton.
+4. Hukum II Newton.
+5. Hukum III Newton.
+6. Free-Body Diagram.
+7. Gaya Gesek.
+8. Hukum Gravitasi Universal.
+9. Aplikasi Hukum Newton.
+
+### Required visualizations
+
+**A. Free-Body Diagram Laboratory**
+
+Allow users to inspect the forces acting on an object.
+
+**B. Newton's Law Simulator**
+
+Manipulate:
+- Mass.
+- Applied force.
+- Resultant force.
+- Acceleration.
+
+**C. Friction Laboratory**
+
+Properly distinguish:
+- Static friction.
+- Maximum static friction.
+- Kinetic friction.
+
+Do not simply subtract the maximum static-friction value from an applied force in every situation.
+
+The system must determine whether the object remains at rest or begins moving.
+
+**D. Gravitation Laboratory**
+
+Show how gravitational force changes with:
+- Mass.
+- Separation distance.
+
+Include the inverse-square relationship.
+
+Use mathematically consistent force calculations.
+
+---
+
+## PHYS-03. Usaha dan Energi
+
+### Core coverage
+
+Include:
+- Work.
+- Force and displacement.
+- Angle between force and displacement.
+- Kinetic energy.
+- Potential energy.
+- Work-energy theorem.
+- Mechanical energy.
+- Conservation of energy.
+- Power.
+- Relevant dissipative effects.
+
+### Required micro-lessons
+
+1. Konsep Usaha.
+2. Usaha oleh Gaya Membentuk Sudut.
+3. Energi Kinetik.
+4. Energi Potensial.
+5. Teorema Usaha-Energi.
+6. Kekekalan Energi Mekanik.
+7. Daya.
+8. Aplikasi Usaha dan Energi.
+
+### Required visualizations
+
+**A. Work Laboratory**
+
+Manipulate force, displacement, and angle.
+
+Show how work changes when the angle changes.
+
+**B. Energy Transformation Simulator**
+
+Show potential energy and kinetic energy changes.
+
+**C. Mechanical Energy Conservation**
+
+Compare ideal systems with dissipative systems.
+
+**D. Power Explorer**
+
+Visualize the rate of energy transfer.
+
+Show the relationships among work, energy, and time.
+
+---
+
+## PHYS-04. Fluida Statis dan Dinamis
+
+### Core coverage
+
+Include:
+
+**Fluid Statics**
+- Density.
+- Pressure.
+- Hydrostatic pressure.
+- Pascal's Law.
+- Archimedes' Principle.
+- Buoyant force.
+
+**Fluid Dynamics**
+- Flow rate.
+- Continuity equation.
+- Bernoulli's Principle.
+- Pressure and velocity relationships.
+
+### Required micro-lessons
+
+1. Massa Jenis Fluida.
+2. Tekanan.
+3. Tekanan Hidrostatis.
+4. Hukum Pascal.
+5. Hukum Archimedes.
+6. Debit Aliran.
+7. Persamaan Kontinuitas.
+8. Prinsip Bernoulli.
+9. Aplikasi Fluida.
+
+### Required visualizations
+
+**A. Hydrostatic Pressure Laboratory**
+
+Manipulate density and depth.
+
+Display pressure changes.
+
+**B. Pascal's Law Simulator**
+
+Demonstrate hydraulic force multiplication.
+
+**C. Archimedes Laboratory**
+
+Allow users to manipulate:
+- Object volume.
+- Fluid density.
+- Submerged volume.
+
+Display buoyant force and the floating/sinking condition.
+
+**D. Continuity Laboratory**
+
+Show relationships among cross-sectional area, velocity, and volume flow rate.
+
+**E. Bernoulli Laboratory**
+
+Show the relationship between:
+- Pressure.
+- Fluid velocity.
+- Height.
+
+Make assumptions explicit.
+
+Do not claim that pressure decreases merely because a pipe narrows without implementing the correct Bernoulli model and its assumptions.
+
+---
+
+## PHYS-05. Dinamika Rotasi dan Kesetimbangan
+
+### Core coverage
+
+Include:
+- Rotational motion.
+- Torque.
+- Moment arm.
+- Moment of inertia.
+- Angular acceleration.
+- Rotational equilibrium.
+- Translational equilibrium.
+- Conditions for rigid-body equilibrium.
+
+Use additional rotational examples where appropriate to the competition level.
+
+### Required micro-lessons
+
+1. Konsep Gerak Rotasi.
+2. Momen Gaya atau Torsi.
+3. Lengan Gaya.
+4. Kesetimbangan Rotasi.
+5. Momen Inersia.
+6. Dinamika Rotasi.
+7. Kesetimbangan Benda Tegar.
+8. Aplikasi Rotasi.
+
+### Required visualizations
+
+**A. Interactive Torque Laboratory**
+
+Manipulate:
+- Force.
+- Lever arm.
+- Angle.
+- Applied torque.
+
+**B. Balance Simulator**
+
+Show the torque balance condition.
+
+**C. Moment of Inertia Explorer**
+
+Demonstrate how mass distribution affects rotational inertia.
+
+**D. Angular Motion Simulator**
+
+Where relevant, show angular velocity and angular acceleration.
+
+Do not treat torque equilibrium and full rigid-body equilibrium as the same concept.
+
+For static equilibrium, account for both:
+
+\[
+\sum F = 0
+\]
+
+and:
+
+\[
+\sum \tau = 0
+\]
+
+---
+
+## PHYS-06. Gelombang dan Bunyi
+
+### Core coverage
+
+Include:
+- Wave characteristics.
+- Amplitude.
+- Wavelength.
+- Frequency.
+- Period.
+- Propagation speed.
+- Transverse waves.
+- Longitudinal waves.
+- Superposition.
+- Interference.
+- Standing waves.
+- Sound waves.
+- Sound intensity and sound level where appropriate.
+
+### Required micro-lessons
+
+1. Pengertian Gelombang.
+2. Besaran Gelombang.
+3. Gelombang Transversal dan Longitudinal.
+4. Cepat Rambat Gelombang.
+5. Superposisi.
+6. Interferensi.
+7. Gelombang Stasioner.
+8. Bunyi dan Intensitas Bunyi.
+9. Aplikasi Gelombang.
+
+### Required visualizations
+
+**A. Wave Simulator**
+
+Manipulate:
+- Amplitude.
+- Wavelength.
+- Frequency.
+- Period.
+- Propagation speed.
+
+**B. Superposition Laboratory**
+
+Show the combination of two waves.
+
+**C. Interference Laboratory**
+
+Compare constructive and destructive interference.
+
+**D. Standing Wave Simulator**
+
+Display nodes and antinodes.
+
+**E. Sound Level Explorer**
+
+Demonstrate sound-level relationships using the logarithmic decibel scale where appropriate.
+
+Every visualized relationship must follow the mathematical model.
+
+---
+
+## PHYS-07. Kalor dan Perpindahan Panas
+
+### Core coverage
+
+Include:
+- Temperature.
+- Heat.
+- Specific heat capacity.
+- Heat capacity.
+- Sensible heat.
+- Latent heat.
+- Phase changes.
+- Calorimetry.
+- Conduction.
+- Convection.
+- Radiation.
+
+### Required micro-lessons
+
+1. Suhu dan Kalor.
+2. Kalor Jenis dan Kapasitas Kalor.
+3. Perubahan Suhu.
+4. Kalor Laten.
+5. Perubahan Wujud.
+6. Asas Black dan Kalorimetri.
+7. Konduksi.
+8. Konveksi.
+9. Radiasi.
+10. Aplikasi Perpindahan Panas.
+
+### Required visualizations
+
+**A. Heating Curve Laboratory**
+
+Show changes in temperature during heating and phase transitions.
+
+**B. Specific Heat Calculator**
+
+Allow users to change mass, specific heat, and temperature difference.
+
+**C. Calorimetry Simulator**
+
+Demonstrate heat transfer and thermal equilibrium.
+
+**D. Heat Transfer Laboratory**
+
+Build distinct simulations for:
+- Conduction.
+- Convection.
+- Radiation.
+
+Explain the mechanisms and relevant variables.
+
+Do not use one generic animation as a substitute for three fundamentally different heat-transfer mechanisms.
+
+---
+
+## PHYS-08. Listrik Dinamis
+
+### Core coverage
+
+Include:
+- Electric charge.
+- Electric current.
+- Voltage.
+- Resistance.
+- Ohm's Law.
+- Series circuits.
+- Parallel circuits.
+- Equivalent resistance.
+- Current and voltage distribution.
+- Electrical power.
+- Electrical energy.
+
+Investigate whether additional circuit laws are within the appropriate competition scope before including them as core content.
+
+### Required micro-lessons
+
+1. Muatan dan Arus Listrik.
+2. Tegangan.
+3. Hambatan.
+4. Hukum Ohm.
+5. Rangkaian Seri.
+6. Rangkaian Paralel.
+7. Rangkaian Gabungan if supported.
+8. Daya dan Energi Listrik.
+9. Analisis Rangkaian.
+
+### Required visualizations
+
+**A. Interactive Circuit Builder**
+
+Allow users to construct or select circuit configurations.
+
+**B. Series Circuit Laboratory**
+
+Show:
+- Equivalent resistance.
+- Current.
+- Voltage drop across components.
+
+**C. Parallel Circuit Laboratory**
+
+Show:
+- Equivalent resistance.
+- Branch currents.
+- Voltage across branches.
+
+**D. Electrical Power Laboratory**
+
+Display the relationship among voltage, current, resistance, and power.
+
+Ensure each displayed value is mathematically consistent.
+
+A circuit diagram must have logically correct connections, nodes, and paths.
+
+---
+
+## PHYS-09. Induksi Elektromagnetik
+
+### Core coverage
+
+Include:
+- Magnetic field.
+- Magnetic flux.
+- Changing magnetic flux.
+- Faraday's Law.
+- Lenz's Law.
+- Induced electromotive force.
+- Number of coil turns.
+- Relevant applications such as generators and transformers when appropriate.
+
+### Required micro-lessons
+
+1. Medan Magnet.
+2. Fluks Magnetik.
+3. Perubahan Fluks.
+4. Hukum Faraday.
+5. Hukum Lenz.
+6. GGL Induksi.
+7. Aplikasi Induksi Elektromagnetik.
+
+### Required visualizations
+
+**A. Magnetic Flux Laboratory**
+
+Manipulate:
+- Magnetic field strength.
+- Coil area.
+- Orientation angle.
+
+**B. Faraday's Law Laboratory**
+
+Show how induced EMF changes when magnetic flux changes over time.
+
+**C. Lenz's Law Explorer**
+
+Explain the direction of induced current and how it opposes the change producing it.
+
+**D. Generator Simulation**
+
+Demonstrate a rotating coil and the resulting induced voltage.
+
+Make the sign convention and direction of magnetic flux explicit.
+
+Do not confuse nonzero magnetic flux with changing magnetic flux.
+
+---
+
+## PHYS-10. Impuls dan Momentum
+
+### Core coverage
+
+Include:
+- Linear momentum.
+- Impulse.
+- Force-time relationship.
+- Change in momentum.
+- Conservation of momentum.
+- Collisions.
+- Elastic and inelastic collisions.
+- Coefficient of restitution when appropriate to the competition level.
+
+### Required micro-lessons
+
+1. Momentum.
+2. Impuls.
+3. Grafik Gaya terhadap Waktu.
+4. Hubungan Impuls dan Perubahan Momentum.
+5. Kekekalan Momentum.
+6. Tumbukan.
+7. Koefisien Restitusi.
+8. Aplikasi Impuls dan Momentum.
+
+### Required visualizations
+
+**A. Momentum Simulator**
+
+Manipulate mass and velocity.
+
+Display momentum as a vector where appropriate.
+
+**B. Force-Time Graph Laboratory**
+
+Show that impulse corresponds to the signed area under the force-time graph.
+
+**C. Collision Simulator**
+
+Compare:
+- Elastic collision.
+- Partially inelastic collision.
+- Perfectly inelastic collision.
+
+**D. Conservation Laboratory**
+
+Display total momentum before and after collision.
+
+**E. Restitution Explorer**
+
+Where included, demonstrate how the coefficient of restitution relates to relative velocities.
+
+Clearly state model assumptions.
+
+The existing implementation assumes that the second object is initially at rest in its collision calculation. Expand it carefully or clearly label the simplified condition.
+
+---
+
+# PART 10. PHYSICS FORMULA AND DIMENSIONAL VALIDATION
+
+Physics content requires strict mathematical and physical validation.
+
+Every formula must be checked for:
+- Correct equation.
+- Correct sign convention.
+- Correct variables.
+- Correct SI units.
+- Appropriate assumptions.
+- Valid input ranges.
+- Dimensional consistency.
+
+Use consistent SI units.
+
+When a question specifies \(g=10\text{ m/s}^2\), use that value.
+
+When it specifies \(g=9.8\text{ m/s}^2\), use that value.
+
+Do not silently switch gravitational acceleration conventions within a single problem.
+
+Distinguish:
+- Scalar and vector quantities.
+- Distance and displacement.
+- Speed and velocity.
+- Mass and weight.
+- Heat and temperature.
+- Pressure and force.
+- Current and voltage.
+- Momentum and kinetic energy.
+
+All simulations must derive displayed outputs from deterministic mathematical functions that can be tested independently from the UI.
+
+---
+
+# PART 11. VISUALIZATION ENGINEERING
+
+Visualization is a central learning mechanism for both worlds.
+
+However, their visualization styles must remain distinct.
+
+## Statistical World
+
+Prioritize:
+- Data charts.
+- Histograms.
+- Pie charts.
+- Line charts.
+- Box plots.
+- Distribution curves.
+- Sampling population models.
+- Probability diagrams.
+- Statistical calculators.
+
+## Physics World
+
+Prioritize:
+- Physical animations.
+- Force vectors.
+- Motion graphs.
+- Energy transformations.
+- Fluid models.
+- Wave animations.
+- Heating curves.
+- Circuit diagrams.
+- Magnetic field and flux models.
+- Momentum and collision diagrams.
+
+### Shared visualization requirements
+
+Every visualization must:
+
+1. Have a specific learning objective.
+2. Display a descriptive title.
+3. Explain what the user is exploring.
+4. Label relevant axes and units.
+5. Show the governing formula where appropriate.
+6. Provide meaningful parameter controls.
+7. Update when parameters change.
+8. Display relevant numerical results.
+9. Explain what the result means.
+10. Handle invalid inputs and boundary cases.
+11. Be responsive on desktop and mobile.
+12. Have a corresponding mathematical or logical validation test.
+
+Do not make controls interactive merely for the appearance of interactivity.
+
+Every slider, button, and selector must produce an educationally meaningful change.
+
+Use appropriate diagrams instead of forcing all topics into Cartesian graphs.
+
+---
+
+# PART 12. LESSON ENGINE RECONSTRUCTION
+
+Both worlds currently use generic lesson generators.
+
+Reconstruct their lesson architecture.
+
+Each micro-lesson must have:
+
+- Unique lesson ID.
+- Topic ID.
+- Subtopic ID.
+- Order.
+- Learning objective.
+- Core explanation.
+- Key terminology.
+- Key formulas where relevant.
+- Visualization assignment.
+- Worked example.
+- Question assignment.
+- Completion criteria.
+- Estimated duration.
+- XP reward.
+- Source reference.
+
+## Pedagogical differentiation
+
+Statistics and Physics must not be taught identically.
+
+### Statistics lessons
+
+Emphasize:
+- Classification.
+- Data manipulation.
+- Statistical calculation.
+- Graph interpretation.
+- Probability reasoning.
+- Model selection.
+
+### Physics lessons
+
+Emphasize:
+- Physical intuition.
+- Phenomenon observation.
+- Physical variables.
+- Mathematical models.
+- Visual experimentation.
+- Calculation.
+- Interpretation.
+
+Use the following general progression where appropriate:
+
+1. Concept Discovery.
+2. Intuitive Explanation.
+3. Visualization.
+4. Formula and Mathematical Reasoning.
+5. Worked Example.
+6. Guided Practice.
+7. Independent Practice.
+8. Mastery Checkpoint.
+
+Do not force all topics to contain exactly eight lessons.
+
+Determine the appropriate lesson architecture for each topic.
+
+A lesson about measurement scales should not be structured exactly like a lesson about compound probability.
+
+A lesson about kinematics should not have the same teaching flow as electromagnetic induction.
+
+Every lesson must contribute a distinct competency.
+
+---
+
+# PART 13. QUESTION BANK RECONSTRUCTION
+
+The current question banks are too small for meaningful mastery tracking.
+
+Develop a broader and more balanced question bank.
+
+### Initial development target
+
+Approximately:
+
+- 8–12 validated questions per topic.
+- Additional questions for complex topics.
+- Distinct competencies across questions.
+- Balanced Easy, Medium, and Hard coverage.
+
+This is a development target, not an official examination distribution.
+
+### Question types for Learning Mode
+
+Use:
+
+- Multiple Choice.
+- Multiple Select where appropriate.
+- Numerical Answer.
+- Graph Interpretation.
+- Diagram Interpretation.
+- Scenario-Based Problems.
+- Classification.
+- Matching.
+- Calculation.
+- Conceptual Reasoning.
+
+### Competitive Arena
+
+Maintain the official multiple-choice format.
+
+Question metadata must include:
+
+- Unique question ID.
+- World ID.
+- Topic ID.
+- Subtopic ID.
+- Competency.
+- Difficulty.
+- Question type.
+- Prompt.
+- Options.
+- Correct answer.
+- Explanation.
+- Distractor rationale.
+- Source reference.
+- Verification status.
+
+### Quality of explanations
+
+Do not merely display the correct answer.
+
+Explain:
+1. What concept is being tested.
+2. Which information is relevant.
+3. Which formula or reasoning method is appropriate.
+4. How the solution is obtained.
+5. Why the answer is correct.
+6. Why common distractors are incorrect.
+
+For Statistics, explain incorrect statistical interpretations.
+
+For Physics, explain incorrect physical assumptions and calculation mistakes.
+
+Generate original questions that test the guidebook's competencies.
+
+Do not simply duplicate every source example.
+
+---
+
+# PART 14. MASTERY ENGINE
+
+Recalibrate the existing mastery system.
+
+Mastery must represent genuine competence.
+
+For Statistics, measure:
+- Conceptual understanding.
+- Calculation accuracy.
+- Graph interpretation.
+- Statistical method selection.
+- Probability reasoning.
+- Distribution recognition.
+
+For Physics, measure:
+- Physical understanding.
+- Formula selection.
+- Calculation accuracy.
+- Unit consistency.
+- Graph interpretation.
+- Physical model interpretation.
+
+Do not use one generic competency model without considering these differences.
+
+Track separately:
+
+- Learning Progress.
+- Practice Performance.
+- Competency Mastery.
+- Retention.
+
+Do not reward repeated identical questions as though they were independent demonstrations of mastery.
+
+Provide transparent feedback explaining what is mastered and what needs improvement.
+
+Implement spaced repetition for:
+- Incorrect answers.
+- Repeated misconceptions.
+- Weak competencies.
+- Previously mastered concepts that need retention checks.
+
+---
+
+# PART 15. CROSS-WORLD APPLICATION
+
+Although the two worlds must remain separate, selected applications may connect Statistics and Physics with the broader Industrial Engineering ecosystem.
+
+Examples:
+
+1. Statistical Sampling + Quality Inspection.
+2. Probability Distributions + Production Defect Analysis.
+3. Descriptive Statistics + Time Study.
+4. Kinematics + Conveyor Systems.
+5. Work and Energy + Machine Efficiency.
+6. Fluid Dynamics + Industrial Pipelines.
+7. Heat Transfer + Industrial Processing.
+8. Electricity + Manufacturing Energy Consumption.
+
+These should be supplementary applications.
+
+Do not change the official topic classifications.
+
+Use realistic examples where possible.
+
+---
+
+# PART 16. TECHNICAL ARCHITECTURE
+
+Preserve the existing technology stack.
+
+Current application technologies include:
+
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- KaTeX.
+- Recharts.
+- Existing local persistence architecture.
+
+Do not unnecessarily replace the current stack.
+
+Refactor large visualization components when appropriate.
+
+Suggested directory structure:
+
+```text
+components/
+└── visualizations/
+    ├── statistics/
+    │   ├── StatisticsFoundationsLab.tsx
+    │   ├── DataClassificationLab.tsx
+    │   ├── SamplingLab.tsx
+    │   ├── DataPropertiesLab.tsx
+    │   ├── ProbabilityLab.tsx
+    │   └── DistributionLab.tsx
+    │
+    └── physics/
+        ├── KinematicsLab.tsx
+        ├── NewtonLawLab.tsx
+        ├── EnergyLab.tsx
+        ├── FluidLab.tsx
+        ├── RotationLab.tsx
+        ├── WaveLab.tsx
+        ├── HeatLab.tsx
+        ├── ElectricCircuitLab.tsx
+        ├── ElectromagneticInductionLab.tsx
+        └── MomentumLab.tsx
+```
+
+Adapt this structure to the actual repository.
+
+Use reusable components for:
+- Sliders.
+- Coordinate systems.
+- Chart axes.
+- Legends.
+- Formula displays.
+- Parameter controls.
+- Mathematical result displays.
+- Diagram annotations.
+
+Do not sacrifice topic-specific pedagogical needs just to maximize component reuse.
+
+## Data architecture
+
+Support:
+
+- World.
+- Unit.
+- Topic.
+- Subtopic.
+- MicroLesson.
+- LearningObjective.
+- Formula.
+- Visualization.
+- WorkedExample.
+- Question.
+- SourceReference.
+- VerificationStatus.
+- Competency.
+- MasteryRecord.
+
+Preserve existing topic IDs whenever possible.
+
+Do not invalidate stored progress.
+
+If a migration is necessary, implement a safe migration process.
+
+---
+
+# PART 17. AUTOMATED TESTING AND VALIDATION
+
+Do not declare completion just because the application compiles.
+
+Every important calculation and visualization must be tested.
+
+## A. Statistical tests
+
+Test:
+- Mean.
+- Median.
+- Mode.
+- Grouped mean.
+- Grouped median.
+- Grouped mode.
+- Sample variance.
+- Population variance.
+- Standard deviation.
+- Quartiles.
+- IQR.
+- Skewness.
+- Z-score.
+- Outlier boundaries.
+- Sampling methods.
+- Probability intersection.
+- Probability union.
+- Conditional probability.
+- Independence.
+- Permutations.
+- Combinations.
+- Binomial PMF.
+- Poisson probability.
+- Normal density.
+- Distribution normalization.
+
+Test edge cases:
+- Empty datasets.
+- Single observations.
+- Repeated values.
+- Negative values where permitted.
+- Zero probability.
+- Probabilities equal to one.
+- Invalid distribution parameters.
+- Odd and even sample sizes.
+- Grouped data with empty or invalid classes.
+
+Clearly document quartile and rounding conventions.
+
+## B. Physics tests
+
+Test:
+- Kinematics equations.
+- Velocity and acceleration.
+- Free-body force balances.
+- Static and kinetic friction conditions.
+- Gravitational force.
+- Work.
+- Kinetic energy.
+- Potential energy.
+- Power.
+- Hydrostatic pressure.
+- Pascal's law.
+- Archimedes' principle.
+- Continuity.
+- Bernoulli calculations.
+- Torque.
+- Rotational equilibrium.
+- Moment of inertia.
+- Wave relationships.
+- Heat calculations.
+- Heat-transfer models.
+- Ohm's law.
+- Equivalent resistance.
+- Branch current.
+- Electrical power.
+- Magnetic flux.
+- Faraday's law.
+- Momentum.
+- Impulse.
+- Collision equations.
+
+Test:
+- Zero values.
+- Negative direction conventions.
+- Boundary conditions.
+- Unit conversions.
+- Invalid inputs.
+- Energy and momentum conservation where applicable.
+
+Use dimensional analysis to detect invalid formulas.
+
+## C. Learning engine tests
+
+Test:
+- Topic coverage.
+- Unique lesson IDs.
+- Valid prerequisite dependencies.
+- Visualization registration.
+- Lesson-specific examples.
+- Lesson-to-question assignments.
+- Correct answers.
+- Explanation consistency.
+- Mastery thresholds.
+- Progress persistence.
+- Existing saved-user progress.
+
+## D. Visualization tests
+
+Verify that:
+- Graph values match the mathematical model.
+- Axes and units are correct.
+- Parameter changes update the correct variables.
+- Boundary cases do not break rendering.
+- All registered visualization types have explicit implementations.
+- No unrelated visualization is used as an implicit fallback.
+
+---
+
+# PART 18. DESIGN AND UX
+
+Preserve the existing IE ITS Academy identity.
+
+Both worlds must feel like part of the same ecosystem, but they must have distinct learning experiences.
+
+### Statistical World
+
+A data-oriented analytical environment.
+
+Use:
+- Clear data tables.
+- Statistical charts.
+- Distributions.
+- Probability models.
+- Interactive sampling.
+- Statistical experimentation.
+
+### Physics World
+
+A physical simulation environment.
+
+Use:
+- Animated physical models.
+- Clear vector diagrams.
+- Interactive graphs.
+- Physical experiments.
+- Force and energy displays.
+- Circuit and wave simulations.
+
+The experience must be:
+- Modern.
+- Intuitive.
+- Responsive.
+- Academically credible.
+- Engaging.
+- Focused on learning.
+
+Avoid excessive UI clutter.
+
+Do not bury explanations inside complex dashboards.
+
+Break concepts into understandable micro-learning sections.
+
+Use animation only when it improves conceptual understanding.
+
+---
+
+# PART 19. IMPLEMENTATION SEQUENCE
+
+Execute the work in the following order.
+
+## PHASE 1: SOURCE AND REPOSITORY AUDIT
+
+- Locate the existing guidebook.
+- Inspect Statistics pages 116–150.
+- Extract the full six-topic Statistics syllabus.
+- Inspect the official ten-topic Physics syllabus.
+- Audit existing Statistics and Physics implementations.
+- Identify missing concepts, incorrect formulas, and visualization gaps.
+- Prepare source mapping.
+
+Do not ask me to upload the guidebook again before checking available files.
+
+## PHASE 2: CURRICULUM RECONSTRUCTION
+
+Reconstruct six Statistics topics and ten Physics topics.
+
+Build topic-specific micro-lessons.
+
+Establish prerequisites.
+
+Separate core content and enrichment.
+
+## PHASE 3: MATHEMATICAL AND PHYSICAL MODELS
+
+Implement and validate reusable calculation functions.
+
+Separate mathematical logic from React visualizations.
+
+## PHASE 4: VISUALIZATION ENGINEERING
+
+Improve Statistics and Physics visualization components.
+
+Add missing interactive visualizations.
+
+Make sure captions and displayed outputs accurately reflect actual behavior.
+
+## PHASE 5: QUESTION BANK
+
+Expand both question banks.
+
+Assign questions to relevant competencies and lessons.
+
+Validate every answer and explanation.
+
+## PHASE 6: MASTERY ENGINE
+
+Adapt competency measurement to Statistics and Physics.
+
+Implement transparent mastery and review behavior.
+
+## PHASE 7: QUALITY ASSURANCE
+
+Run automated tests.
+
+Test lesson flows.
+
+Test calculations.
+
+Test visualization accuracy.
+
+Test responsive layouts.
+
+Verify persistence.
+
+Fix all detected critical problems before reporting completion.
+
+---
+
+# PART 20. EXPECTED FINAL REPORT
+
+When implementation is complete, provide a detailed report with:
+
+1. Source mapping for Statistics.
+2. Academic references used for Physics.
+3. Six reconstructed Statistics topics.
+4. Ten reconstructed Physics topics.
+5. Subtopic and micro-lesson architecture.
+6. Improved and newly created visualizations.
+7. Question bank expansion.
+8. Formula and calculation validation.
+9. Mastery engine improvements.
+10. Automated testing results.
+11. Source verification status.
+12. Remaining issues and limitations.
+
+Include direct links to changed repository files and relevant commits.
+
+Clearly separate:
+- Completed work.
+- Partially completed work.
+- Pending verification.
+- Enrichment content.
+- Remaining technical risks.
+
+Never report a placeholder as a completed feature.
+
+Never claim that content has been verified against the guidebook unless it has actually been checked.
+
+---
+
+# FINAL PRODUCT DIRECTIVE
+
+I want Statistical World to become an interactive data-to-decision laboratory.
+
+I should be able to:
+- Explore datasets.
+- Understand measurement scales.
+- Experiment with sampling.
+- Analyze statistical properties.
+- Manipulate probability models.
+- Compare distributions.
+- Interpret statistical results.
+
+I want Physics World to become an interactive physical phenomena laboratory.
+
+I should be able to:
+- Observe motion.
+- Manipulate forces.
+- Understand energy transformations.
+- Explore fluid systems.
+- Experiment with rotational equilibrium.
+- Visualize waves.
+- Explore thermal phenomena.
+- Construct electrical models.
+- Understand electromagnetic induction.
+- Simulate collisions and momentum.
+
+Both worlds should provide a structured, continuous learning experience with a meaningful progression from basic concepts to competitive problems.
+
+**Do not build two digital textbooks. Build two interactive learning laboratories.**
+
+Prioritize:
+1. Academic accuracy.
+2. Source fidelity.
+3. Conceptual clarity.
+4. Meaningful visualization.
+5. Valid worked examples.
+6. Competency-based assessment.
+7. A cohesive learning experience.
+
+Inspect the actual repository and the previously supplied guidebook first.
+
+Then implement the reconstruction directly.
+
+Do not stop after producing a proposal.
+
+Take responsibility for implementation decisions, document important changes, and validate your work before declaring completion.

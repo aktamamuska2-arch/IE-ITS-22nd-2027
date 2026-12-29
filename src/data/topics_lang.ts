@@ -1,0 +1,1906 @@
+import type { SourceReference, Topic } from '../types/academy';
+
+const LANG_SOURCE_REF: SourceReference = {
+  documentName: 'Guidebook IE 101 22nd Edition',
+  page: 'hlm. 16–17',
+  section: 'Kisi-kisi Bahasa Inggris',
+  note: 'Menentukan daftar 9 topik resmi; penjelasan linguistik, teks bacaan, dan soal merupakan materi pembelajaran terstruktur.',
+};
+
+export const LANGUAGE_TOPICS: Topic[] = [
+  // ==================== TOPIC 1: Reading / Understanding Paragraphs ====================
+  {
+    id: 'lang-01',
+    worldId: 'language',
+    order: 1,
+    title: 'Reading/Understanding Paragraphs',
+    englishTerm: 'Paragraph Cohesion & Discourse Analysis',
+    strand: 'reading_comprehension',
+    unitName: 'Strand A: Reading Comprehension & Interpretation',
+    unitOrder: 1,
+    summary:
+      'Memahami organisasi paragraf (topic sentence, supporting evidence, example, contrast, conclusion), kohesi & koherensi, discourse markers, serta pronoun reference.',
+    whyItMatters:
+      'Membaca paragraf secara struktural mencegah salah tafsir makna antarkalimat dan mempercepat pengerjaan soal bacaan panjang.',
+    estimatedMinutes: 42,
+    vizType: 'lang_paragraph',
+    vizTitle: 'Paragraph Annotation Studio',
+    vizCaption:
+      'Klik kalimat pada beberapa wacana untuk memeriksa peran retorisnya (Topic Sentence, Evidence, Example, Contrast, Concession, Conclusion), penanda wacana, dan rujukan pronomina.',
+    keyConcepts: [
+      'Topic sentence memuat klaim utama paragraf; supporting sentences memperjelas lewat bukti atau contoh',
+      'Discourse markers menandai arah logika: sebab-akibat (therefore, consequently), kontras (however, in contrast), konsesi (although, nevertheless), penambahan (furthermore), urutan (first, subsequently)',
+      'Pronomina (it, they, this, such, that) dan frasa rujukan menjaga benang merah antar kalimat',
+    ],
+    subtopics: [
+      { id: 'lang-01-a', title: 'Paragraph Organization & Cohesion', description: 'Peran Topic Sentence, Evidence, Example, dan Conclusion', competency: 'Struktur Paragraf' },
+      { id: 'lang-01-b', title: 'Discourse Markers', description: 'Penanda sebab-akibat, kontras, konsesi, adisi, dan urutan', competency: 'Hubungan Logis' },
+      { id: 'lang-01-c', title: 'Pronoun & Lexical Reference', description: 'Menelusuri rujukan pronomina lintas klausa dan kalimat', competency: 'Referensi Teks' },
+    ],
+    keyFormulas: [],
+    workedExample: {
+      title: 'Mengurai Hubungan Contrast & Cause-Effect dalam Paragraf',
+      problem:
+        'Pada kalimat: "Broad leaves shade asphalt, while transpiration cools the air. However, saplings fail without irrigation. Therefore, maintenance matters." — apa fungsi "However" dan "Therefore"?',
+      steps: [
+        {
+          label: 'Analisis arah kalimat kedua ("However")',
+          explanation: '"However" membalik potensi positif menjadi syarat kegagalan bila irigasi diabaikan (Contrast / Qualification).',
+        },
+        {
+          label: 'Tarik benang merah penutup ("Therefore")',
+          explanation: '"Therefore" menyimpulkan keharusan perawatan jangka panjang sebagai konsekuensi logis dua kalimat sebelumnya.',
+        },
+      ],
+      conclusion: '"However" membatasi klaim dengan kontras praktis, sedangkan "Therefore" merangkum konsekuensi kebijakan.',
+    },
+    prerequisites: [],
+    contentVerified: false,
+    verificationStatus: 'source_matched',
+    sourceRef: LANG_SOURCE_REF,
+    lessons: [
+      {
+        id: 'lang-01-l1',
+        topicId: 'lang-01',
+        subtopicId: 'lang-01-a',
+        order: 1,
+        title: 'Topic Sentence, Evidence, Example & Cohesion',
+        kind: 'concept',
+        durationMinutes: 10,
+        learningObjectives: [
+          'Membedakan Topic Sentence (klaim induk) dari Supporting Evidence dan Example',
+          'Mengenali bagaimana Cohesion (ikatan kata/gramatika) dan Coherence (kepaduan makna) bekerja',
+        ],
+        intro:
+          'Sebuah paragraf akademik bukan kumpulan kalimat acak; setiap kalimat mengemban peran spesifik terhadap gagasan induk paragraf.',
+        exploration: [
+          {
+            heading: 'Anatomi Kalimat dalam Paragraf',
+            body: 'Umumnya satu kalimat bertindak sebagai Topic Sentence (klaim utama), diikuti Supporting Evidence (penjelasan mekanisme atau fakta), Example (ilustrasi konkret), lalu Conclusion.',
+            bullets: [
+              'Topic Sentence: menyatakan gagasan pengendali (controlling idea) yang cukup luas untuk dibuktikan kalimat sesudahnya.',
+              'Supporting Evidence: memaparkan alasan, data, atau proses mekanis yang membenarkan klaim.',
+              'Example: mempersempit bukti menjadi kasus konkret (sering diawali "For example" atau "For instance").',
+            ],
+          },
+          {
+            heading: 'Cohesion vs Coherence (Kohesi & Koherensi)',
+            body: 'Cohesion adalah perekat permukaan bahasa (kata ganti, transisi), sedangkan Coherence adalah logika alur gagasan sehingga paragraf terasa masuk akal secara utuh.',
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Memetakan Peran Kalimat di Wacana Urban Cooling',
+          problem:
+            'Klaim "Expanding urban tree canopies offers cost-effective heat defense" diikuti kalimat tentang "neighborhoods with dense street trees record lower cooling bills". Apa perannya?',
+          steps: [
+            { label: 'Identifikasi klaim pengendali', explanation: 'Kalimat pertama bersifat menyeluruh (cost-effective heat defense).' },
+            { label: 'Periksa penanda "For example"', explanation: 'Kalimat contoh membuktikan biaya listrik turun secara konkret di lingkungan berkanopi.' },
+          ],
+          conclusion: 'Kalimat pertama adalah Topic Sentence; kalimat contoh adalah Example yang menguatkannya.',
+        },
+        vizType: 'lang_paragraph',
+        vizMode: 'pas-urban-cooling',
+        vizTitle: 'Studio Anotasi: Urban Tree Canopies',
+        vizCaption: 'Klik setiap kalimat pada paragraf Urban Cooling untuk melihat peran dan penandanya.',
+        passageId: 'pas-urban-cooling',
+        questionIds: ['ql-01-1'],
+        xpReward: 30,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+      {
+        id: 'lang-01-l2',
+        topicId: 'lang-01',
+        subtopicId: 'lang-01-b',
+        order: 2,
+        title: 'Discourse Markers: Contrast, Concession, Cause-Effect & Sequence',
+        kind: 'exploration',
+        durationMinutes: 11,
+        learningObjectives: [
+          'Membedakan fungsi logis contrast/concession (however, although, nevertheless), cause-effect (therefore, consequently), addition (furthermore), dan sequence (first, subsequently)',
+          'Menghindari kekeliruan membaca kalimat kontras sebagai pengulangan',
+        ],
+        intro:
+          'Discourse markers (penanda wacana) berfungsi seperti rambu lalu lintas argumen: memberi sinyal apakah kalimat berikutnya memperkuat, membalik, mengurutkan, atau menyimpulkan.',
+        exploration: [
+          {
+            heading: 'Lima Keluarga Discourse Markers Utama',
+            body: 'Mengenali keluarga kata hubung secara otomatis meningkatkan kecepatan membaca dan akurasi inferensi kontekstual:',
+            bullets: [
+              'Cause-Effect: therefore, consequently, as a result, because → menghubungkan sebab dan akibat.',
+              'Contrast: however, in contrast, whereas, by contrast → mempertentangkan dua hal yang berbeda.',
+              'Concession: although, nevertheless, still, even so → mengakui poin sebelumnya sebelum memunculkan batasan/pengecualian.',
+              'Addition & Sequence: furthermore, moreover (tambahan); first, subsequently, finally (urutan waktu/proses).',
+            ],
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Memilih Marker pada Trade-off Logistik Udara vs Laut',
+          problem: '"Air freight is fast; ___, its carbon footprint is vastly higher than maritime shipping." Pilih penanda yang tepat.',
+          steps: [
+            { label: 'Bandingkan muatan klausa 1 vs klausa 2', explanation: 'Klausa 1 positif (fast), klausa 2 negatif/biaya lingkungan (vastly higher footprint).' },
+            { label: 'Eliminasi penanda searah', explanation: '"Therefore" (akibat) dan "furthermore" (tambahan searah) keliru; pilih penanda kontras "however".' },
+          ],
+          conclusion: 'Gunakan "however" karena arah evaluasi berbalik dari keunggulan kecepatan ke kelemahan emisi.',
+        },
+        vizType: 'lang_paragraph',
+        vizMode: 'pas-microgrids',
+        vizTitle: 'Studio Anotasi: Sequence & Contrast pada Microgrids',
+        vizCaption: 'Amati bagaimana "First ... subsequently" menata urutan teknis, lalu "Nevertheless" membalik ke kendala biaya.',
+        passageId: 'pas-microgrids',
+        questionIds: ['ql-01-4', 'ql-01-5', 'ql-01-8'],
+        xpReward: 35,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+      {
+        id: 'lang-01-l3',
+        topicId: 'lang-01',
+        subtopicId: 'lang-01-c',
+        order: 3,
+        title: 'Pronoun Reference & Cross-Clause Cohesion',
+        kind: 'reasoning',
+        durationMinutes: 10,
+        learningObjectives: [
+          'Melacak anteseden kata ganti (it, they, that, which, this + noun) secara gramatikal dan semantis',
+          'Menghindari jebakan memilih kata benda yang lebih jauh tetapi tidak cocok jumlah atau perannya',
+        ],
+        intro:
+          'Soal Pronoun Reference menguji ketelitian Anda memastikan objek atau gagasan mana yang diwakili oleh kata ganti atau frasa demonstratif seperti "this familiarity" atau "they".',
+        exploration: [
+          {
+            heading: 'Tiga Aturan Menentukan Pronoun Reference',
+            body: 'Jangan menebak berdasarkan kata yang paling mencolok. Terapkan pengecekan berlapis:',
+            bullets: [
+              'Cek Number & Person Agreement: singular (it, this, that) vs plural (they, these, those).',
+              'Cek Proximity & Role: untuk relative pronoun ("that/which"), lihat nomina tepat di depannya; untuk "this + abstract noun" ("this familiarity"), rangkum inti klausa sebelumnya.',
+              'Substitusi Ulang: masukkan kandidat jawaban menggantikan pronoun tersebut—apakah maknanya konsisten dengan predikat kalimat?',
+            ],
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Menelusuri "this familiarity" pada Wacana Spacing Effect',
+          problem:
+            'Kalimat 1 membahas membaca ulang catatan memberi rasa lancar yang menipu; Kalimat 2 menyebut "this familiarity rarely survives beyond 48 hours." Apa rujukannya?',
+          steps: [
+            { label: 'Cari nomina sepadan di klausa dekat', explanation: '"Familiarity" berpadanan makna dengan "feels effortless" dan "sense of fluency" dari membaca ulang berulang-ulang.' },
+            { label: 'Uji substitusi makna', explanation: 'Rasa akrab/lancar sesaat akibat re-reading memang cepat pudar dalam 48 jam—cocok secara semantis.' },
+          ],
+          conclusion: '"This familiarity" merujuk pada kesan mudah semu akibat mengulang bacaan.',
+        },
+        vizType: 'lang_paragraph',
+        vizMode: 'pas-spacing-effect',
+        vizTitle: 'Studio Anotasi: Pronoun Reference pada Spacing Effect',
+        vizCaption: 'Nyalakan layer Pronoun Reference untuk menyoroti hubungan "this familiarity" dengan klausa sebelumnya.',
+        passageId: 'pas-spacing-effect',
+        questionIds: ['ql-01-2', 'ql-01-3'],
+        xpReward: 35,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+      {
+        id: 'lang-01-l4',
+        topicId: 'lang-01',
+        subtopicId: 'lang-01-b',
+        order: 4,
+        title: 'Checkpoint: Cohesion & Contextual Inference',
+        kind: 'checkpoint',
+        durationMinutes: 11,
+        learningObjectives: [
+          'Mengintegrasikan pemahaman discourse markers, konsesi, dan inferensi sebab-akibat pada teks padat',
+        ],
+        intro:
+          'Uji ketelitian membaca paragraf penuh dalam kondisi bervariasi sebelum melangkah ke ekstraksi gagasan utama.',
+        exploration: [
+          {
+            heading: 'Strategi Membaca Berlapis',
+            body: 'Saat menghadapi teks panjang di kompetisi, lingkari dalam benak Anda setiap kata hubung kontras ("Yet", "Still") dan sebab-akibat ("Because", "Consequently")—di sanalah inti pertanyaan sering bersembunyi.',
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Membaca Konsesi "Still" pada Biaya Kemasan Pakai Ulang',
+          problem: 'Mengapa penulis menutup argumen kemasan dengan kata "Still, adopting reusable containers proves viable only if..."?',
+          steps: [
+            { label: 'Tangkap fungsi konsesif "Still"', explanation: 'Meski secara siklus hidup peti polimer lebih hemat, ada syarat batas 90% pengembalian agar model tersebut tidak merugi.' },
+          ],
+          conclusion: '"Still" mengikat pembaca agar tidak mengabaikan syarat praktis pengembalian armada peti.',
+        },
+        vizType: 'lang_paragraph',
+        vizMode: 'pas-automation-paradox',
+        vizTitle: 'Studio Anotasi: Complex Academic Paragraph',
+        passageId: 'pas-automation-paradox',
+        questionIds: ['ql-01-6', 'ql-01-7', 'ql-01-9'],
+        checkpointPassThreshold: 0.67,
+        xpReward: 50,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+    ],
+  },
+
+  // ==================== TOPIC 2: Main Idea of Text / Paragraph ====================
+  {
+    id: 'lang-02',
+    worldId: 'language',
+    order: 2,
+    title: 'Main Idea of Text/Paragraph',
+    englishTerm: 'Main Idea, Purpose & Distractor Testing',
+    strand: 'reading_comprehension',
+    unitName: 'Strand A: Reading Comprehension & Interpretation',
+    unitOrder: 1,
+    summary:
+      'Membedakan Topic vs Main Idea vs Author Purpose, menemukan Stated & Implied Main Idea, memetakan Supporting Details, dan menyaring 4 jenis distraktor.',
+    whyItMatters:
+      'Soal Main Idea muncul hampir di setiap wacana ujian; ketajaman menyaring opsi Too Narrow/Broad menentukan ketepatan membaca menyeluruh.',
+    estimatedMinutes: 45,
+    vizType: 'lang_mainidea',
+    vizTitle: 'Main Idea Evidence Map',
+    vizCaption:
+      'Eksplorasi simpul gagasan utama di tengah yang terhubung ke bukti pendukung, lalu uji kandidat pernyataan untuk mendeteksi Too Broad, Too Narrow, Partly True, atau Unsupported.',
+    keyConcepts: [
+      'Topic adalah subjek pembicaraan (frasa benda); Main Idea adalah pernyataan klaim lengkap yang merangkum keseluruhan teks',
+      'Stated Main Idea tertulis eksplisit dalam satu kalimat; Implied Main Idea dirangkai dari sintesis kalimat-kalimat pendukung',
+      'Empat distraktor klasik: (1) Too Broad, (2) Too Narrow, (3) Partly True, (4) Unsupported / Contradictory',
+    ],
+    subtopics: [
+      { id: 'lang-02-a', title: 'Topic vs Main Idea & Stated/Implied', description: 'Merumuskan gagasan utama baik eksplisit maupun implisit', competency: 'Gagasan Utama' },
+      { id: 'lang-02-b', title: 'Evidence & Author Purpose', description: 'Menguji hubungan detail pendukung dan tujuan penulis', competency: 'Tujuan & Bukti' },
+      { id: 'lang-02-c', title: 'Four Distractor Archetypes', description: 'Mendiagnosis Too Broad, Too Narrow, Partly True, dan Unsupported', competency: 'Eliminasi Distraktor' },
+    ],
+    keyFormulas: [],
+    workedExample: {
+      title: 'Menguji Kandidat Gagasan Utama terhadap Cakupan Teks',
+      problem:
+        'Pada teks dua paragraf tentang Cramming vs Distributed Practice, mengapa "Learners should stop using highlighters" bukan Main Idea?',
+      steps: [
+        { label: 'Bandingkan terhadap seluruh teks', explanation: 'Highlighting hanya disebut sepintas di kalimat 2 paragraf 1 sebagai contoh familiaritas semu.' },
+        { label: 'Klasifikasikan cacat opsi', explanation: 'Ia meleset dari gagasan utama pembanding dua metode belajar dan terlalu sempit (Too Narrow / Partial misreading).' },
+      ],
+      conclusion: 'Gagasan utama harus memayungi paragraf 1 dan paragraf 2 sekaligus.',
+    },
+    prerequisites: ['lang-01'],
+    contentVerified: false,
+    verificationStatus: 'source_matched',
+    sourceRef: LANG_SOURCE_REF,
+    lessons: [
+      {
+        id: 'lang-02-l1',
+        topicId: 'lang-02',
+        subtopicId: 'lang-02-a',
+        order: 1,
+        title: 'Topic vs Stated & Implied Main Idea',
+        kind: 'concept',
+        durationMinutes: 10,
+        learningObjectives: [
+          'Membedakan Topic (kata/frasa benda) dengan Main Idea (klaim lengkap tentang topik)',
+          'Mengidentifikasi kapan Main Idea dinyatakan langsung (Stated) atau tersirat lintas paragraf (Implied)',
+        ],
+        intro:
+          'Banyak peserta memilih jawaban hanya karena terasa umum atau terdengar "penting". Padahal Main Idea memiliki aturan uji cakupan (umbrella test) yang ketat.',
+        exploration: [
+          {
+            heading: 'Formula Uji Main Idea: Topic + Controlling Claim',
+            body: 'Topik menjawab pertanyaan "Teks ini tentang apa?" dalam 2–5 kata (mis. "Community solar microgrids"). Main Idea menjawab "Apa poin terpenting penulis mengenai topik itu?" dalam kalimat utuh yang mencakup seluruh bagian teks.',
+            bullets: [
+              'Stated Main Idea: kalimat di awal (deduktif) atau akhir (induktif) sudah merangkum semua detail pendukung.',
+              'Implied Main Idea: gagasan utama tidak tertuang dalam satu kalimat tunggal—Anda wajib menggabungkan ide kunci Paragraf 1 + syarat/kontras pada Paragraf 2.',
+            ],
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Sintesis Implied Main Idea pada Microgrids',
+          problem: 'Bagaimana merumuskan Main Idea jika kalimat 1 memuji ketahanan microgrid, namun kalimat 3–5 membahas biaya mahal dan keterbatasan teknisi?',
+          steps: [
+            { label: 'Ekstrak klaim setiap bagian', explanation: 'Bagian 1 = manfaat ketahanan saat blackout; Bagian 2 = kendala biaya awal & kebutuhan teknisi.' },
+            { label: 'Gabungkan keduanya dengan hubungan konsesi', explanation: 'Microgrids memperkuat ketahanan energi, meskipun biaya awal dan teknisi masih membatasi adopsinya.' },
+          ],
+          conclusion: 'Opsi yang hanya memuji microgrid mengabaikan separuh teks; Main Idea sejati memadukan kedua sisi.',
+        },
+        vizType: 'lang_mainidea',
+        vizMode: 'pas-microgrids',
+        vizTitle: 'Evidence Map: Implied Main Idea Synthesis',
+        passageId: 'pas-microgrids',
+        questionIds: ['ql-02-1', 'ql-02-3'],
+        xpReward: 30,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+      {
+        id: 'lang-02-l2',
+        topicId: 'lang-02',
+        subtopicId: 'lang-02-b',
+        order: 2,
+        title: 'Supporting Details, Evidence & Author Purpose',
+        kind: 'exploration',
+        durationMinutes: 10,
+        learningObjectives: [
+          'Membedakan klaim utama, bukti pendukung spesifik, dan tujuan retoris penulis (Author Purpose)',
+        ],
+        intro:
+          'Main Idea menjawab "apa pesannya", sedangkan Author Purpose menjawab "mengapa penulis menulis teks ini" (mis. menjelaskan mekanisme, membandingkan opsi, mengkritisi asumsi, atau menimbang pro-kontra).',
+        exploration: [
+          {
+            heading: 'Verifikasi Jalur Bukti (Evidence Mapping)',
+            body: 'Setiap kalimat pendukung harus terhubung logis ke Main Idea. Jika satu detail berdiri sendiri hanya sebagai contoh mekanisme atau angka spesifik, detail tersebut tidak boleh dipromosikan menjadi gagasan utama.',
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Membedakan Supporting Detail vs Purpose',
+          problem: 'Pada teks burung penyanyi migran, mengapa detail polusi cahaya kota menjawab pertanyaan "mengapa terdisorientasi" bukan "tujuan utama seluruh riset ornitologi"?',
+          steps: [
+            { label: 'Lacak kalimat kausal spesifik', explanation: 'Kalimat 2 langsung menjelaskan mekanisme cahaya mengaburkan konstelasi bintang.' },
+          ],
+          conclusion: 'Cocokkan jenis pertanyaan—Supporting Detail meminta fakta terlokalisasi di teks.',
+        },
+        vizType: 'lang_mainidea',
+        vizMode: 'pas-urban-cooling',
+        vizTitle: 'Evidence Map: Menguji Detail vs Main Idea',
+        passageId: 'pas-urban-cooling',
+        questionIds: ['ql-02-5', 'ql-02-9'],
+        xpReward: 35,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+      {
+        id: 'lang-02-l3',
+        topicId: 'lang-02',
+        subtopicId: 'lang-02-c',
+        order: 3,
+        title: 'Diagnosing the 4 Distractors: Too Broad, Too Narrow, Partly True, Unsupported',
+        kind: 'reasoning',
+        durationMinutes: 12,
+        learningObjectives: [
+          'Mengklasifikasikan dan membantah empat jebakan distraktor paling sering pada soal Main Idea',
+        ],
+        intro:
+          'Penghalang terbesar mendapat nilai sempurna pada soal bacaan adalah opsi yang "hampir benar". Mari bedah empat pola pengecoh secara sistematis.',
+        exploration: [
+          {
+            heading: 'Empat Pola Distraktor Main Idea',
+            body: 'Sebelum mengklik opsi apa pun, ajukan empat uji pengecoh berikut:',
+            bullets: [
+              '1. Too Broad (Terlalu Luas): membuat generalisasi global atau historis melampaui batas topik teks (sering memakai kata mutlak "always", "every", "all human civilization").',
+              '2. Too Narrow (Terlalu Sempit): hanya mengutip satu contoh, angka, atau satu kalimat pendukung.',
+              '3. Partly True (Sebagian Benar): bagian awal benar sesuai teks, tetapi menyisipkan klaim keliru atau membesar-besarkan kesimpulan.',
+              '4. Unsupported / Contradictory: menambah fakta luar yang tak pernah ada di teks atau justru berlawanan dengan data bacaan.',
+            ],
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Mendiagnosis Pilihan pada "Library of Things"',
+          problem: 'Mengapa opsi "Libraries have always been the most important institution in human civilization" salah telak?',
+          steps: [
+            { label: 'Bandingkan skala klaim', explanation: 'Teks hanya membahas perpustakaan publik yang meminjamkan alat kerja rumah tangga.' },
+            { label: 'Labeli jenis distraktor', explanation: 'Klaim sejarah peradaban manusia melampaui ruang lingkup teks → Too Broad & Unsupported.' },
+          ],
+          conclusion: 'Selalu ukur ukuran "payung" opsi: tidak boleh lebih kecil maupun jauh lebih besar daripada paragraf.',
+        },
+        vizType: 'lang_mainidea',
+        vizMode: 'pas-spacing-effect',
+        vizTitle: 'Interactive Distractor Tester',
+        passageId: 'pas-spacing-effect',
+        questionIds: ['ql-02-2', 'ql-02-4', 'ql-02-8'],
+        xpReward: 40,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+      {
+        id: 'lang-02-l4',
+        topicId: 'lang-02',
+        subtopicId: 'lang-02-c',
+        order: 4,
+        title: 'Checkpoint: Integrated Main Idea Synthesis',
+        kind: 'checkpoint',
+        durationMinutes: 13,
+        learningObjectives: [
+          'Menjawab soal Main Idea tingkat menengah dan lanjut dengan bukti cakupan teks lengkap',
+        ],
+        intro: 'Selesaikan checkpoint topik Main Idea untuk menguji ketepatan analisis pada teks akademik dan ekonomi kompleks.',
+        exploration: [
+          {
+            heading: 'Daftar Periksa Akhir',
+            body: 'Pastikan pilihan Anda: (1) berbentuk klaim utuh, (2) mencakup syarat/kualifikasi utama di akhir paragraf, dan (3) bebas dari kata ekstrem tak berdasar.',
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Main Idea pada Automation Paradox',
+          problem: 'Mengapa klaim utama bukan "Software fails frequently"?',
+          steps: [
+            { label: 'Periksa bukti teks', explanation: 'Teks justru mengatakan software sangat andal pada kondisi normal; masalah muncul karena pengawasan manusia melemah saat anomali langka.' },
+          ],
+          conclusion: 'Pilih pernyataan yang merangkum paradoks sekaligus solusi kolaborasi manusia-otomasi.',
+        },
+        vizType: 'lang_mainidea',
+        vizMode: 'pas-automation-paradox',
+        vizTitle: 'Evidence Map: Advanced Passages',
+        passageId: 'pas-automation-paradox',
+        questionIds: ['ql-02-6', 'ql-02-7'],
+        checkpointPassThreshold: 0.7,
+        xpReward: 50,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+    ],
+  },
+
+  // ==================== TOPIC 3: Author's Attitude ====================
+  {
+    id: 'lang-03',
+    worldId: 'language',
+    order: 3,
+    title: "Author's Attitude",
+    englishTerm: 'Tone, Hedging, Modality & Stance Analysis',
+    strand: 'reading_comprehension',
+    unitName: 'Strand A: Reading Comprehension & Interpretation',
+    unitOrder: 1,
+    summary:
+      'Menafsirkan sikap penulis (objective vs subjective; positive, critical, skeptical, cautious, optimistic, neutral, supportive, concerned) berdasarkan diksi evaluatif, hedging, dan modality.',
+    whyItMatters:
+      'Soal tone menuntut bukti bahasa yang presisi agar tidak terjebak menebak perasaan secara dangkal dari satu kata saja.',
+    estimatedMinutes: 40,
+    vizType: 'lang_tone',
+    vizTitle: 'Author Attitude Analyzer',
+    vizCaption:
+      'Soroti frasa pemicu pada wacana untuk membedakan Evaluative Diction, Hedging, dan Modality serta melihat tingkat kepastian dan indikasi sikap penulis.',
+    keyConcepts: [
+      'Objective/Neutral melaporkan fakta dan metrik terukur tanpa kata sifat bernilai; Subjective memuat penilaian atau pendirian',
+      'Evaluative diction (unsettling, promising, deceptive, remarkable) memantulkan sikap positif, kritis, atau cemas',
+      'Hedging & Modality (may, could, appears to, rarely, only if) menandai kehati-hatian (cautious / measured) bukan kepastian mutlak',
+    ],
+    subtopics: [
+      { id: 'lang-03-a', title: 'Objective vs Subjective & Attitude Taxonomy', description: 'Membedakan spektrum sikap penulis pada teks akademik', competency: 'Taksonomi Nada' },
+      { id: 'lang-03-b', title: 'Evaluative Vocabulary, Hedging & Modality', description: 'Membaca sinyal linguistik di balik tingkat kepastian penulis', competency: 'Analisis Diksi & Modalitas' },
+      { id: 'lang-03-c', title: 'Evidence-Based Attitude Inference', description: 'Menghubungkan sikap dengan frasa bukti tekstual yang utuh', competency: 'Inferensi Berbasis Bukti' },
+    ],
+    keyFormulas: [],
+    workedExample: {
+      title: 'Mengkalibrasi Cautiously Optimistic vs Uncritically Enthusiastic',
+      problem:
+        'Dalam wacana microgrid, penulis menyebut "upfront expenses remain prohibitive", "critics caution", dan menutup dengan "hybrid financing could make power viable". Mengapa sikapnya bukan "Overly Enthusiastic"?',
+      steps: [
+        { label: 'Lacak diksi pembatas', explanation: '"Remain prohibitive" dan "critics caution" menunjukkan penulis sangat sadar pada risiko.' },
+        { label: 'Evaluasi modalitas penutup', explanation: 'Penggunaan "could make... viable" bersifat terukur (cautiously optimistic), bukan janji pasti.' },
+      ],
+      conclusion: 'Sikap penulis adalah Balanced & Cautiously Optimistic.',
+    },
+    prerequisites: ['lang-02'],
+    contentVerified: false,
+    verificationStatus: 'source_matched',
+    sourceRef: LANG_SOURCE_REF,
+    lessons: [
+      {
+        id: 'lang-03-l1',
+        topicId: 'lang-03',
+        subtopicId: 'lang-03-a',
+        order: 1,
+        title: 'Objective vs Subjective & Attitude Spectrum',
+        kind: 'concept',
+        durationMinutes: 9,
+        learningObjectives: [
+          'Membedakan laporan fakta netral (objective/neutral) dari tulisan berpendirian (critical, skeptical, supportive, concerned)',
+          'Menghindari reduksi nada menjadi sekadar "positif vs negatif" tanpa melihat nuansa',
+        ],
+        intro:
+          'Author’s Attitude bukan sekadar "senang atau tidak senang". Penulis ilmiah bisa kritis terhadap suatu klaim tanpa bersikap marah, atau mendukung solusi sambil tetap berhati-hati.',
+        exploration: [
+          {
+            heading: 'Peta Nada dalam Bacaan Kompetisi',
+            body: 'Kenali delapan sikap yang paling sering diuji dan penanda khasnya:',
+            bullets: [
+              'Objective / Neutral: menyajikan angka, kronologi, atau proses fisik apa adanya ("records 142 kWh, a 6% increase").',
+              'Supportive / Optimistic: menonjolkan keunggulan atau potensi terukur ("cost-effective defense", "consistent gains").',
+              'Pragmatic / Cautious: menimbang manfaat sekaligus syarat pembatas ("useful provided...", "could work only if...").',
+              'Skeptical / Critical / Concerned: mempertanyakan asumsi lemah, menunjukkan paradoks, atau menyoroti risiko ("deceptive", "unsettling paradox", "can backfire").',
+            ],
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Mendeteksi Laporan Netral vs Kalimat Evaluatif',
+          problem: '"Between January and June, sensor logs recorded 142 kilowatt-hours, a 6% increase." — mengapa ini Objective/Neutral?',
+          steps: [
+            { label: 'Cek keberadaan adjektiva bernilai', explanation: 'Tidak ada kata seperti "impressive", "disappointing", atau "alarming".' },
+          ],
+          conclusion: 'Pernyataan purely descriptive memiliki nada Neutral and Objective.',
+        },
+        vizType: 'lang_tone',
+        vizMode: 'pas-urban-cooling',
+        vizTitle: 'Attitude Analyzer: Pragmatic Support pada Urban Cooling',
+        passageId: 'pas-urban-cooling',
+        questionIds: ['ql-03-1', 'ql-03-8'],
+        xpReward: 30,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+      {
+        id: 'lang-03-l2',
+        topicId: 'lang-03',
+        subtopicId: 'lang-03-b',
+        order: 2,
+        title: 'Evaluative Vocabulary, Hedging & Modality',
+        kind: 'exploration',
+        durationMinutes: 11,
+        learningObjectives: [
+          'Memahami bagaimana kata kerja modal (may, could, might) dan frasa hedging (appears to, tends to, rarely) menurunkan tingkat klaim',
+          'Mengidentifikasi evaluative vocabulary yang membongkar posisi tersembunyi penulis',
+        ],
+        intro:
+          'Banyak pembaca terkecoh karena hanya menangkap kata benda positif di awal kalimat, padahal satu modalitas atau hedging di akhir kalimat membalik sikap penulis.',
+        exploration: [
+          {
+            heading: 'Tiga Instrumen Nada: Evaluative Diction, Hedging, Modality',
+            body: 'Saat menganalisis frasa penting dalam paragraf, pisahkan ketiga kategori berikut:',
+            bullets: [
+              'Evaluative Diction: kata bermuatan nilai ("deceptive sense", "unsettling paradox", "true lifecycle expense").',
+              'Hedging (Pelunakan Klaim): "often assume", "appears cheaper", "rarely survives", "critics caution" → menandakan penulis menjaga jarak dari klaim ekstrem.',
+              'Modality (Tingkat Kemungkinan/Syarat): "could make viable", "does not guarantee", "proves viable only if".',
+            ],
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Membaca Diksi "Deceptive" & Hedging "Rarely" pada Cramming',
+          problem: 'Mengapa penulis tidak bersikap kagum pada efisiensi mahasiswa yang belajar semalam?',
+          steps: [
+            { label: 'Soroti diksi penilai', explanation: '"Deceptive sense of fluency" langsung melabeli kesan mudah tersebut sebagai ilusi yang menyesatkan.' },
+            { label: 'Ukur ketahanan klaim', explanation: '"Rarely survives beyond forty-eight hours" menegaskan kefanaan hasil belajar kebut semalam.' },
+          ],
+          conclusion: 'Sikapnya Analitis dan Peringatan/Kritis terhadap kebiasaan cramming.',
+        },
+        vizType: 'lang_tone',
+        vizMode: 'pas-microgrids',
+        vizTitle: 'Attitude Analyzer: Hedging & Modality Explorer',
+        passageId: 'pas-microgrids',
+        questionIds: ['ql-03-2', 'ql-03-3', 'ql-03-9'],
+        xpReward: 35,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+      {
+        id: 'lang-03-l3',
+        topicId: 'lang-03',
+        subtopicId: 'lang-03-c',
+        order: 3,
+        title: 'Evidence-Based Attitude & Counterargument Traps',
+        kind: 'reasoning',
+        durationMinutes: 10,
+        learningObjectives: [
+          'Membedakan suara/pendapat pihak lain yang dikutip penulis ("Proponents often assume...") dari sikap asli penulis sendiri',
+        ],
+        intro:
+          'Jebakan paling berbahaya di soal Author’s Attitude adalah menyamakan pendapat tokoh yang sedang dikritik penulis dengan sikap penulis itu sendiri.',
+        exploration: [
+          {
+            heading: 'Pemisahan Suara dalam Paragraf (Attribution Check)',
+            body: 'Bila kalimat 1 menulis "Proponents often assume X", lalu kalimat 2 membalas dengan "Yet audits reveal an unsettling paradox", maka X adalah pandangan lawan yang ditolak, bukan sikap penulis.',
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Memisahkan "Proponents assume" vs Posisi Penulis pada Automation',
+          problem: 'Bagaimana penulis menyikapi anggapan bahwa menyingkirkan operator menghapus seluruh kesalahan?',
+          steps: [
+            { label: 'Temukan pembalik posisi ("Yet")', explanation: 'Kata "Yet" menandai penolakan penulis atas asumsi pendukung hiper-otomasi.' },
+            { label: 'Lihat penegasan akhir', explanation: '"Far from treating people as obsolete backups..." menegaskan posisi kolaboratif penulis.' },
+          ],
+          conclusion: 'Penulis bersikap skeptis-kritis terhadap penghapusan peran manusia.',
+        },
+        vizType: 'lang_tone',
+        vizMode: 'pas-automation-paradox',
+        vizTitle: 'Attitude Analyzer: Attribution & Evidence Trace',
+        passageId: 'pas-automation-paradox',
+        questionIds: ['ql-03-4', 'ql-03-5'],
+        xpReward: 35,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+      {
+        id: 'lang-03-l4',
+        topicId: 'lang-03',
+        subtopicId: 'lang-03-c',
+        order: 4,
+        title: "Checkpoint: Complex Author's Attitude & Value Judgment",
+        kind: 'checkpoint',
+        durationMinutes: 10,
+        learningObjectives: ['Menentukan sikap penulis dan penilaian nilai pada teks akademik kompleks'],
+        intro: 'Selesaikan evaluasi penafsiran sikap penulis berbasis bukti kalimat yang akurat.',
+        exploration: [
+          {
+            heading: 'Prinsip Evidence First',
+            body: 'Setiap label sikap yang Anda pilih harus dapat ditunjuk kata/frasa pembuktinya langsung di dalam passage.',
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Menilai Nada Objektif-Analitis pada Biaya Logistik',
+          problem: 'Mengapa teks tentang peti polimer tidak bersikap "moralistic / outraged"?',
+          steps: [
+            { label: 'Periksa bukti angka dan syarat', explanation: 'Teks menggunakan perbandingan invoice vs biaya siklus hidup serta syarat recovery 90%, bukan kecaman emosional.' },
+          ],
+          conclusion: 'Nada teks bersifat objektif-analitis berbasis biaya.',
+        },
+        vizType: 'lang_tone',
+        vizMode: 'pas-circular-packaging',
+        vizTitle: 'Attitude Analyzer: Cost-Analytical Stance',
+        passageId: 'pas-circular-packaging',
+        questionIds: ['ql-03-6', 'ql-03-7'],
+        checkpointPassThreshold: 0.7,
+        xpReward: 50,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+    ],
+  },
+
+  // ==================== TOPIC 4: Synonym, Antonym, or Definition of a Word ====================
+  {
+    id: 'lang-04',
+    worldId: 'language',
+    order: 4,
+    title: 'Synonym, Antonym, or Definition of a Word',
+    englishTerm: 'Contextual Vocabulary, Morphology & Collocations',
+    strand: 'reading_comprehension',
+    unitName: 'Strand A: Reading Comprehension & Interpretation',
+    unitOrder: 1,
+    summary:
+      'Menyimpulkan sinonim, antonim, dan definisi kata melalui 6 jenis context clues (definition, example, contrast, cause-effect, restatement, morphology), analisis afiks/root, Part of Speech, collocations, dan contextual polysemy.',
+    whyItMatters:
+      'Dalam soal reading akademik, kata yang diuji sering memiliki banyak arti kamus (polysemy); konteks kalimat menentukan arti mana yang aktif.',
+    estimatedMinutes: 42,
+    vizType: 'lang_vocab',
+    vizTitle: 'Contextual Vocabulary Explorer',
+    vizCaption:
+      'Klik kata yang disorot di dalam paragraf nyata untuk memeriksa makna kontekstual, definisi, sinonim, antonim, word family, Part of Speech, jenis context clue, dan kolokasinya.',
+    keyConcepts: [
+      'Jenis context clues: Definition, Example, Contrast, Cause-Effect, Restatement (tanda pisah/or), dan Morphology',
+      'Prefixes, Suffixes & Word Roots (mis. trans-, pro-, -tion, -ive, erode) membongkar makna kata baru',
+      'Selalu cocokkan Part of Speech (Noun/Verb/Adj/Adv) dan contextual polysemy dengan kalimat',
+    ],
+    subtopics: [
+      { id: 'lang-04-a', title: 'Context Clue Strategies', description: 'Definition, Example, Contrast, Cause-Effect, dan Restatement clues', competency: 'Petunjuk Konteks' },
+      { id: 'lang-04-b', title: 'Prefixes, Suffixes, Roots & POS', description: 'Morfologi kata dan pencocokan kelas kata dalam kalimat', competency: 'Morfologi & POS' },
+      { id: 'lang-04-c', title: 'Collocations & Contextual Polysemy', description: 'Memilih padanan kata yang tepat makna dan pasangan penggunaannya', competency: 'Polisemi & Kolokasi' },
+    ],
+    keyFormulas: [],
+    workedExample: {
+      title: 'Menggunakan Contrast & Part of Speech untuk Kata "Ambiguous"',
+      problem: '"While initial drafts were ambiguous, the revised specification offered precise tolerances." Bagaimana menentukan sinonim dan kelas katanya?',
+      steps: [
+        { label: 'Baca clue kontras ("While")', explanation: '"Ambiguous" dipertentangkan dengan "precise" (jelas dan tepat).' },
+        { label: 'Pastikan Part of Speech', explanation: 'Posisi setelah copula "were" membutuhkan Adjective ("unclear"), bukan kata kerja "clarify" atau nomina "precision".' },
+      ],
+      conclusion: 'Sinonim yang akurat secara makna dan tata bahasa adalah "unclear".',
+    },
+    prerequisites: [],
+    contentVerified: false,
+    verificationStatus: 'source_matched',
+    sourceRef: LANG_SOURCE_REF,
+    lessons: [
+      {
+        id: 'lang-04-l1',
+        topicId: 'lang-04',
+        subtopicId: 'lang-04-a',
+        order: 1,
+        title: 'Mastering Context Clues: Definition, Example, Restatement & Contrast',
+        kind: 'concept',
+        durationMinutes: 10,
+        learningObjectives: [
+          'Mengenali sinyal eksplisit context clues di dalam paragraf tanpa bergantung pada hafalan kamus semata',
+          'Membedakan contrast clue ("unlike", "than", "while") dari restatement/definition clue ("— ... —", "known as")',
+        ],
+        intro:
+          'Penulis teks akademik kerap menyelipkan definisi atau pembanding tepat di sekitar kata teknis atau kosakata sulit.',
+        exploration: [
+          {
+            heading: 'Peta Petunjuk Konteks di Dalam Teks',
+            body: 'Biasakan memindai sebelum dan sesudah kata target untuk mencari lima jenis petunjuk:',
+            bullets: [
+              'Definition / Restatement Clue: ditandai tanda pisah (— ... —), tanda kurung, koma apositif, atau frasa "known as / that is".',
+              'Example Clue: ditandai "such as", "for example", atau ilustrasi situasi yang menyempitkan makna.',
+              'Contrast Clue: ditandai "unlike", "than", "while", "by contrast" — membalik makna ke antonimnya.',
+              'Cause-Effect Clue: ditandai "unless", "because", "so ... that" — akibat logis memperjelas sifat kata.',
+            ],
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Membaca Contrast Clue "Barren" & Restatement "Distributed Practice"',
+          problem: 'Mengapa "barren commercial districts" berarti tidak berpohon, dan "distributed practice" berarti belajar berjeda?',
+          steps: [
+            { label: 'Bandingkan "dense street trees ... than barren"', explanation: 'Struktur komparatif membalik "dense street trees" menjadi kebalikannya: tandus tanpa pohon.' },
+            { label: 'Baca isi di antara em-dash', explanation: '"—spacing study sessions across several days—" secara harfiah mendefinisikan distributed practice.' },
+          ],
+          conclusion: 'Context clue langsung menurunkan makna kata tanpa kamus.',
+        },
+        vizType: 'lang_vocab',
+        vizMode: 'pas-urban-cooling',
+        vizTitle: 'Contextual Vocabulary Explorer: Urban Cooling',
+        passageId: 'pas-urban-cooling',
+        questionIds: ['ql-04-1', 'ql-04-3'],
+        xpReward: 30,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+      {
+        id: 'lang-04-l2',
+        topicId: 'lang-04',
+        subtopicId: 'lang-04-b',
+        order: 2,
+        title: 'Prefixes, Suffixes, Word Roots & Part of Speech Check',
+        kind: 'exploration',
+        durationMinutes: 11,
+        learningObjectives: [
+          'Membongkar arti kata lewat imbuhan dan akar kata (word family)',
+          'Memverifikasi Part of Speech (noun, verb, adjective, adverb) agar sinonim/antonim bisa menggantikan kata asli secara gramatikal',
+        ],
+        intro:
+          'Dua kata bisa memiliki tema makna yang dekat, tetapi salah satunya salah kelas kata (mis. "precision" vs "precise"). Pengecekan kelas kata menyingkirkan distraktor secara instan.',
+        exploration: [
+          {
+            heading: 'Word Family & Morfologi Penuntun',
+            body: 'Perhatikan akhiran penanda kelas kata: "-tion / -ness / -sion" (Noun), "-ive / -ous / -able / -al" (Adjective), "-ize / -ate / -ify" (Verb), "-ly" (Adverb).',
+            bullets: [
+              'Contoh akar & awalan: trans- (lintas/lewat) + spire (bernapas/uap) → transpiration; pro- (maju/panjang) + long → prolonged.',
+              'Deceptive (adj) vs Deceive (v) vs Deception (n) — selalu uji substitusi pada posisi asli kalimat.',
+            ],
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Uji Cause-Effect & Adjective Form pada "Prohibitive"',
+          problem: '"Upfront installation expenses remain prohibitive unless public grants subsidize battery hardware."',
+          steps: [
+            { label: 'Cek kelas kata', explanation: 'Setelah linking verb "remain", kata "prohibitive" berposisi sebagai Adjective (-ive).' },
+            { label: 'Hubungkan dengan akibat', explanation: 'Karena perlu subsidi hibah, biaya tersebut terlampau mahal hingga menghambat ("unaffordable / excessive").' },
+          ],
+          conclusion: 'Makna terukur dari cause-effect + bentuk adjektiva -ive.',
+        },
+        vizType: 'lang_vocab',
+        vizMode: 'pas-microgrids',
+        vizTitle: 'Contextual Vocabulary Explorer: Word Families & POS',
+        passageId: 'pas-microgrids',
+        questionIds: ['ql-04-2', 'ql-04-4', 'ql-04-8'],
+        xpReward: 35,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+      {
+        id: 'lang-04-l3',
+        topicId: 'lang-04',
+        subtopicId: 'lang-04-c',
+        order: 3,
+        title: 'Contextual Polysemy & Academic Collocations',
+        kind: 'reasoning',
+        durationMinutes: 11,
+        learningObjectives: [
+          'Memahami bahwa kata umum dapat bergeser maknanya dalam domain kognitif/ekonomi/industri (contextual polysemy)',
+          'Menggunakan collocations (pasangan kata alami seperti "mitigate risk", "amortize cost") sebagai petunjuk arti',
+        ],
+        intro:
+          'Kata "erosion" di pelajaran geografi berarti pengikisan tanah oleh air, tetapi dalam "cognitive erosion" ia bermakna penurunan bertahap kemampuan berpikir. Inilah Contextual Polysemy.',
+        exploration: [
+          {
+            heading: 'Menjinakkan Kata Polisemi & Kolokasi',
+            body: 'Jangan berhenti pada arti pertama yang Anda ingat dari kamus. Perhatikan kata benda yang dipasangkan dengannya (collocation):',
+            bullets: [
+              '"Erosion" + soil (fisik) vs "cognitive erosion / erosion of skills" (abstrak: pelemahan bertahap).',
+              '"Amortize" + purchase price across dozens of trips (keuangan: menyebar biaya modal ke banyak periode).',
+              '"Mitigate" + risk / impact / damage (manajemen risiko: meringankan keparahan risiko).',
+            ],
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Polisemi "Erosion" & Domain "Amortize"',
+          problem: 'Mengapa makna "flood damaging servers" salah untuk frasa "a cognitive erosion known as skill atrophy"?',
+          steps: [
+            { label: 'Baca modifikatornya ("cognitive")', explanation: 'Kata sifat "cognitive" dan apositif "skill atrophy" memindahkan arti ke pengikisan kecakapan mental.' },
+          ],
+          conclusion: 'Selalu baca modifier dan kolokasi kata benda di sekitarnya.',
+        },
+        vizType: 'lang_vocab',
+        vizMode: 'pas-automation-paradox',
+        vizTitle: 'Contextual Vocabulary Explorer: Polysemy in Academic Texts',
+        passageId: 'pas-automation-paradox',
+        questionIds: ['ql-04-5', 'ql-04-7', 'ql-04-9'],
+        xpReward: 35,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+      {
+        id: 'lang-04-l4',
+        topicId: 'lang-04',
+        subtopicId: 'lang-04-c',
+        order: 4,
+        title: 'Checkpoint: Antonym & Domain Vocabulary Mastery',
+        kind: 'checkpoint',
+        durationMinutes: 10,
+        learningObjectives: [
+          'Membedakan sinonim pengecoh dari antonim sejati pada soal kosakata berstrategi kontras',
+        ],
+        intro: 'Banyak siswa keliru memilih sinonim ketika soal sebenarnya meminta ANTONYM. Latih fokus membaca instruksi dan makna kontekstual pada checkpoint ini.',
+        exploration: [
+          {
+            heading: 'Peringatan Instruksi: Closest Meaning vs Antonym',
+            body: 'Biasakan menggarisbawahi kata kunci pada prompt ("closest in meaning" vs "closest ANTONYM") sebelum membandingkan keempat opsi.',
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Menentukan Antonym "Obsolete"',
+          problem: 'Antara "Outdated", "Archaic", dan "Indispensable", mana lawan kata "obsolete"?',
+          steps: [
+            { label: 'Kenali sinonim pengecoh', explanation: '"Outdated" dan "Archaic" justru sinonim "obsolete" (usang).' },
+            { label: 'Pilih kebalikan fungsional', explanation: '"Indispensable" berarti amat diperlukan dan tidak tergantikan.' },
+          ],
+          conclusion: '"Indispensable" adalah antonim tepat dalam konteks kalimat tersebut.',
+        },
+        vizType: 'lang_vocab',
+        vizMode: 'pas-circular-packaging',
+        vizTitle: 'Contextual Vocabulary Explorer: Economics & Logistics',
+        passageId: 'pas-circular-packaging',
+        questionIds: ['ql-04-6'],
+        checkpointPassThreshold: 0.7,
+        xpReward: 45,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+    ],
+  },
+
+  // ==================== TOPIC 5: Active and Passive Word (Active & Passive Voice) ====================
+  {
+    id: 'lang-05',
+    worldId: 'language',
+    order: 5,
+    title: 'Active and Passive Word',
+    englishTerm: 'Active and Passive Voice Transformation',
+    strand: 'grammar_architecture',
+    unitName: 'Strand B: Grammar & Sentence Architecture',
+    unitOrder: 2,
+    summary:
+      'Memahami peran semantis Subject, Verb, Object, Auxiliary (be + V3), dan Agent (by-phrase) dalam transformasi Active ↔ Passive Voice lintas tense serta batas kata kerja transitif vs intransitif.',
+    whyItMatters:
+      'Catatan terminologi: label resmi kisi-kisi adalah "Active and Passive Word", sedangkan istilah linguistik standarnya adalah Active and Passive Voice—sangat penting untuk laporan ilmiah dan akurasi tata bahasa.',
+    estimatedMinutes: 42,
+    vizType: 'lang_voice',
+    vizTitle: 'Sentence Transformation Studio',
+    vizCaption:
+      'Manipulasi perpindahan posisi Subject, Object, Auxiliary, Past Participle (V3), dan Agent across tenses termasuk jebakan kata kerja intransitif.',
+    keyConcepts: [
+      'Active Voice: Subject = pelaku aksi (Agent); Passive Voice: Subject = penerima aksi (Patient)',
+      'Rumus universal Passive Voice: New Subject + [be dalam tense asli] + Past Participle (V3) + (by Agent opsional)',
+      'Tense Preservation wajib dipertahankan selama transformasi; hanya kata kerja transitif (punya direct object) yang bisa dipasifkan',
+    ],
+    subtopics: [
+      { id: 'lang-05-a', title: 'Semantic Roles & Core Formula (be + V3)', description: 'Pertukaran posisi Subject-Object dan fungsi by-phrase', competency: 'Struktur Dasar Voice' },
+      { id: 'lang-05-b', title: 'Tense & Aspect Preservation in Voice', description: 'Menjaga Present, Past, Continuous, Perfect, dan Modal tetap utuh', competency: 'Konsistensi Tense' },
+      { id: 'lang-05-c', title: 'Transitivity Constraint & Formal Academic Register', description: 'Mengenali intransitive trap dan kapan agent dihilangkan', competency: 'Batasan & Register' },
+    ],
+    keyFormulas: [],
+    workedExample: {
+      title: 'Menjaga Aspek Present Perfect Saat Mengubah ke Pasif',
+      problem: 'Ubah "Municipal planners have redesigned three intersections" ke bentuk pasif yang benar.',
+      steps: [
+        { label: 'Jadikan direct object sebagai subjek', explanation: '"Three intersections" (jamak) menempati posisi Subject baru.' },
+        { label: 'Sisipkan "been" sebelum V3', explanation: 'Karena subjek jamak dan tense Present Perfect, auxiliary menjadi "have been + redesigned".' },
+      ],
+      conclusion: '"Three intersections have been redesigned by municipal planners."',
+    },
+    prerequisites: [],
+    contentVerified: false,
+    verificationStatus: 'source_matched',
+    sourceRef: LANG_SOURCE_REF,
+    lessons: [
+      {
+        id: 'lang-05-l1',
+        topicId: 'lang-05',
+        subtopicId: 'lang-05-a',
+        order: 1,
+        title: 'Subject, Verb, Object & Semantic Roles in Active vs Passive',
+        kind: 'concept',
+        durationMinutes: 10,
+        learningObjectives: [
+          'Membedakan peran tata bahasa (Subject) dari peran makna (Agent/Pelaku vs Patient/Penerima)',
+          'Membentuk kalimat Passive dasar dengan pola be + Past Participle (V3)',
+        ],
+        intro:
+          'Dalam kisi-kisi tertulis "Active and Passive Word", namun secara linguistik topik ini membahas Active and Passive Voice: bagaimana mengubah fokus kalimat antara pelaku tindakan dan objek penerima tindakan.',
+        exploration: [
+          {
+            heading: 'Tukar Kursi Bukan Tukar Makna',
+            body: 'Saat mengubah kalimat aktif ke pasif, makna peristiwa dan pelakunya tidak berubah—yang bergeser hanyalah siapa yang disorot di awal kalimat sebagai Subject:',
+            bullets: [
+              'Active Voice: [The technicians (Agent/Subject)] → [calibrated (Verb)] → [the sensor (Patient/Object)].',
+              'Passive Voice: [The sensor (Patient/New Subject)] → [was calibrated (be + V3)] → [by the technicians (by-Agent)].',
+              'Jangan pernah menghilangkan kata kerja bantu "be" ("The sensor calibrated by technicians" keliru karena berarti sensor itu yang mengkalibrasi!).',
+            ],
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Kesepakatan Subjek Tak Terhitung pada Present Simple Pasif',
+          problem: 'Mengapa pasif dari "Solar batteries store excess daytime electricity" memakai "is stored" bukan "are stored"?',
+          steps: [
+            { label: 'Cek jumlah subjek baru', explanation: '"Excess daytime electricity" (inti nomina: electricity) bersifat uncountable singular → gunakan "is".' },
+          ],
+          conclusion: 'Bentuk pasif tepatnya adalah "Excess daytime electricity is stored by solar batteries."',
+        },
+        vizType: 'lang_voice',
+        vizMode: 'past_simple',
+        vizTitle: 'Sentence Transformation Studio: Active ↔ Passive',
+        questionIds: ['ql-05-1', 'ql-05-2'],
+        xpReward: 30,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+      {
+        id: 'lang-05-l2',
+        topicId: 'lang-05',
+        subtopicId: 'lang-05-b',
+        order: 2,
+        title: 'Tense & Aspect Preservation Across Continuous, Perfect & Modals',
+        kind: 'exploration',
+        durationMinutes: 11,
+        learningObjectives: [
+          'Menerapkan sisipan "being" pada Continuous Passive dan "been" pada Perfect Passive',
+          'Mengubah bentuk pasif modal ("must be + V3") dan mengembalikan Passive ke Active Voice secara utuh',
+        ],
+        intro:
+          'Kesalahan nomor satu siswa saat mengerjakan soal Passive Voice adalah mengubah waktu kejadian secara tidak sengaja atau menghilangkan "being"/"been".',
+        exploration: [
+          {
+            heading: 'Matriks Penyesuaian Auxiliary "be"',
+            body: 'Bentuk kata kerja utama selalu terkunci menjadi V3 (Past Participle); seluruh informasi waktu dan aspek ditanggung oleh kata kerja bantu di depannya:',
+            bullets: [
+              'Present / Past Continuous: am/is/are / was/were + being + V3 ("is being repaired").',
+              'Present / Past Perfect: have/has / had + been + V3 ("have been redesigned").',
+              'Modals (can, must, should, will): modal + be + V3 ("must be verified").',
+            ],
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Mengembalikan Passive Modal ke Active Voice',
+          problem: 'Ubah ke aktif: "Every safety log must be verified by certified auditors."',
+          steps: [
+            { label: 'Keluarkan Agent ke posisi Subject', explanation: '"Certified auditors" menjadi subjek pelaku.' },
+            { label: 'Hapus "be" pasif dan pakai V1 setelah modal', explanation: '"must be verified" kembali menjadi "must verify".' },
+          ],
+          conclusion: '"Certified auditors must verify every safety log."',
+        },
+        vizType: 'lang_voice',
+        vizMode: 'present_perfect',
+        vizTitle: 'Transformation Studio: Continuous, Perfect & Modals',
+        questionIds: ['ql-05-3', 'ql-05-4', 'ql-05-6', 'ql-05-8'],
+        xpReward: 35,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+      {
+        id: 'lang-05-l3',
+        topicId: 'lang-05',
+        subtopicId: 'lang-05-c',
+        order: 3,
+        title: 'Transitive vs Intransitive Verbs & Formal Omission of By-Phrase',
+        kind: 'reasoning',
+        durationMinutes: 11,
+        learningObjectives: [
+          'Membuktikan mengapa kata kerja intransitif (arrive, occur, happen, sleep) tidak bisa dipasifkan',
+          'Mengetahui kapan "by-phrase" sebaiknya dipertahankan vs dihilangkan dalam laporan formal/akademik',
+        ],
+        intro:
+          'Tidak semua kalimat aktif berbahasa Inggris dapat diubah menjadi pasif. Syarat mutlak pasivisasi adalah keberadaan objek langsung (Direct Object).',
+        exploration: [
+          {
+            heading: 'Jebakan Intransitif & Fungsi Formal Passive',
+            body: 'Pada kalimat "The outage occurred at noon", frasa "at noon" bukanlah objek penerima tindakan—melainkan keterangan waktu. Karena tidak ada objek untuk dipindah ke depan, "*Was occurred" mustahil gramatikal.',
+            bullets: [
+              'Kata kerja intransitif umum: arrive, occur, happen, emerge, remain, exist, sleep.',
+              'Dalam laporan ilmiah atau prosedur resmi, by-phrase sering dihilangkan ("The valve was replaced before restart") ketika proses atau hasil lebih utama daripada identitas pelakunya.',
+            ],
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Membongkar Jebakan "*The station was arrived at"',
+          problem: 'Mengapa kalimat aktif "The train arrived at the station" gagal dipasifkan?',
+          steps: [
+            { label: 'Uji objek langsung', explanation: '"Arrive" tidak menerima objek langsung; "at the station" adalah prepositional phrase keterangan tempat.' },
+          ],
+          conclusion: 'Kalimat intransitif tidak memiliki bentuk pasif yang valid.',
+        },
+        vizType: 'lang_voice',
+        vizMode: 'intransitive_trap',
+        vizTitle: 'Transformation Studio: Intransitive Trap Demo',
+        questionIds: ['ql-05-5', 'ql-05-7'],
+        xpReward: 40,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+      {
+        id: 'lang-05-l4',
+        topicId: 'lang-05',
+        subtopicId: 'lang-05-c',
+        order: 4,
+        title: 'Checkpoint: Voice Transformation & Well-Formedness',
+        kind: 'checkpoint',
+        durationMinutes: 10,
+        learningObjectives: [
+          'Menyeleksi kalimat pasif yang sah secara sintaksis maupun semantis',
+        ],
+        intro: 'Uji kemampuan Anda membedakan pasif sejati, kesalahan tense, dan jebakan intransitif.',
+        exploration: [
+          {
+            heading: 'Checklist Sebelum Menjawab',
+            body: 'Periksa tiga hal: (1) subjek baru berpasangan dengan auxiliary yang tepat, (2) tense sama dengan kalimat sumber, (3) kata kerja memang bersifat transitif.',
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Audit Kalimat Pasif vs Intransitif',
+          problem: 'Manakah yang gramatikal: "The meeting was happened in Room 204" atau "The defective valves were replaced"?',
+          steps: [
+            { label: 'Cek transitivitas', explanation: '"Happen" bersifat intransitif sehingga "was happened" salah; "replace" transitif dan memakai "were replaced" dengan tepat.' },
+          ],
+          conclusion: '"The defective valves were replaced" adalah bentuk pasif yang sah.',
+        },
+        vizType: 'lang_voice',
+        vizMode: 'modal_can',
+        vizTitle: 'Transformation Studio Review',
+        questionIds: ['ql-05-9'],
+        checkpointPassThreshold: 0.7,
+        xpReward: 45,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+    ],
+  },
+
+  // ==================== TOPIC 6: Identifying Conversations ====================
+  {
+    id: 'lang-06',
+    worldId: 'language',
+    order: 6,
+    title: 'Identifying Conversations',
+    englishTerm: 'Conversational Pragmatics & Speaker Intent',
+    strand: 'conversational_pragmatics',
+    unitName: 'Strand C: Conversational Pragmatics',
+    unitOrder: 3,
+    summary:
+      'Menganalisis intensi pembicara dalam dialog tekstual: request, invitation, suggestion, offer, agreement/disagreement, clarification, polite refusal, makna tersirat, relasi sosial, serta alur giliran bicara.',
+    whyItMatters:
+      'Dalam percakapan nyata, pembicara jarang menolak atau memerintah secara blak-blakan; makna sesungguhnya terletak pada strategi kesopanan dan petunjuk konteks.',
+    estimatedMinutes: 38,
+    vizType: 'lang_conversation',
+    vizTitle: 'Conversation Intent Analyzer',
+    vizCaption:
+      'Klik tiap giliran bicara pada beragam dialog kerja dan kampus untuk melihat hubungan sosial, fungsi komunikasi, makna literal, serta makna tersirat.',
+    keyConcepts: [
+      'Indirect Polite Refusal sering dimulai dengan "I would, but..." atau "I’d love to, except [alasan mendesak]" — bukan kata "No"',
+      'Bentuk tanya seperti "Could you possibly...?" (Request) atau "Why don’t we...?" (Suggestion) tidak dijawab dengan ya/tidak harfiah saja',
+      'Perhatikan relasi pembicara (atasan-analis, mentor-junior, rekan sebaya) dan latar tempat (gudang, lab, rapat)',
+    ],
+    subtopics: [
+      { id: 'lang-06-a', title: 'Requests, Offers, Suggestions & Invitations', description: 'Membedakan fungsi komunikasi di balik kalimat tanya/pernyataan', competency: 'Fungsi Komunikasi' },
+      { id: 'lang-06-b', title: 'Polite Refusal & Implied Meaning', description: 'Menangkap penolakan tidak langsung dan alasan tersirat', competency: 'Makna Tersirat' },
+      { id: 'lang-06-c', title: 'Clarification, Diplomatic Disagreement & Social Context', description: 'Membaca register, koreksi halus, dan relasi pembicara', competency: 'Pragmatik & Relasi' },
+    ],
+    keyFormulas: [],
+    workedExample: {
+      title: 'Membaca Penundaan Sopan atas Permintaan Laporan',
+      problem:
+        'A: "Could you possibly send me the revised report?" B: "I would, but the final data hasn’t arrived yet." Apa maksud B?',
+      steps: [
+        { label: 'Identifikasi kesiapan vs kendala', explanation: '"I would" menyatakan kesediaan niat, sedangkan klausa sesudah "but" menjelaskan hambatan objektif.' },
+      ],
+      conclusion: 'B tidak menolak karena enggan, melainkan menjelaskan alasan belum dapat memenuhi permintaan saat ini.',
+    },
+    prerequisites: [],
+    contentVerified: false,
+    verificationStatus: 'source_matched',
+    sourceRef: LANG_SOURCE_REF,
+    lessons: [
+      {
+        id: 'lang-06-l1',
+        topicId: 'lang-06',
+        subtopicId: 'lang-06-b',
+        order: 1,
+        title: 'Requests, Polite Refusal & Reason-Giving',
+        kind: 'concept',
+        durationMinutes: 9,
+        learningObjectives: [
+          'Mengenali sinyal kesopanan pada Request ("Could you possibly...?") dan Polite Refusal ("I would, but...")',
+          'Menangkap alasan tersembunyi di balik respons pembicara kedua',
+        ],
+        intro:
+          'Bahasa Inggris percakapan memakai kesantunan tidak langsung. Kata "No" sering diganti dengan pernyataan keinginan yang terhalang suatu kendala.',
+        exploration: [
+          {
+            heading: 'Formula Penolakan Halus: [Yes-Desire] + [But/Except] + [Objective Obstacle]',
+            body: 'Ketika seseorang berkata "I would, but the final data hasn’t arrived yet", pesan pragmatisnya tetap penolakan atau penundaan permintaan, disertai alasan agar tidak menyinggung lawan bicara.',
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Dialog Permintaan Laporan Revisi di Kantor Proyek',
+          problem: 'Setelah mendengar data Semarang belum tiba, mengapa Nadia bertanya "Should we circulate the preliminary draft for now?"',
+          steps: [
+            { label: 'Tangkap pergeseran giliran (turn-taking)', explanation: 'Nadia menerima alasan Rafi ("Got it") dan langsung menawarkan solusi jalan tengah (Suggestion).' },
+          ],
+          conclusion: 'Nadia mengusulkan alternatif agar rapat siang tetap produktif.',
+        },
+        vizType: 'lang_conversation',
+        vizMode: 'dlg-report-delay',
+        vizTitle: 'Conversation Intent Analyzer: Office Report Request',
+        dialogueId: 'dlg-report-delay',
+        questionIds: ['ql-06-1', 'ql-06-2'],
+        xpReward: 30,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+      {
+        id: 'lang-06-l2',
+        topicId: 'lang-06',
+        subtopicId: 'lang-06-a',
+        order: 2,
+        title: 'Invitations, Indirect Refusal & Responsive Offers',
+        kind: 'exploration',
+        durationMinutes: 10,
+        learningObjectives: [
+          'Memahami penolakan undangan tak langsung lewat konflik jadwal',
+          'Mengidentifikasi Offer ("Would you like me to...?") dan Suggestion terselubung ("Why don’t we...?")',
+        ],
+        intro:
+          'Pertanyaan seperti "Why don’t we print a quick-start checklist?" bukan menanyakan sebab mengapa kita tidak mencetak, melainkan mengajukan ide tindakan bersama.',
+        exploration: [
+          {
+            heading: 'Kalimat Tanya dengan Fungsi Non-Tanya',
+            body: 'Perhatikan pola idiomatis berikut dalam soal dialog tekstual:',
+            bullets: [
+              'Invitation: "Are you joining...?" / "Would you care to come...?"',
+              'Offer: "Would you like me to share...?" / "Shall I grab...?"',
+              'Indirect Suggestion: "Why don’t we...?" / "How about + V-ing?"',
+            ],
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Membaca Undangan Workshop Simulasi',
+          problem: 'Tara berkata "I’d love to, except my optimization report is due right at noon and I still have two charts left." Apakah ia akan hadir?',
+          steps: [
+            { label: 'Uji kendala waktu', explanation: 'Tenggat pukul 12.00 dengan sisa dua grafik menghalangi kehadirannya pada sesi pukul 13.00.' },
+          ],
+          conclusion: 'Tara menyampaikan penolakan halus dan kemungkinan absen dari lokakarya.',
+        },
+        vizType: 'lang_conversation',
+        vizMode: 'dlg-lab-invitation',
+        vizTitle: 'Conversation Intent Analyzer: Lab Invitation',
+        dialogueId: 'dlg-lab-invitation',
+        questionIds: ['ql-06-3', 'ql-06-4', 'ql-06-9'],
+        xpReward: 35,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+      {
+        id: 'lang-06-l3',
+        topicId: 'lang-06',
+        subtopicId: 'lang-06-c',
+        order: 3,
+        title: 'Diplomatic Disagreement, Clarification & Speaker Relationship',
+        kind: 'reasoning',
+        durationMinutes: 10,
+        learningObjectives: [
+          'Membaca register formal antara junior dan mentor senior ("though I am not entirely convinced...")',
+          'Mengidentifikasi pertanyaan klarifikasi ("Do you mean...?") yang memastikan rincian revisi',
+        ],
+        intro:
+          'Dalam dialog profesional atau bimbingan akademik, kritik disampaikan secara diplomatis lewat pola pujian pembuka diikuti ketidaksetujuan terukur.',
+        exploration: [
+          {
+            heading: 'Menebak Relasi & Register dari Pilihan Kata',
+            body: 'Bandingkan sapaan akrab antarteman ("save me a ton of time") dengan kalimat mentor ("easier to defend", "I am not entirely convinced"). Register mengungkap hierarki dan tingkat keformalan situasi.',
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Membaca Kritik Diplomatis Mentor',
+          problem: 'Apa maksud Dr. Sinta saat memuji proyeksi "looks promising" sebelum meragukan biaya perawatan tahun ke-3?',
+          steps: [
+            { label: 'Pisahkan pembuka lunak dan inti kritik', explanation: 'Pujian awal melunakkan koreksi agar Bagus tetap fokus memperbaiki pos biaya penggantian baterai.' },
+          ],
+          conclusion: 'Mentor menyarankan revisi anggaran secara konstruktif dan santun.',
+        },
+        vizType: 'lang_conversation',
+        vizMode: 'dlg-mentor-clarification',
+        vizTitle: 'Conversation Intent Analyzer: Advisory Meeting',
+        dialogueId: 'dlg-mentor-clarification',
+        questionIds: ['ql-06-5', 'ql-06-6'],
+        xpReward: 35,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+      {
+        id: 'lang-06-l4',
+        topicId: 'lang-06',
+        subtopicId: 'lang-06-c',
+        order: 4,
+        title: 'Checkpoint: Logistics Dialogue & Actionable Inference',
+        kind: 'checkpoint',
+        durationMinutes: 9,
+        learningObjectives: [
+          'Menarik kesimpulan tindakan nyata dari rangkaian giliran bicara di tempat kerja',
+        ],
+        intro: 'Selesaikan evaluasi dialog koordinasi gudang untuk memastikan ketepatan inferensi setting, kesepakatan, dan instruksi.',
+        exploration: [
+          {
+            heading: 'Lacak Informasi Lintas Giliran',
+            body: 'Sering kali jawaban pertanyaan dialog menggabungkan syarat waktu di giliran 1 dan lokasi di giliran 3. Baca seluruh alur percakapan sampai akhir.',
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Instruksi Ganda di Receiving Dock',
+          problem: 'Apa pesan final yang wajib sampai ke pengemudi truk?',
+          steps: [
+            { label: 'Gabungkan syarat waktu & pintu', explanation: 'Giliran 1 meminta tiba setelah 10:30; Giliran 3 mengalihkan pintu ke Gate B.' },
+          ],
+          conclusion: 'Tiba setelah 10:30 dan melapor ke Gate B.',
+        },
+        vizType: 'lang_conversation',
+        vizMode: 'dlg-vendor-schedule',
+        vizTitle: 'Conversation Intent Analyzer: Receiving Dock',
+        dialogueId: 'dlg-vendor-schedule',
+        questionIds: ['ql-06-7', 'ql-06-8'],
+        checkpointPassThreshold: 0.7,
+        xpReward: 45,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+    ],
+  },
+
+  // ==================== TOPIC 7: Tenses ====================
+  {
+    id: 'lang-07',
+    worldId: 'language',
+    order: 7,
+    title: 'Tenses',
+    englishTerm: '12 English Tenses, Aspect & Reference Time',
+    strand: 'grammar_architecture',
+    unitName: 'Strand B: Grammar & Sentence Architecture',
+    unitOrder: 2,
+    summary:
+      'Menguasai ke-12 tenses bahasa Inggris (Present, Past, Future × Simple, Continuous, Perfect, Perfect Continuous), penanda waktu, konsistensi paragraf, urutan peristiwa, durasi, penyelesaian, dan titik acuan waktu.',
+    whyItMatters:
+      'Pemilihan tense yang tepat menjaga alur kronologi penelitian, narasi sejarah, dan rencana masa depan bebas kontradiksi.',
+    estimatedMinutes: 50,
+    vizType: 'lang_tenses',
+    vizTitle: 'Tense Timeline Laboratory (12 Tenses)',
+    vizCaption:
+      'Eksplorasi ke-12 tenses pada garis waktu Past–Present–Future dengan titik mulai, durasi, batas selesai, titik acuan, dan mode perbandingan pasangan tense yang sering tertukar.',
+    keyConcepts: [
+      'Tense memetakan Time (Present, Past, Future) × Aspect (Simple, Continuous, Perfect, Perfect Continuous)',
+      'Simple = fakta/titik selesai; Continuous = sedang berlangsung; Perfect = rampung sebelum titik acuan; Perfect Continuous = durasi hingga titik acuan',
+      'Kunci memilih tense: temukan Reference Time (apakah sekarang, lampau, atau masa depan), apakah ada durasi/urutan, dan apakah waktunya spesifik-terputus',
+    ],
+    subtopics: [
+      { id: 'lang-07-a', title: 'Time × Aspect Matrix (Reference Time & Duration)', description: 'Kerangka berpikir 3 waktu × 4 aspek tanpa sekadar menghafal rumus', competency: 'Konsep Waktu & Aspek' },
+      { id: 'lang-07-b', title: 'Present System (All 4 Present Tenses)', description: 'Present Simple, Continuous, Perfect, dan Perfect Continuous', competency: 'Present Tenses' },
+      { id: 'lang-07-c', title: 'Past System (Sequence & Interruption)', description: 'Past Simple, Continuous, Perfect, dan Perfect Continuous', competency: 'Past Tenses' },
+      { id: 'lang-07-d', title: 'Future System & Paragraph Tense Consistency', description: 'Semua 4 Future Tenses serta konsistensi kronologi paragraf', competency: 'Future & Konsistensi' },
+    ],
+    keyFormulas: [],
+    workedExample: {
+      title: 'Membedakan Past Simple vs Present Perfect vs Past Perfect',
+      problem:
+        'Bandingkan: (1) "...in 2023", (2) "...since 2021 [still active]", dan (3) "By the time the inspector arrived, they ___ the valve."',
+      steps: [
+        { label: 'Plot titik waktu spesifik ("in 2023")', explanation: 'Terputus dari masa kini → Past Simple.' },
+        { label: 'Plot rentang ke NOW ("since 2021")', explanation: 'Berawal di masa lampau dan berlanjut hingga kini → Present Perfect (Continuous).' },
+        { label: 'Plot dua peristiwa lampau berurutan', explanation: 'Menutup katup terjadi sebelum inspektur tiba → Past Perfect ("had sealed").' },
+      ],
+      conclusion: 'Setiap tense menentukan lokasi peristiwa terhadap titik acuan waktu.',
+    },
+    prerequisites: [],
+    contentVerified: false,
+    verificationStatus: 'source_matched',
+    sourceRef: LANG_SOURCE_REF,
+    lessons: [
+      {
+        id: 'lang-07-l1',
+        topicId: 'lang-07',
+        subtopicId: 'lang-07-a',
+        order: 1,
+        title: 'Understanding Time, Aspect, Duration & Reference Time',
+        kind: 'concept',
+        durationMinutes: 10,
+        learningObjectives: [
+          'Memahami bahwa 12 tenses bukan 12 hafalan terpisah, melainkan matriks 3 Waktu × 4 Aspek',
+          'Mengidentifikasi Reference Time (titik acuan) dalam kalimat sebagai kunci pemilihan aspek',
+        ],
+        intro:
+          'Daripada menghafal 12 rumus mentah-mentah, pandang sistem Tense bahasa Inggris sebagai peta dua dimensi: Kapan titik acuannya (Past / Present / Future) dan Bagaimana sifat kejadiannya (Simple / Continuous / Perfect / Perfect Continuous).',
+        exploration: [
+          {
+            heading: 'Empat Aspek Penentu Makna',
+            body: 'Setiap aspek memandang sebuah peristiwa dari sudut yang berbeda terhadap titik waktu acuan:',
+            bullets: [
+              'Simple: fakta umum, rutinitas, atau satu peristiwa selesai tanpa menyoroti proses internalnya.',
+              'Continuous (be + V-ing): menekankan aktivitas sedang berjalan di tengah proses pada suatu titik acuan.',
+              'Perfect (have/has/had + V3): menekankan hasil yang sudah tuntas SEBELUM titik acuan.',
+              'Perfect Continuous (have/had/will have + been + V-ing): menekankan DURASI berkelanjutan hingga menyentuh titik acuan.',
+            ],
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Fakta Ilmiah Umum vs Kejadian Lampau Tertutup',
+          problem: 'Mengapa "Wetlands absorb storm surges naturally" memakai Present Simple sedangkan "The city installed pavements in 2023" memakai Past Simple?',
+          steps: [
+            { label: 'Bandingkan kebenaran umum vs tahun spesifik', explanation: 'Sifat rawa menyerap gelombang berlaku umum tanpa batas tahun (Present Simple); pemasangan pada tahun 2023 sudah tutup di masa lalu (Past Simple).' },
+          ],
+          conclusion: 'Sifat klaim dan penanda waktu langsung mengunci pilihan Simple.',
+        },
+        vizType: 'lang_tenses',
+        vizMode: 'present_simple',
+        vizTitle: 'Tense Timeline Lab: 3 Times × 4 Aspects Matrix',
+        questionIds: ['ql-07-1', 'ql-07-7'],
+        xpReward: 30,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+      {
+        id: 'lang-07-l2',
+        topicId: 'lang-07',
+        subtopicId: 'lang-07-b',
+        order: 2,
+        title: 'Present System: Simple, Continuous, Perfect & Perfect Continuous',
+        kind: 'exploration',
+        durationMinutes: 10,
+        learningObjectives: [
+          'Membedakan Present Simple, Present Continuous, Present Perfect, dan Present Perfect Continuous',
+          'Menggunakan penanda "since", "for", "already", "currently" secara tepat',
+        ],
+        intro:
+          'Keempat Present Tenses berbagi jangkar waktu pada NOW, namun berbeda drastis pada fokus fakta, aktivitas saat ini, hasil lampau yang relevan kini, dan durasi berjalan.',
+        exploration: [
+          {
+            heading: 'Present Perfect vs Present Perfect Continuous',
+            body: 'Keduanya menghubungkan masa lalu dengan masa kini ("since 2021", "so far"). Present Perfect ("have reduced") menonjolkan pencapaian atau hasil kuantitatif; Present Perfect Continuous ("have been tracking") menyoroti proses dan lamanya waktu yang masih berlangsung.',
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Memilih Present Perfect Continuous pada Aktivitas Sejak 2021',
+          problem: '"Hydrologists ___ groundwater levels since 2021" — mengapa "have been tracking" lebih tepat daripada "tracked"?',
+          steps: [
+            { label: 'Cek hubungan dengan NOW', explanation: '"Since 2021" menarik garis kontinu hingga hari ini, menuntut aspek Perfect Continuous (bukan Past Simple yang menghentikan kegiatan).' },
+          ],
+          conclusion: 'Gunakan "have been tracking".',
+        },
+        vizType: 'lang_tenses',
+        vizMode: 'present_perfect_continuous',
+        vizTitle: 'Tense Timeline Lab: Present System Comparison',
+        questionIds: ['ql-07-2'],
+        xpReward: 30,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+      {
+        id: 'lang-07-l3',
+        topicId: 'lang-07',
+        subtopicId: 'lang-07-c',
+        order: 3,
+        title: 'Past System: Sequence of Events, Interruption & Duration',
+        kind: 'reasoning',
+        durationMinutes: 12,
+        learningObjectives: [
+          'Membedakan aksi latar yang terpotong (Past Continuous + when + Past Simple)',
+          'Mengurutkan dua kejadian lampau dengan Past Perfect dan menekankan durasi lampau lewat Past Perfect Continuous',
+        ],
+        intro:
+          'Ketika bercerita di masa lampau, kita sering berhadapan dengan dua peristiwa: mana yang lebih dulu rampung, atau mana yang sedang berjalan lalu tersela?',
+        exploration: [
+          {
+            heading: 'Peta Past Tenses Ganda',
+            body: 'Gunakan kombinasi pasangan Past berikut secara disiplin:',
+            bullets: [
+              'Past Continuous + Past Simple: "The committee was reviewing drafts (sedang berlangsung) when the grid flickered (menyela singkat)."',
+              'Past Perfect + Past Simple: "By the time the inspector arrived (titik acuan lampau), technicians had sealed the valve (lebih dulu selesai)."',
+              'Past Perfect Continuous + Past Simple: "They had been calibrating for two hours (durasi sebelum titik lampau) before the blackout occurred."',
+            ],
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Urutan Waktu dengan "By the time"',
+          problem: 'Mana yang terjadi lebih dahulu: "inspector arrived" atau "had sealed the valve"?',
+          steps: [
+            { label: 'Plot pada garis waktu Past', explanation: 'had + V3 selalu berada di sisi lebih kiri (lebih awal) daripada V2.' },
+          ],
+          conclusion: 'Penutupan katup selesai sebelum inspektur tiba.',
+        },
+        vizType: 'lang_tenses',
+        vizMode: 'past_perfect',
+        vizTitle: 'Tense Timeline Lab: Past Sequence & Interruption',
+        questionIds: ['ql-07-3', 'ql-07-4', 'ql-07-8'],
+        xpReward: 40,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+      {
+        id: 'lang-07-l4',
+        topicId: 'lang-07',
+        subtopicId: 'lang-07-d',
+        order: 4,
+        title: 'Future System (Simple, Continuous, Perfect, Perfect Continuous)',
+        kind: 'guided_practice',
+        durationMinutes: 10,
+        learningObjectives: [
+          'Membedakan prediksi masa depan, aksi sedang berjalan pada jam depan, penyelesaian sebelum deadline (Future Perfect), dan akumulasi durasi (Future Perfect Continuous)',
+        ],
+        intro:
+          'Seperti Past Perfect mengukur dari titik masa lalu, Future Perfect ("will have + V3") mengukur penyelesaian sebelum sebuah titik batas di masa depan ("By 2030").',
+        exploration: [
+          {
+            heading: 'Menghindari Kebingungan Future Perfect vs Future Continuous',
+            body: '"At 10 AM tomorrow, the panel will be interviewing finalists" memotret situasi tengah berlangsung; "By 2030, the district will have replaced all diesel buses" menandai target sudah tuntas; "By December, Dr. Lin will have been leading the lab for ten years" menyoroti panjang masa bakti yang tercapai saat titik itu tiba.',
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Target Deadline "By 2030" vs Akumulasi "for ten years"',
+          problem: 'Kapan memakai "will have replaced" vs "will have been leading"?',
+          steps: [
+            { label: 'Cek fokus penyelesaian vs durasi', explanation: 'Mengganti armada bus berfokus pada selesainya proyek sebelum 2030 (Future Perfect); memimpin lab selama 10 tahun fokus pada durasi berjalan (Future Perfect Continuous).' },
+          ],
+          conclusion: 'Gabungan "By [masa depan] + for [durasi]" menjadi penanda klasik Future Perfect Continuous.',
+        },
+        vizType: 'lang_tenses',
+        vizMode: 'future_perfect',
+        vizTitle: 'Tense Timeline Lab: Future Completion & Duration',
+        questionIds: ['ql-07-5', 'ql-07-6'],
+        xpReward: 40,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+      {
+        id: 'lang-07-l5',
+        topicId: 'lang-07',
+        subtopicId: 'lang-07-d',
+        order: 5,
+        title: 'Checkpoint: Tense Selection & Paragraph Consistency',
+        kind: 'checkpoint',
+        durationMinutes: 8,
+        learningObjectives: [
+          'Menjaga konsistensi tense dalam satu rangkaian klausa paralel di paragraf',
+        ],
+        intro: 'Pastikan Anda tidak berpindah tense secara liar di dalam satu paragraf narasi tanpa alasan pergantian waktu.',
+        exploration: [
+          {
+            heading: 'Aturan Paralelisme Narasi',
+            body: 'Dalam kalimat seri tindakan berurutan ("visited, inspected, interviewed, and ___"), seluruh kata kerja paralel harus menggunakan bentuk Past Simple yang setara ("compiled").',
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Menjaga Konsistensi Audit Tim',
+          problem: 'Mengapa "has compiled" mengganggu deret "visited..., inspected..., interviewed..."?',
+          steps: [
+            { label: 'Cek penanda pembuka ("Last week")', explanation: 'Semua aksi terjadi pada bingkai waktu lampau yang sama sehingga wajib konsisten V2.' },
+          ],
+          conclusion: 'Pilih "compiled".',
+        },
+        vizType: 'lang_tenses',
+        vizMode: 'past_simple',
+        vizTitle: 'Tense Timeline Lab: Context Review',
+        questionIds: ['ql-07-9'],
+        checkpointPassThreshold: 0.7,
+        xpReward: 45,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+    ],
+  },
+
+  // ==================== TOPIC 8: Structure of Sentence on Paragraphs ====================
+  {
+    id: 'lang-08',
+    worldId: 'language',
+    order: 8,
+    title: 'Structure of Sentence on Paragraphs',
+    englishTerm: 'Clauses, Syntax Architecture, Fragments & Run-Ons',
+    strand: 'grammar_architecture',
+    unitName: 'Strand B: Grammar & Sentence Architecture',
+    unitOrder: 2,
+    summary:
+      'Membedah struktur kalimat dari Parts of Speech, Phrases vs Clauses, Subject-Predicate, Independent & Dependent Clauses, ke-4 tipe kalimat (Simple, Compound, Complex, Compound-Complex), hingga perbaikan Sentence Fragments, Run-On/Comma Splice, Parallelism, dan Modifiers.',
+    whyItMatters:
+      'Kalimat bacaan ilmiah sering terdiri atas 3–4 klausa; mengurai Subject dan Main Predicate menghindarkan pembaca salah tangkap inti kalimat.',
+    estimatedMinutes: 46,
+    vizType: 'lang_structure',
+    vizTitle: 'Sentence Architecture Explorer',
+    vizCaption:
+      'Bedah pohon hierarki Subject, Predicate, Phrases, Modifiers, Dependent & Independent Clauses pada keempat jenis kalimat, serta uji perbaikan Sentence Fragment dan Run-On.',
+    keyConcepts: [
+      'Phrase tidak punya pasangan Subject + Finite Verb lengkap; Clause memiliki Subject + Finite Verb',
+      'Simple (1 Ind), Compound (≥2 Ind + FANBOYS/;), Complex (1 Ind + ≥1 Dep), Compound-Complex (≥2 Ind + ≥1 Dep)',
+      'Jebakan klasik paragraf: Sentence Fragment (klausa dependen berdiri sendiri), Comma Splice / Run-on (2 klausa independen hanya pakai koma atau tanpa konektor), Prepositional Subject-Verb Trap, dan Dangling Modifier',
+    ],
+    subtopics: [
+      { id: 'lang-08-a', title: 'Parts of Speech, Phrases, Subject & Predicate', description: 'Membedakan frasa pengubah dari klausa inti kalimat', competency: 'Sintaksis Dasar' },
+      { id: 'lang-08-b', title: 'Independent/Dependent Clauses & 4 Sentence Types', description: 'Simple, Compound, Complex, dan Compound-Complex', competency: 'Tipe Kalimat' },
+      { id: 'lang-08-c', title: 'Fragments, Run-Ons, Modifiers & Parallelism', description: 'Mendeteksi dan memperbaiki cacat struktur kalimat paragraf', competency: 'Perbaikan Kalimat' },
+    ],
+    keyFormulas: [],
+    workedExample: {
+      title: 'Mengatasi Prepositional Trap & Dangling Modifier',
+      problem:
+        'Pada "The manager of the three plants supervises audits" dan "Walking through the lab, I noticed sensors", elemen mana yang sering mengecoh?',
+      steps: [
+        { label: 'Coret frasa preposisi pengganggu', explanation: '"of the three plants" hanya modifier; subjek inti tunggalnya adalah "The manager" → "supervises".' },
+        { label: 'Cocokkan subjek frasa partisipial', explanation: 'Yang berjalan di lab adalah "I", bukan benda mati "sensors" → subjek klausa utama wajib "I".' },
+      ],
+      conclusion: 'Penguraian frasa dan klausa langsung mengungkap kesesuaian subjek-predikat.',
+    },
+    prerequisites: ['lang-05', 'lang-07'],
+    contentVerified: false,
+    verificationStatus: 'source_matched',
+    sourceRef: LANG_SOURCE_REF,
+    lessons: [
+      {
+        id: 'lang-08-l1',
+        topicId: 'lang-08',
+        subtopicId: 'lang-08-a',
+        order: 1,
+        title: 'Phrases vs Clauses, Head Subject & Finite Predicate',
+        kind: 'concept',
+        durationMinutes: 11,
+        learningObjectives: [
+          'Membedakan Phrase (tanpa pasangan Subject + Finite Verb) dari Clause',
+          'Menemukan Head Subject ketika dipisahkan oleh frasa preposisi panjang dari kata kerjanya',
+        ],
+        intro:
+          'Jangan hanya mengingat klasifikasi kalimat. Kemampuan terpenting saat membaca kalimat akademik panjang adalah menemukan siapa Head Subject sejati dan mana Finite Verb utamanya.',
+        exploration: [
+          {
+            heading: 'Menyaring Frasa Preposisi & Gerund Phrase',
+            body: 'Perhatikan contoh pembuka ini: "After reviewing the quarterly variance report, the director approved funding." Bagian pertama ("After reviewing...") adalah Prepositional/Gerundial Phrase karena "reviewing" tidak membawa tense dan tidak punya subjek; barulah "the director approved..." menjadi klausa utamanya.',
+            bullets: [
+              'Parts of Speech kunci dalam struktur: Noun/Pronoun (inti subjek), Finite Verb (penentu tense predikat), Preposition (pembuka frasa keterangan), Conjunction (perangkai klausa).',
+              'Subject-Verb Agreement Trap: "The manager [of the three regional assembly plants] supervises..." — jangan ikuti nomina jamak "plants" di dalam frasa preposisi!',
+            ],
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Mengurai Phrase vs Clause & Menemukan Subjek Sejati',
+          problem: 'Mengapa "the director approved" menjadi inti kalimat sementara "After reviewing..." tidak dapat berdiri sendiri?',
+          steps: [
+            { label: 'Uji Finite Verb', explanation: '"Reviewing" adalah gerund (-ing tanpa auxiliary); "approved" adalah kata kerja ber-tense (Past Simple) milik subjek "the director".' },
+          ],
+          conclusion: 'Setiap kalimat utuh wajib memiliki minimal satu Independent Clause berisi Subject + Finite Verb.',
+        },
+        vizType: 'lang_structure',
+        vizMode: 'simple',
+        vizTitle: 'Sentence Architecture Explorer: Subject, Predicate & Phrases',
+        questionIds: ['ql-08-3', 'ql-08-5'],
+        xpReward: 30,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+      {
+        id: 'lang-08-l2',
+        topicId: 'lang-08',
+        subtopicId: 'lang-08-b',
+        order: 2,
+        title: 'Four Sentence Types & Clause Connectors (Simple → Compound-Complex)',
+        kind: 'exploration',
+        durationMinutes: 12,
+        learningObjectives: [
+          'Mengklasifikasikan Simple, Compound, Complex, dan Compound-Complex sentences',
+          'Membedakan Coordinating Conjunctions (FANBOYS) dengan Subordinators (although, because, once, whenever)',
+        ],
+        intro:
+          'Variasi tipe kalimat dalam sebuah paragraf membangun alur baca yang jelas dan menegaskan gagasan mana yang utama (Independent) vs penjelas pendukung (Dependent).',
+        exploration: [
+          {
+            heading: 'Empat Arsitektur Kalimat Lengkap',
+            body: 'Hitung jumlah Independent dan Dependent Clauses berdasarkan kata penghubungnya:',
+            bullets: [
+              'Simple: 1 Independent Clause (boleh memiliki subjek atau predikat majemuk, tanpa klausa kedua).',
+              'Compound: ≥2 Independent Clauses digabung koma + FANBOYS (For, And, Nor, But, Or, Yet, So) atau titik koma (;).',
+              'Complex: 1 Independent Clause + ≥1 Dependent Clause yang diawali Subordinator (although, because, when, once, which).',
+              'Compound-Complex: ≥2 Independent Clauses + ≥1 Dependent Clause — sangat umum di bacaan akademik dan ekonomi.',
+            ],
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Membedah Kalimat Compound-Complex',
+          problem: '"Although material prices rose, the plant stabilized unit costs, and deliveries stayed on schedule."',
+          steps: [
+            { label: 'Pisahkan tiap klausa', explanation: '[Although prices rose] = Dependent; [the plant stabilized costs] = Ind 1; [, and deliveries stayed on schedule] = Ind 2.' },
+          ],
+          conclusion: 'Gabungan 1 Dependent + 2 Independent menjadikannya Compound-Complex sentence.',
+        },
+        vizType: 'lang_structure',
+        vizMode: 'compound_complex',
+        vizTitle: 'Sentence Architecture Explorer: All 4 Sentence Types',
+        questionIds: ['ql-08-4', 'ql-08-8'],
+        xpReward: 35,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+      {
+        id: 'lang-08-l3',
+        topicId: 'lang-08',
+        subtopicId: 'lang-08-c',
+        order: 3,
+        title: 'Repairing Sentence Fragments & Run-On / Comma Splice Errors',
+        kind: 'reasoning',
+        durationMinutes: 12,
+        learningObjectives: [
+          'Mendeteksi Sentence Fragment (dependent clause berdiri sendiri atau kehilangan finite verb)',
+          'Memperbaiki Comma Splice / Run-on menggunakan FANBOYS, semicolon (;), atau subordinasi',
+        ],
+        intro:
+          'Dua kesalahan struktur paling sering muncul di soal perbaikan paragraf: kalimat terpotong sebelum tuntas (Fragment) dan dua kalimat mandiri yang bertabrakan tanpa sambungan sah (Run-on / Comma Splice).',
+        exploration: [
+          {
+            heading: 'Cara Memperbaiki Fragment & Comma Splice',
+            body: 'Uji apakah setiap segmen di antara titik atau koma mampu berdiri sendiri:',
+            bullets: [
+              'Fragment: "Although the warehouse reduced errors." → Subordinator "Although" menggantung. Solusi: buang "Although" atau sambungkan dengan klausa utama.',
+              'Comma Splice: "Demand rose sharply, the factory added a shift." → Koma tidak cukup kuat menahan dua Independent Clauses; juga SALAH memakai ", therefore" tanpa semicolon! Solusi: "...sharply, so..." atau "...sharply; therefore,...".',
+            ],
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Mengapa ", therefore" Merupakan Comma Splice?',
+          problem: 'Mengapa "Demand rose, therefore the plant expanded" salah secara tata bahasa baku?',
+          steps: [
+            { label: 'Bedakan FANBOYS vs Conjunctive Adverb', explanation: '"Therefore" dan "however" adalah adverbial transisi, bukan coordinating conjunction; mereka membutuhkan ";" atau "." di depannya.' },
+          ],
+          conclusion: 'Pakai ", so" (FANBOYS) atau "; therefore,".',
+        },
+        vizType: 'lang_structure',
+        vizMode: 'repair_lab',
+        vizTitle: 'Sentence Architecture Explorer: Fragment & Run-On Workbench',
+        questionIds: ['ql-08-1', 'ql-08-2', 'ql-08-9'],
+        xpReward: 40,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+      {
+        id: 'lang-08-l4',
+        topicId: 'lang-08',
+        subtopicId: 'lang-08-c',
+        order: 4,
+        title: 'Checkpoint: Modifiers, Parallelism & Paragraph Sentence Integration',
+        kind: 'checkpoint',
+        durationMinutes: 11,
+        learningObjectives: [
+          'Memperbaiki Dangling Modifiers serta menyelaraskan Parallel Structure dalam paragraf',
+        ],
+        intro: 'Selesaikan checkpoint arsitektur kalimat pada kasus Dangling Modifier dan kesetaraan struktur kata kerja.',
+        exploration: [
+          {
+            heading: 'Kesejajaran Bentuk & Pelaku Modifier',
+            body: 'Bila kalimat dibuka dengan frasa kerja "-ing" ("Walking through the lab..."), subjek tepat sesudah koma haruslah si pelaku aksi tersebut. Dan bila mendaftar tiga aktivitas paralel, ketiganya wajib seragam kelas katanya.',
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Kesetaraan Tiga Predikat Workflow',
+          problem: '"reduces manual entry, accelerates checks, and lowers error rates" vs "...accelerating checks, and lower rates".',
+          steps: [
+            { label: 'Samakan bentuk gramatikal', explanation: 'Subjek tunggal "The new workflow" menuntut V1+s konsisten pada ketiga verba.' },
+          ],
+          conclusion: 'Paralelisme memperjelas kohesi dan keutuhan gaya paragraf.',
+        },
+        vizType: 'lang_structure',
+        vizMode: 'complex',
+        vizTitle: 'Sentence Architecture Explorer: Clause Tree',
+        questionIds: ['ql-08-6', 'ql-08-7'],
+        checkpointPassThreshold: 0.7,
+        xpReward: 50,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+    ],
+  },
+
+  // ==================== TOPIC 9: Figure of Speech ====================
+  {
+    id: 'lang-09',
+    worldId: 'language',
+    order: 9,
+    title: 'Figure of Speech',
+    englishTerm: 'Figurative Language, Literal Meaning & Rhetorical Effect',
+    strand: 'reading_comprehension',
+    unitName: 'Strand A: Reading Comprehension & Interpretation',
+    unitOrder: 1,
+    summary:
+      'Membedakan Simile, Metaphor, Personification, Hyperbole, dan Irony (serta idiom kontekstual sebagai pengayaan); membandingkan makna literal vs figuratif dan efek retorisnya dalam teks.',
+    whyItMatters:
+      'Membaca artikel opini atau kutipan editorial secara harfiah (literal) saat penulis sedang memakai metafora atau ironi akan membalikkan kesimpulan Anda 180 derajat.',
+    estimatedMinutes: 36,
+    vizType: 'lang_figurative',
+    vizTitle: 'Figure of Speech Decoder',
+    vizCaption:
+      'Bandingkan ekspresi figuratif dengan terjemahan makna literalnya, identifikasi pemicu bahasanya, serta pahami efek retoris di balik Simile, Metaphor, Personification, Hyperbole, dan Irony.',
+    keyConcepts: [
+      'Simile membandingkan dua hal berbeda memakai "like" atau "as"; Metaphor menyamakan langsung tanpa "like/as"',
+      'Personification memberi sifat/tindakan makhluk bernyawa kepada benda mati atau konsep abstrak',
+      'Hyperbole melebih-lebihkan secara disengaja untuk penekanan emosi; Irony menyajikan kontras terbalik antara harapan/ucapan dengan kenyataan (Verbal vs Situational)',
+    ],
+    subtopics: [
+      { id: 'lang-09-a', title: 'Comparison Figures (Simile, Metaphor, Personification)', description: 'Analogi eksplisit, metafora langsung, dan personifikasi', competency: 'Majas Perbandingan' },
+      { id: 'lang-09-b', title: 'Emphasis & Contrast Figures (Hyperbole & Irony)', description: 'Hiperbola, ironi situasional, dan ironi verbal dalam konteks', competency: 'Hiperbola & Ironi' },
+      { id: 'lang-09-c', title: 'Literal vs Figurative & Rhetorical Effect', description: 'Menerjemahkan makna figuratif dan idiom ke makna kontekstual', competency: 'Efek Retoris' },
+    ],
+    keyFormulas: [],
+    workedExample: {
+      title: 'Membedakan Situational Irony vs Verbal Irony',
+      problem:
+        'Bandingkan: (1) Portal "paperless" mahal yang malah mengirim buklet cetak 40 halaman; (2) Pengawas berdiri di banjir hujan berkata "What lovely picnic weather."',
+      steps: [
+        { label: 'Cek sumber kontras', explanation: 'Nomor 1 merupakan kontras hasil nyata vs tujuan situasi → Situational Irony.' },
+        { label: 'Cek ujaran yang membalik makna', explanation: 'Nomor 2 mengucapkan pujian yang berlawanan dengan situasi nyata untuk menyindir hujan deras → Verbal Irony.' },
+      ],
+      conclusion: 'Keduanya bertumpu pada pembalikan ekspektasi, bukan makna harfiah kata.',
+    },
+    prerequisites: ['lang-04'],
+    contentVerified: false,
+    verificationStatus: 'source_matched',
+    sourceRef: LANG_SOURCE_REF,
+    lessons: [
+      {
+        id: 'lang-09-l1',
+        topicId: 'lang-09',
+        subtopicId: 'lang-09-a',
+        order: 1,
+        title: 'Simile, Metaphor & Personification in Context',
+        kind: 'concept',
+        durationMinutes: 9,
+        learningObjectives: [
+          'Membedakan Simile ("like / as") dari Metaphor (persamaan langsung) dan Personification (atribut insani pada benda/konsep)',
+          'Menerjemahkan metafora ke makna literal kontekstualnya',
+        ],
+        intro:
+          'Bahasa figuratif tidak hanya hidup di puisi; penulis bisnis, ekonomi, dan artikel teknologi memakainya agar gagasan abstrak terasa konkret dan tajam.',
+        exploration: [
+          {
+            heading: 'Tiga Majas Pencitraan Utama',
+            body: 'Perhatikan bagaimana penulis meminjam sifat benda lain untuk menerangi maksudnya:',
+            bullets: [
+              'Simile: membandingkan dua hal tak sejenis menggunakan kata pembanding eksplisit "like" atau "as" ("operates like a finely tuned orchestra").',
+              'Metaphor: menyamakan langsung ("Spreadsheets became an anchor dragging down response speed") → artinya hambatan berat, bukan jangkar kapal.',
+              'Personification: memberi tindakan/perasaan manusia pada benda mati ("The elevator groaned in protest", "Data silos starved the team").',
+            ],
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Menghindari Penafsiran Literal "Anchor"',
+          problem: 'Mengapa opsi "maritime shipping software" salah untuk "Outdated spreadsheets became an anchor"?',
+          steps: [
+            { label: 'Periksa frasa kerja sekitarnya', explanation: '"Dragging down our response speed" menonjolkan beban penghambat kecepatan—sifat metaforis jangkar, bukan bidang kelautan.' },
+          ],
+          conclusion: 'Terjemahkan sifat yang dipindahkan (berat/menahan gerak), bukan bendanya.',
+        },
+        vizType: 'lang_figurative',
+        vizMode: 'metaphor',
+        vizTitle: 'Figure of Speech Decoder: Comparison & Personification',
+        questionIds: ['ql-09-1', 'ql-09-2', 'ql-09-3'],
+        xpReward: 30,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+      {
+        id: 'lang-09-l2',
+        topicId: 'lang-09',
+        subtopicId: 'lang-09-b',
+        order: 2,
+        title: 'Hyperbole & Irony (Verbal vs Situational)',
+        kind: 'exploration',
+        durationMinutes: 10,
+        learningObjectives: [
+          'Mengenali Hyperbole sebagai penekanan emosional atau retoris, bukan data kuantitatif',
+          'Membedakan Verbal Irony dan Situational Irony pada wacana opini serta percakapan',
+        ],
+        intro:
+          'Bila sebuah klaim terdengar mustahil secara faktual ("revised a thousand times this morning") atau berkebalikan tajam dengan realitasnya ("paperless portal mails a 40-page booklet"), Anda sedang menghadapi Hyperbole atau Irony.',
+        exploration: [
+          {
+            heading: 'Efek Retoris di Balik Penekanan & Kontras',
+            body: 'Hyperbole memicu pembaca merasakan intensitas (frustrasi, kelelahan, kekaguman) lewat angka atau skala mustahil. Irony menyindir kesenjangan antara maksud/klaim dengan hasil nyata—mengujinya harus melihat konteks situasi!',
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Membaca Ironi Situasional pada Proyek "Paperless"',
+          problem: 'Mengapa membelanjakan jutaan dolar untuk sistem bebas kertas lalu mengirim buklet kertas 40 halaman disebut ironis?',
+          steps: [
+            { label: 'Bandingkan klaim tujuan vs hasil aktual', explanation: 'Tujuan "paperless" (nol kertas) justru dibatalkan oleh pengiriman buklet tebal yang penuh kertas.' },
+          ],
+          conclusion: 'Pembalikan hasil ini menciptakan Situational Irony.',
+        },
+        vizType: 'lang_figurative',
+        vizMode: 'irony',
+        vizTitle: 'Figure of Speech Decoder: Hyperbole & Irony',
+        questionIds: ['ql-09-4', 'ql-09-5', 'ql-09-6'],
+        xpReward: 35,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+      {
+        id: 'lang-09-l3',
+        topicId: 'lang-09',
+        subtopicId: 'lang-09-c',
+        order: 3,
+        title: 'Checkpoint: Rhetorical Effect & Contextual Idioms',
+        kind: 'checkpoint',
+        durationMinutes: 10,
+        learningObjectives: [
+          'Menguraikan makna literal ungkapan kiasan dalam editorial ekonomi dan workplace idioms (Enrichment)',
+        ],
+        intro: 'Pastikan Anda mampu menafsirkan metafora ekonomi, idiom relevan seperti "cutting corners", dan memilah kalimat harfiah vs figuratif secara presisi.',
+        exploration: [
+          {
+            heading: 'Dari Ungkapan Kiasan ke Makna Kontekstual',
+            body: 'Pada kalimat editorial "Rising energy tariffs acted as a frost on hiring", "frost" tidak berbicara tentang suhu udara melainkan dampak perlambatan/pembekuan rekrutmen pegawai.',
+          },
+        ],
+        keyFormulas: [],
+        workedExample: {
+          title: 'Menafsirkan Idiom "Cutting Corners"',
+          problem: '"Rather than cutting corners on safety inspections, the manager delayed shipment."',
+          steps: [
+            { label: 'Tangkap kontras penundaan vs kualitas', explanation: 'Manajer memilih menunda 6 jam daripada memangkas langkah inspeksi keselamatan.' },
+          ],
+          conclusion: '"Cutting corners" bermakna mengabaikan prosedur/standar demi menghemat waktu atau biaya.',
+        },
+        vizType: 'lang_figurative',
+        vizMode: 'hyperbole',
+        vizTitle: 'Figure of Speech Decoder: Rhetorical Effect Review',
+        questionIds: ['ql-09-7', 'ql-09-8', 'ql-09-9'],
+        checkpointPassThreshold: 0.7,
+        xpReward: 45,
+        verificationStatus: 'source_matched',
+        sourceRef: LANG_SOURCE_REF,
+      },
+    ],
+  },
+];

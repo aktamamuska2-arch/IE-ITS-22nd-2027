@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 @import "katex/dist/katex.min.css";
 
 @theme {
@@ -6,29 +7,72 @@
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-world-math: #1d4ed8;
-  --color-world-physics: #0f766e;
-  --color-world-stats: #6d28d9;
-  --color-world-lang: #15803d;
-  --color-world-econ: #b45309;
+  --color-canvas: #e5edf8;
+  --color-sidebar: #eef3fb;
+  --color-surface: #ffffff;
+  --color-well: #f1f6fd;
+  --color-hover: #e2ebf8;
+  --color-line: #cbd8eb;
+  --color-line-subtle: #dbe5f3;
+
+  --color-ink: #0f172a;
+  --color-ink-secondary: #334155;
+  --color-ink-muted: #64748b;
+
+  --color-accent: #2563eb;
+  --color-emerald-cta: #16a34a;
+
+  --color-world-math: #2563eb;
+  --color-world-physics: #0d9488;
+  --color-world-stats: #7c3aed;
+  --color-world-lang: #16a34a;
+  --color-world-econ: #d97706;
   --color-world-ind: #334155;
+}
+
+:root {
+  color-scheme: light;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #f7f8fa;
-    color: #111827;
+    background-color: #e5edf8;
+    color: #0f172a;
+    color-scheme: light;
     scroll-behavior: smooth;
   }
 
-  h1, h2, h3, h4 {
+  body {
+    background-color: #e5edf8;
+    background-image: radial-gradient(#c6d5ea 1.15px, transparent 1.15px);
+    background-size: 24px 24px;
+    color: #0f172a;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+  }
+
+  h4 {
     font-family: var(--font-display);
     text-wrap: balance;
   }
 
   button, a, input, select, textarea {
-    outline-color: #1d4ed8;
+    outline-color: #2563eb;
+  }
+
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+  }
+
+  select, input[type="text"], input[type="number"], input[type="date"], textarea {
+    color-scheme: light;
   }
 }
 
@@ -36,32 +80,37 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Crisp KaTeX formulas on light surfaces */
+.katex {
+  color: #0f172a;
+}
+
 .katex-display {
-  margin: 0.5rem 0;
+  margin: 0.45rem 0;
   overflow-x: auto;
   overflow-y: hidden;
   padding: 0.25rem 0;
 }
 
-/* Custom slim scrollbars */
+/* Clean light scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #dce6f5;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d1d5db;
+  background: #9fb4d3;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #9ca3af;
+  background: #7c95ba;
 }
 
-/* Smooth slider styling */
 input[type="range"] {
-  accent-color: var(--slider-accent, #1d4ed8);
+  accent-color: var(--slider-accent, #2563eb);
+  cursor: pointer;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,1935 @@
+# IE ITS ACADEMY
+# RECONSTRUCTION PROMPT 02
+## ECONOMIC WORLD + INDUSTRIAL WORLD
+### Guidebook-Grounded Curriculum Reconstruction, Interactive Visualization & Learning Engineering
+
+---
+
+# PART 1. PROJECT CONTEXT
+
+You are continuing the development of an existing project:
+
+**IE ITS Academy**
+
+GitHub Repository:
+https://github.com/aktamamuska2-arch/IE-ITS-22nd-2027
+
+This is a personal gamified learning platform for preparing for IE Games 22nd Edition 2027.
+
+The platform follows this philosophy:
+
+**Learning-first, Competition-enhanced.**
+
+The main experience should resemble Duolingo's structured learning journey, with richer academic content, interactive visualizations, practical applications, adaptive exercises, and a separate competitive examination environment.
+
+The project already has six learning worlds:
+
+1. Mathematical World.
+2. Physical World.
+3. Statistical World.
+4. Language World.
+5. Economic World.
+6. Industrial World.
+
+Mathematical World has its own ongoing reconstruction process.
+
+For this assignment, focus specifically on:
+
+- Economic World: Pengantar Ilmu Ekonomi (PIE).
+- Industrial World: Pengantar Teknik Sistem dan Industri (PTSI).
+
+Do not rebuild the entire application.
+
+Do not redesign all six worlds.
+
+Reconstruct the educational content, lesson architecture, visualization systems, exercises, and mastery mechanisms of these two worlds while preserving the existing application architecture wherever possible.
+
+This is an implementation task, not merely an analysis or planning task.
+
+Inspect the repository, understand its current implementation, make the changes, and test the application.
+
+---
+
+# PART 2. PRIMARY REFERENCE: OFFICIAL GUIDEBOOK
+
+I am attaching:
+
+**GUIDEBOOK IE 101 | IE GAMES 22ND EDITION**
+
+This document must become the primary academic reference for the reconstruction.
+
+It contains the preliminary competition materials, explanations, diagrams, illustrations, and supporting discussions.
+
+Before changing educational content, inspect the PDF thoroughly.
+
+Do not rely only on its table of contents.
+
+Read the actual content, including:
+- Explanatory paragraphs.
+- Diagrams.
+- Charts.
+- Tables.
+- Mathematical formulas.
+- Process illustrations.
+- Case examples.
+- Terminology.
+- Topic-specific discussions.
+
+The PDF contains rendered pages, so use visual inspection whenever text extraction is incomplete.
+
+## Reference hierarchy
+
+Apply this hierarchy:
+
+1. Official IE Games 22nd Edition Guidebook.
+2. Other credible academic references when clarification or additional explanation is necessary.
+3. Existing repository content as an implementation reference, not as unquestionable academic truth.
+
+Do not silently replace guidebook material with general knowledge.
+
+When the guidebook uses a specific terminology, framework, categorization, or sequence, preserve it unless there is a demonstrable reason to explain a discrepancy.
+
+## Separate Core Curriculum and Enrichment
+
+Every educational content item must have one of these classifications:
+
+**CORE: Guidebook Material**
+
+Content explicitly supported by the official guidebook.
+
+**ENRICHMENT: Supporting Knowledge**
+
+Additional explanation, examples, applications, visualizations, or contextual knowledge that helps understanding but is not explicitly part of the guidebook.
+
+Enrichment is encouraged, but it must never be confused with official competition material.
+
+For each core content item, maintain source metadata:
+
+- Document name.
+- PDF page number.
+- Printed page number, when available.
+- Section or heading.
+- Verification status.
+
+Use these statuses:
+
+- Pending Verification.
+- Source Matched.
+- Mathematically Validated.
+- Verified Against Guidebook.
+
+Never mark content as verified without actually checking it.
+
+---
+
+# PART 3. COMPETITION ALIGNMENT
+
+The guidebook states that the Preliminary examination contains 80 multiple-choice questions.
+
+The distribution is:
+
+| Subject | Question Count |
+|---|---:|
+| Mathematics | 10 |
+| Physics | 10 |
+| Statistics | 15 |
+| Pengantar Ilmu Ekonomi | 15 |
+| Pengantar Teknik Sistem dan Industri | 15 |
+| English | 15 |
+| Total | 80 |
+
+PIE and PTSI each account for 15 questions.
+
+Both subjects are therefore significant examination components.
+
+The official difficulty categories are:
+
+- Easy.
+- Medium.
+- Hard.
+
+The official scoring system is:
+
+| Difficulty | Correct | Incorrect | Unanswered |
+|---|---:|---:|---:|
+| Easy | +3 | -1 | 0 |
+| Medium | +5 | -3 | 0 |
+| Hard | +7 | -5 | 0 |
+
+The preliminary exam duration is 150 minutes.
+
+Implement these official rules as configurable Competitive Arena parameters.
+
+Do not invent the exact number of questions allocated to each difficulty category. That breakdown is not established by the information above.
+
+The daily learning experience should remain learning-oriented. Official examination simulation must be a separate mode.
+
+---
+
+# PART 4. REPOSITORY AUDIT BEFORE IMPLEMENTATION
+
+Inspect these existing files:
+
+```text
+src/data/topics_econ_ind.ts
+src/data/questions.ts
+src/data/curriculum.ts
+
+src/components/visualizations/EconLabs.tsx
+src/components/visualizations/IndustrialLabs.tsx
+
+src/components/views/LessonRunner.tsx
+src/components/visualizations/TopicVisualizer.tsx
+
+src/lib/mastery.ts
+src/lib/academy.test.ts
+```
+
+Inspect other relevant files as needed.
+
+## Existing problems that must be addressed
+
+### 1. Generic lesson architecture
+
+The current implementation uses `stdLessons()` for all 24 topics across PIE and PTSI.
+
+It generates three generic lessons:
+
+- Concept Inti.
+- Eksplorasi Model & Kasus.
+- Mastery Checkpoint.
+
+This creates a problem: lesson titles are different, but their actual pedagogical content is insufficiently differentiated.
+
+Reconstruct the lesson architecture.
+
+Every lesson should teach a specific concept or competency.
+
+Do not just rename generic lessons.
+
+### 2. Question scarcity
+
+The existing question bank contains approximately:
+
+- 8 PIE questions.
+- 9 PTSI questions.
+
+There are 11 PIE topics and 13 PTSI topics.
+
+Some topics have no dedicated questions.
+
+Expand the question bank.
+
+### 3. Missing or insufficient visualization logic
+
+Inspect the current implementation carefully.
+
+In particular:
+
+- `econ_gdp` currently uses an implicit fallback visualization.
+- `ind_support` currently uses an implicit fallback visualization.
+
+Both must be made explicit in a maintainable visualization registry.
+
+No unsupported visualization type should silently fall back to unrelated content.
+
+### 4. LessonRunner
+
+Make lesson activities specific to each lesson.
+
+Each lesson must be able to define:
+- Its own explanation.
+- Its own learning objectives.
+- Its own visualizations.
+- Its own worked examples.
+- Its own questions.
+- Its own completion conditions.
+
+Do not automatically reuse the same topic-level worked example in every lesson.
+
+Do not accidentally repeat the same questions across multiple lessons.
+
+### 5. Curriculum data architecture
+
+Make sure the system supports:
+- Topics.
+- Subtopics.
+- Units.
+- Micro-lessons.
+- Learning objectives.
+- Visualizations.
+- Worked examples.
+- Question assignments.
+- Source references.
+- Mastery tracking.
+
+Preserve existing user progress and IDs wherever possible.
+
+If a schema migration is necessary, implement a safe migration.
+
+---
+
+# PART 5. ECONOMIC WORLD
+## Design Philosophy: ECONOMIC MODEL LABORATORY
+
+Economic World should be an interactive environment for understanding economic relationships.
+
+Unlike a conventional digital textbook, this world should help users experiment with economic variables and interpret their consequences.
+
+The central learning model is:
+
+**Economic Concept → Model → Visualization → Interpretation → Calculation → Applied Problem → Competition Challenge.**
+
+Economic graphics must be central to the experience.
+
+Do not make every lesson a paragraph followed by a multiple-choice question.
+
+Use:
+- Interactive Cartesian graphs.
+- Economic curves.
+- Parameter sliders.
+- Equilibrium models.
+- Comparative diagrams.
+- Data visualizations.
+- Causal flow diagrams.
+- Scenario simulations.
+- Economic indicators.
+
+All models must be mathematically and conceptually consistent.
+
+## ECONOMIC CURRICULUM
+
+Preserve all 11 official topics.
+
+### ECON-01. Konsep dan Permasalahan Ekonomi
+
+Core concepts to investigate in the guidebook:
+
+- Kelangkaan sumber daya.
+- Pilihan ekonomi.
+- Opportunity Cost.
+- Trade-off.
+- Production Possibility Frontier (PPF).
+- Efisiensi produksi.
+- Ketidakmampuan mencapai suatu kombinasi produksi.
+
+Build lessons around these concepts based on the actual guidebook.
+
+Required visualizations:
+
+**A. PPF Laboratory**
+
+Build an interactive PPF model.
+
+Allow users to:
+- Change production allocation.
+- Identify feasible, infeasible, and inefficient points.
+- Observe opportunity cost.
+- Observe changes in production possibilities.
+- Compare efficient and inefficient resource utilization.
+
+**B. Opportunity Cost Explorer**
+
+Let users change the production of two goods and observe what must be sacrificed to obtain additional output.
+
+**C. PPF Shift Simulation**
+
+Demonstrate changes in production capacity when resources or technology change, if supported by the curriculum.
+
+The graph must distinguish movement along the PPF from an outward or inward frontier shift.
+
+### ECON-02. Struktur Pasar
+
+Cover the four major structures:
+
+- Persaingan Sempurna.
+- Monopoli.
+- Oligopoli.
+- Persaingan Monopolistik.
+
+Teach:
+- Number of firms.
+- Product characteristics.
+- Barriers to entry.
+- Price-setting power.
+- Competition.
+- Product differentiation.
+- Relevant equilibrium or revenue concepts if present in the guidebook.
+
+Required visualizations:
+
+**A. Market Structure Comparison Matrix**
+
+Users can select and compare four market structures.
+
+**B. Market Power Model**
+
+Illustrate price-taking and price-setting behavior.
+
+**C. Firm Behavior Graphs**
+
+Develop appropriate curves for different market structures where the guidebook supports them.
+
+Use carefully constructed examples. Do not present an industry example as a perfect representation of a market structure without explaining its limitations.
+
+### ECON-03. Inflasi
+
+Cover:
+- Pengertian inflasi.
+- Indeks Harga Konsumen (IHK/CPI).
+- Perubahan tingkat harga.
+- Daya beli.
+- Demand-pull inflation.
+- Cost-push inflation.
+- Other inflation classifications explicitly explained in the guidebook.
+
+Required visualizations:
+
+**A. CPI Basket Laboratory**
+
+Allow users to explore a basket of goods, its prices, and its changing index.
+
+**B. Inflation Calculator**
+
+Users can change index values between periods to calculate inflation.
+
+**C. Purchasing Power Simulation**
+
+Show how inflation affects the purchasing power of a fixed nominal amount.
+
+**D. Inflation Causes Comparison**
+
+Visualize differences between demand-pull and cost-push mechanisms.
+
+Clearly distinguish:
+- Nominal money value.
+- General price level.
+- Real purchasing power.
+
+Do not confuse increasing prices of an individual product with inflation of the general price level.
+
+### ECON-04. Kebijakan Moneter dan Fiskal
+
+Cover:
+- The difference between monetary and fiscal policy.
+- Responsible institutions.
+- Monetary policy instruments.
+- Government fiscal instruments.
+- Expansionary policy.
+- Contractionary policy.
+- Transmission mechanisms.
+- Effects on economic activity.
+
+Required visualizations:
+
+**A. Monetary Policy Simulator**
+
+Allow users to examine the effects of monetary policy instruments.
+
+**B. Fiscal Policy Simulator**
+
+Demonstrate government expenditure and tax changes.
+
+**C. Policy Transmission Flow**
+
+Visualize:
+
+Policy instrument → Financial conditions → Consumption/investment → Aggregate demand → Economic output and price levels.
+
+**D. Policy Comparison**
+
+Compare expansionary and contractionary policy.
+
+Do not oversimplify these relationships into an unconditional rule. Explain the assumptions and possible time lags involved.
+
+Where Indonesia-specific institutions are mentioned, follow the guidebook and verify additional contemporary information before adding it.
+
+### ECON-05. Makroekonomi
+
+Cover:
+- Macroeconomic indicators.
+- GDP.
+- Aggregate Demand.
+- Aggregate Supply.
+- Economic output.
+- Inflation.
+- Unemployment.
+- Economic fluctuations.
+- Other macroeconomic concepts actually included in the guidebook.
+
+Required visualizations:
+
+**A. AD-AS Laboratory**
+
+Users can manipulate the aggregate demand and aggregate supply curves.
+
+**B. Business Cycle Explorer**
+
+Visualize:
+- Expansion.
+- Peak.
+- Recession.
+- Trough.
+
+**C. Macroeconomic Dashboard**
+
+Show relationships between output, price levels, inflation, and relevant indicators.
+
+**D. Economic Shock Simulation**
+
+Demonstrate the effects of:
+- Demand shocks.
+- Supply shocks.
+- Production cost changes.
+- Other guidebook-supported scenarios.
+
+Do not use arbitrary coordinate shifts as a substitute for an economically valid model.
+
+The equilibrium must be calculated consistently with the equations represented.
+
+### ECON-06. Permintaan dan Penawaran
+
+Cover:
+- Hukum permintaan.
+- Hukum penawaran.
+- Kurva permintaan.
+- Kurva penawaran.
+- Equilibrium.
+- Shortage.
+- Surplus.
+- Movement along a curve.
+- Shifts of curves.
+- Factors affecting demand and supply.
+
+Required visualizations:
+
+**A. Supply-Demand Laboratory**
+
+The user should be able to manipulate the curves.
+
+**B. Equilibrium Explorer**
+
+Display equilibrium price and quantity dynamically.
+
+**C. Surplus and Shortage Simulation**
+
+Let users set a market price above or below equilibrium.
+
+**D. Consumer and Producer Surplus**
+
+Show the areas graphically where appropriate.
+
+This should be one of the most interactive components in Economic World.
+
+### ECON-07. Pertumbuhan Ekonomi dan Keberlanjutan
+
+Cover the concepts supported by the guidebook:
+
+- Economic growth.
+- Productivity.
+- Economic sustainability.
+- Environmental considerations.
+- Circular economy, where included.
+- Relevant indicators and relationships.
+
+Required visualizations:
+
+**A. Economic Growth Chart**
+
+Show changes in real economic output over time.
+
+**B. Sustainable Development Model**
+
+Illustrate relationships between economic, social, and environmental dimensions if present in the source.
+
+**C. Resource Flow Visualization**
+
+Compare linear and circular material flows when supported.
+
+**D. Growth versus Sustainability Scenario**
+
+Allow users to reason about trade-offs between production growth and resource constraints.
+
+Do not allow circular economy enrichment to replace the official guidebook material.
+
+### ECON-08. Bank Sentral dan Lembaga Keuangan
+
+Cover:
+- Central bank.
+- Commercial banks.
+- Bank and non-bank financial institutions.
+- Financial intermediation.
+- Financial system.
+- Relevant monetary and financial functions.
+
+Required visualizations:
+
+**A. Financial System Map**
+
+Display relationships between:
+- Households.
+- Businesses.
+- Central bank.
+- Commercial banks.
+- Capital markets.
+- Other institutions identified in the guidebook.
+
+**B. Money Flow Simulation**
+
+Visualize savings, deposits, financing, loans, and investment where relevant.
+
+**C. Institutional Role Explorer**
+
+Users select an institution and examine its functions and relationships.
+
+**D. Financial Institution Classification**
+
+Create a structured comparison between banking and non-banking institutions.
+
+Preserve the distinctions used by the guidebook.
+
+### ECON-09. Elastisitas Permintaan
+
+This topic needs a more complete implementation than the current price-only visualization.
+
+Inspect the guidebook to determine its exact elasticity coverage.
+
+Potential concepts to include when supported:
+- Price elasticity of demand.
+- Income elasticity.
+- Cross-price elasticity.
+- Elastic demand.
+- Inelastic demand.
+- Unitary elasticity.
+- Perfect elasticity.
+- Perfect inelasticity.
+- Total revenue relationships.
+
+Required visualizations:
+
+**A. Elasticity Curve Laboratory**
+
+Compare elastic, inelastic, and unitary demand curves.
+
+**B. Total Revenue Explorer**
+
+Show how revenue changes as price and quantity change.
+
+**C. Elasticity Calculation Tool**
+
+Allow users to calculate elasticity from percentage changes.
+
+**D. Comparative Elasticity Experiment**
+
+Provide alternative demand models and help users distinguish their characteristics.
+
+Make sure the mathematical treatment is correct. Explain sign conventions and absolute values clearly.
+
+### ECON-10. Struktur Biaya
+
+Cover:
+- Fixed Cost.
+- Variable Cost.
+- Total Cost.
+- Average Fixed Cost.
+- Average Variable Cost.
+- Average Total Cost.
+- Marginal Cost.
+- Production costs.
+- Break-even analysis where supported.
+
+Required visualizations:
+
+**A. Cost Curve Laboratory**
+
+Show FC, VC, TC, AFC, AVC, ATC, and MC.
+
+**B. Production Output Simulator**
+
+Users change output quantities and observe the resulting costs.
+
+**C. Cost Relationship Explorer**
+
+Demonstrate the relationship between MC and average cost curves.
+
+**D. Break-even Analysis**
+
+Where supported, show:
+- Fixed costs.
+- Variable costs.
+- Revenue.
+- Contribution margin.
+- Break-even point.
+
+The formulas, graphs, and explanatory text must agree with each other.
+
+### ECON-11. Pendapatan Nasional
+
+Cover:
+- National income concepts.
+- GDP.
+- Relevant national output measures.
+- Expenditure approach.
+- Production approach.
+- Income approach if included.
+- Nominal and real GDP.
+- Related national income indicators from the guidebook.
+
+Required visualizations:
+
+**A. Circular Flow of Income**
+
+Show the relationship between households, firms, government, and other sectors covered in the source.
+
+**B. GDP Expenditure Calculator**
+
+Allow users to change:
+- Consumption.
+- Investment.
+- Government spending.
+- Exports.
+- Imports.
+
+Calculate GDP correctly.
+
+Do not hardcode net exports as a fixed constant.
+
+**C. GDP Production Approach**
+
+Illustrate value added and avoid double counting.
+
+**D. Nominal versus Real GDP**
+
+Visualize how changes in prices and output affect the measured GDP.
+
+**E. National Income Dashboard**
+
+Provide meaningful relationships among relevant national income indicators.
+
+---
+
+# PART 6. ECONOMIC WORLD LEARNING EXPERIENCE
+
+Create a learning progression organized around economic concepts.
+
+The following is a recommended organization, not a replacement for the official 11-topic curriculum.
+
+## Unit 1: Economic Fundamentals
+
+- Konsep dan Permasalahan Ekonomi.
+- Permintaan dan Penawaran.
+- Elastisitas Permintaan.
+
+## Unit 2: Market and Production
+
+- Struktur Pasar.
+- Struktur Biaya.
+
+## Unit 3: National and Macroeconomic Systems
+
+- Pendapatan Nasional.
+- Makroekonomi.
+- Inflasi.
+
+## Unit 4: Monetary and Sustainable Economy
+
+- Bank Sentral dan Lembaga Keuangan.
+- Kebijakan Moneter dan Fiskal.
+- Pertumbuhan Ekonomi dan Keberlanjutan.
+
+Implement dependencies logically.
+
+Do not lock all topics rigidly if there are legitimate alternative learning paths.
+
+Every topic should contain several distinct micro-lessons.
+
+Each lesson should have:
+- Learning objectives.
+- Core explanation.
+- Key terminology.
+- Relevant formulas.
+- Interactive visualization.
+- Worked example.
+- Practice questions.
+- Feedback.
+- Mastery criteria.
+
+A lesson about CPI calculation should not simply repeat the general definition of inflation.
+
+A lesson about AD-AS should not repeat the entire introduction to macroeconomics.
+
+Every transition must add a genuinely new competency.
+
+---
+
+# PART 7. INDUSTRIAL WORLD
+## Design Philosophy: INDUSTRIAL SYSTEMS LABORATORY
+
+Industrial World must have a distinctly different learning experience from Economic World.
+
+It is not primarily a world of conventional mathematical graphs.
+
+It should teach users to understand how industrial systems are designed, structured, operated, evaluated, and improved.
+
+Use:
+
+- Process architecture diagrams.
+- System maps.
+- Process flows.
+- Causal loop diagrams.
+- Influence diagrams.
+- Mind maps.
+- Rich pictures.
+- Fishbone diagrams.
+- Matrices.
+- Network diagrams.
+- Organization and module architecture.
+- Interactive case simulations.
+- Timelines.
+- Operational models.
+
+The central learning model:
+
+**Industrial Concept → System Structure → Process Visualization → Case Analysis → Decision Making → Competition Challenge.**
+
+All diagrams must be conceptually accurate and relevant to the lesson.
+
+---
+
+# PART 8. INDUSTRIAL WORLD CURRICULUM
+
+Preserve all 13 official PTSI topics.
+
+Use the guidebook as the source for the exact scope, terminology, frameworks, and explanations.
+
+### IND-01. Proses Bisnis CIMOSA
+
+The current repository has a basic visualization of:
+
+- Manage Processes.
+- Operate Processes.
+- Support Processes.
+
+Preserve this foundation.
+
+Reconstruct the topic using the full framework in the guidebook.
+
+Required learning activities:
+
+- Understanding CIMOSA.
+- Identifying process categories.
+- Distinguishing management, operating, and support activities.
+- Understanding the relationship among the process layers.
+- Studying the characteristics of business processes as presented in the source.
+
+Required visualization:
+
+**CIMOSA Process Architecture Explorer**
+
+Users select individual process categories and explore their components.
+
+Add classification exercises where users are given business activities and must determine their corresponding process categories.
+
+Do not introduce unrelated process architecture frameworks as if they were part of CIMOSA.
+
+### IND-02. Tokoh-tokoh Pencetus Teknik Sistem dan Industri
+
+The current code has a small timeline of four figures.
+
+Inspect the guidebook and reconstruct the actual historical coverage.
+
+Required activities:
+
+- Identify the figures named in the guidebook.
+- Understand their contributions.
+- Distinguish their areas of influence.
+- Connect historical developments with industrial engineering concepts.
+
+Required visualization:
+
+**Industrial Engineering Historical Timeline**
+
+Include figures, chronology, contributions, and conceptual relationships.
+
+Use source-verified names, dates, and contributions.
+
+Do not invent historical dates or attribute the wrong contributions to individuals.
+
+### IND-03. SWOT dan TOWS Matriks
+
+Cover:
+- Strengths.
+- Weaknesses.
+- Opportunities.
+- Threats.
+- Internal versus external factors.
+- SWOT analysis.
+- TOWS strategy formulation.
+
+Required visualizations:
+
+**A. Interactive SWOT Matrix**
+
+Users can populate the four quadrants.
+
+**B. TOWS Strategy Generator**
+
+Demonstrate:
+- SO.
+- WO.
+- ST.
+- WT.
+
+**C. Strategic Case Simulator**
+
+Give an industrial business case and require the user to identify factors and derive strategies.
+
+The tool should help users understand the difference between analyzing a situation and formulating an actionable strategy.
+
+### IND-04. Ruang Lingkup Teknik Industri
+
+This topic requires substantial reconstruction.
+
+The guidebook introduces the Body of Knowledge of Industrial Engineering, including 14 knowledge areas.
+
+Preserve and teach all 14 areas:
+
+1. Work Design and Measurement.
+2. Operations Research and Analysis.
+3. Engineering Economic Analysis.
+4. Facilities Engineering and Energy Management.
+5. Quality and Reliability Engineering.
+6. Ergonomics and Human Factors.
+7. Operations Engineering and Management.
+8. Supply Chain Management.
+9. Engineering Management.
+10. Safety.
+11. Information Engineering.
+12. Design and Manufacturing Engineering.
+13. Product Design and Development.
+14. Systems Design and Engineering.
+
+Also cover the basic industrial engineering thinking principles discussed in the guidebook:
+
+- Helicopter View.
+- Integrated Systems.
+- Optimization.
+
+Preserve the guidebook's explanations of the discipline and its utilization.
+
+Required visualizations:
+
+**A. Industrial Engineering Body of Knowledge Map**
+
+Create an interactive map containing all 14 areas.
+
+Users can select each area to examine:
+- Its purpose.
+- Main activities.
+- Relevant competencies.
+- Industrial applications.
+- Relationships with other areas.
+
+**B. Industrial System Components**
+
+Visualize the interconnected elements of an industrial system.
+
+Use the guidebook's actual terminology and distinctions.
+
+**C. Helicopter View Explorer**
+
+Provide an example of a problem viewed at different organizational or system levels.
+
+**D. System Integration Model**
+
+Explain how isolated improvements can affect the overall industrial system.
+
+This topic must not become merely a list of industrial engineering terminology.
+
+### IND-05. System Thinking Approach
+
+This should become one of the most interactive topics in Industrial World.
+
+Inspect the complete guidebook discussion of systems thinking.
+
+Include the methods explicitly covered in the source, including:
+
+- Mind Map.
+- Rich Picture.
+- Causal Loop Diagram.
+- Influence Diagram.
+- Fishbone Diagram.
+
+Explain the different purposes of each method.
+
+Required visualizations:
+
+**A. Mind Map Builder**
+
+Allow users to examine relationships among concepts.
+
+**B. Rich Picture Explorer**
+
+Present a complex industrial problem and show how the different stakeholders, issues, and relationships can be represented.
+
+**C. Causal Loop Diagram Laboratory**
+
+Teach:
+- Variables.
+- Positive causal links.
+- Negative causal links.
+- Reinforcing loops.
+- Balancing loops.
+- Delays where included.
+
+**D. Influence Diagram Laboratory**
+
+Demonstrate how relevant variables influence decisions and outcomes.
+
+**E. Fishbone Diagram Builder**
+
+Use appropriate cause categories and an industrial example.
+
+**F. Method Selection Challenge**
+
+Give users different case problems and ask them to choose the most appropriate system-thinking method.
+
+Do not reduce systems thinking to merely memorizing the symbols of CLDs.
+
+Teach the interpretation and implications of relationships.
+
+### IND-06. Implementasi Time Study
+
+This topic requires careful mathematical and procedural validation.
+
+Cover the process of work measurement as provided in the guidebook.
+
+Include:
+
+- Observation.
+- Cycle time.
+- Performance rating.
+- Normal time.
+- Allowance.
+- Standard time.
+- Interpretation of the results.
+
+The guidebook presents the following relationships:
+
+\[
+NT = \frac{\sum x_i}{n}\times PR
+\]
+
+It also discusses two allowance conventions:
+
+\[
+ST = NT \times AF
+\]
+
+For job-time allowance:
+
+\[
+AF_{job}=1+A
+\]
+
+For workday-based allowance:
+
+\[
+AF_{day}=\frac{1}{1-A}
+\]
+
+Preserve the conventions and definitions used in the guidebook.
+
+Clearly explain the difference between the two approaches and avoid mixing their percentage bases.
+
+Required visualizations:
+
+**A. Stopwatch Observation Laboratory**
+
+Let users inspect a sequence of observed cycle times.
+
+**B. Cycle Time Distribution**
+
+Visualize repeated observations and their variation.
+
+**C. Performance Rating Calculator**
+
+Calculate normal time.
+
+**D. Allowance Simulator**
+
+Let users compare the two allowance approaches using consistent assumptions.
+
+**E. Standard Time Calculator**
+
+Show the transformation:
+
+Observed time → Normal time → Standard time.
+
+**F. Case-Based Exercise**
+
+Give realistic industrial work observations and ask the user to calculate and interpret standard time.
+
+Add clear explanations of abnormal observations and data-quality considerations when covered in the source.
+
+### IND-07. Business Model Canvas
+
+Preserve the nine-block structure.
+
+Required blocks:
+
+- Key Partners.
+- Key Activities.
+- Key Resources.
+- Value Propositions.
+- Customer Relationships.
+- Channels.
+- Customer Segments.
+- Cost Structure.
+- Revenue Streams.
+
+Required visualizations:
+
+**A. Interactive Nine-Block Canvas**
+
+Allow the user to inspect each block.
+
+**B. Business Model Case Study**
+
+Present a fictional company and explain how its model is structured.
+
+**C. Block Relationship Explorer**
+
+Demonstrate how customer segments, value propositions, channels, activities, resources, and financial components interact.
+
+**D. Canvas Challenge**
+
+Allow users to identify missing or inconsistent elements in a business model.
+
+Do not turn BMC into a simple memorization exercise.
+
+### IND-08. Dimensi Kualitas
+
+Preserve the eight dimensions of quality attributed to Garvin that are discussed in the guidebook:
+
+1. Performance.
+2. Features.
+3. Reliability.
+4. Conformance.
+5. Durability.
+6. Serviceability.
+7. Aesthetics.
+8. Perceived Quality.
+
+Required visualizations:
+
+**A. Eight-Dimension Explorer**
+
+Explore each dimension and its meaning.
+
+**B. Product Quality Comparison**
+
+Compare hypothetical products using explicit criteria.
+
+**C. Quality Assessment Matrix**
+
+Show how different dimensions may be evaluated.
+
+A radar chart may be used when numerical scores are explicitly defined as illustrative assessment values.
+
+Do not present arbitrary radar-chart values as empirical measurements.
+
+**D. Quality Scenario Challenge**
+
+Give examples of product defects, performance, or customer perceptions and ask which quality dimension is involved.
+
+### IND-09. Introduction to Product Development
+
+Reconstruct this topic using the seven stages described in the guidebook:
+
+1. Mission Statement.
+2. Concept Development.
+3. System Level Design.
+4. Detail Design.
+5. Testing and Refinement.
+6. Production Ramp-Up.
+7. Product Launch.
+
+Preserve the terminology and sequence of the source.
+
+Explain the role and output of each stage.
+
+The guidebook also discusses relevant product development methods, including QFD and House of Quality where applicable.
+
+Required visualizations:
+
+**A. Seven-Stage Product Development Journey**
+
+Interactive process timeline.
+
+**B. Stage-Gate Explorer**
+
+Explain decision gates and the outputs expected at each stage.
+
+**C. House of Quality Laboratory**
+
+Show relationships between:
+- Voice of Customer.
+- Engineering characteristics.
+- Relationship matrix.
+- Technical priorities.
+
+**D. Product Development Case Study**
+
+Follow a hypothetical product from customer need to launch.
+
+The user should understand how customer requirements become technical specifications.
+
+### IND-10. Implementation of Manage Process in Industry
+
+This topic requires a major conceptual correction.
+
+The existing repository primarily presents PDCA as the visualization.
+
+PDCA may be useful as supporting enrichment, but it must not replace the management-process structure taught by the guidebook.
+
+Reconstruct the core lesson around these three components:
+
+- Set Direction.
+- Set Strategy.
+- Direct Business.
+
+Inspect the guidebook for their actual meanings and relationships.
+
+Required visualizations:
+
+**A. Manage Process Architecture**
+
+Represent the three management functions and their relationships.
+
+**B. Strategic Alignment Flow**
+
+Show how organizational direction connects to strategy and business implementation.
+
+**C. Management Decision Scenario**
+
+Provide an industrial case where users identify an organizational issue and decide which management process is relevant.
+
+**D. KPI and Performance Relationship**
+
+Where supported by the guidebook, demonstrate how performance information is used in managing business processes.
+
+Keep PDCA as an enrichment component if appropriate.
+
+Do not confuse management-process architecture with continuous improvement methodology.
+
+### IND-11. Cluster Industry
+
+Cover the industrial cluster concepts discussed in the guidebook.
+
+Explore:
+- Geographical concentration.
+- Interconnected industries.
+- Supplier relationships.
+- Supporting institutions.
+- Collaboration.
+- Competition.
+- Shared resources and infrastructure.
+- Knowledge and innovation relationships.
+
+Required visualizations:
+
+**A. Industrial Cluster Network**
+
+Represent the relationships between:
+- Core manufacturers.
+- Suppliers.
+- Logistics providers.
+- Research institutions.
+- Universities.
+- Related businesses.
+
+**B. Geographic Cluster Map**
+
+Create an illustrative geographical cluster where appropriate.
+
+Clearly label fictional or simulated geographic examples.
+
+**C. Vertical and Horizontal Relationship Explorer**
+
+Explain the differences between supply-chain relationships and relationships among related firms or supporting organizations.
+
+**D. Cluster Case Study**
+
+Explain why firms locate near other complementary industrial actors.
+
+### IND-12. Studi Kasus Enterprise Resource Planning
+
+Expand the current ERP visualization.
+
+Cover the ERP structure, integration, modules, and system relationships presented in the guidebook.
+
+Inspect the source carefully for the exact Core ERP and Extended ERP components.
+
+Required visualizations:
+
+**A. ERP Architecture Map**
+
+Show the relationship among enterprise functions and shared data.
+
+**B. ERP Module Flow**
+
+Use guidebook-supported modules and functional relationships.
+
+**C. Transaction Simulation**
+
+Follow an illustrative transaction across departments.
+
+For example:
+- Customer order.
+- Production planning.
+- Materials availability.
+- Inventory.
+- Financial recording.
+
+**D. Integrated Database Visualization**
+
+Explain how integrated data prevents departmental silos.
+
+**E. ERP Implementation Case**
+
+Show a business scenario in which users must identify which ERP modules are involved.
+
+Do not limit the whole topic to four static module descriptions.
+
+Do not falsely imply that ERP automatically solves organizational problems without implementation and change management.
+
+### IND-13. Implementation of Support Process in Industry
+
+Reconstruct the support-process structure using the guidebook.
+
+Ensure the following functions are properly represented:
+
+- Human Resources Management.
+- Information Technology.
+- Finance and Accounting.
+- Maintenance.
+
+Preserve the differences between operating, management, and support processes.
+
+Required visualizations:
+
+**A. Support Process Architecture**
+
+Show how support functions enable the main business processes.
+
+**B. Department Dependency Map**
+
+Visualize relationships between HR, IT, Finance and Accounting, Maintenance, and operating processes.
+
+**C. Support Process Case Simulation**
+
+Present a scenario where production is interrupted because of an IT, staffing, maintenance, or financial-support issue.
+
+Ask users to identify the appropriate support process.
+
+**D. Operational Dependency Explorer**
+
+Show how the reliability of supporting services influences the overall organization.
+
+Do not replace the guidebook's core classification with unrelated categories.
+
+Additional concepts such as procurement or safety can be included as enrichment when appropriate.
+
+---
+
+# PART 9. INDUSTRIAL WORLD LEARNING ARCHITECTURE
+
+Organize the 13 topics into a coherent progression.
+
+Suggested grouping:
+
+## Unit 1: Industrial Engineering Foundations
+
+- Proses Bisnis CIMOSA.
+- Tokoh-tokoh Pencetus Teknik Sistem dan Industri.
+- Ruang Lingkup Teknik Industri.
+- System Thinking Approach.
+
+## Unit 2: Business and Strategic Systems
+
+- SWOT dan TOWS Matriks.
+- Business Model Canvas.
+
+## Unit 3: Work, Quality, and Product Engineering
+
+- Implementasi Time Study.
+- Dimensi Kualitas.
+- Introduction to Product Development.
+
+## Unit 4: Enterprise Operations and Supporting Systems
+
+- Implementation of Manage Process in Industry.
+- Cluster Industry.
+- Studi Kasus Enterprise Resource Planning.
+- Implementation of Support Process in Industry.
+
+This is a suggested progression.
+
+Preserve all 13 official topics and implement prerequisite relationships logically.
+
+Each topic must be split into meaningful micro-lessons.
+
+Example: Time Study
+
+1. Understanding Work Measurement.
+2. Cycle Time Observation.
+3. Performance Rating.
+4. Normal Time Calculation.
+5. Allowance Concepts.
+6. Standard Time Calculation.
+7. Industrial Application.
+8. Mastery Challenge.
+
+A topic such as CIMOSA requires a different learning architecture from a mathematical calculation topic.
+
+Do not force both into identical lesson templates.
+
+---
+
+# PART 10. COMMON LEARNING ENGINE FOR PIE AND PTSI
+
+Both worlds must use the same underlying learning infrastructure, but their teaching methods must remain distinct.
+
+## A. Lesson structure
+
+Each lesson should support:
+
+- Lesson objective.
+- Core explanation.
+- Important terminology.
+- Diagram, graph, or interactive simulation.
+- Worked example.
+- Application context.
+- Practice activity.
+- Immediate feedback.
+- Lesson completion.
+
+Do not blindly force every lesson to have the same number of components.
+
+Choose the appropriate pedagogy for the material.
+
+## B. Learning progression
+
+Use the following approach:
+
+1. Introduction.
+2. Concept discovery.
+3. Interactive exploration.
+4. Interpretation.
+5. Applied example.
+6. Independent practice.
+7. Competition challenge.
+8. Mastery assessment.
+
+## C. Feedback
+
+When an answer is incorrect, explain the underlying misconception.
+
+Examples:
+
+PIE:
+- Confusing movement along demand curve with a shift in demand.
+- Misinterpreting elasticity.
+- Confusing nominal and real GDP.
+- Incorrectly identifying expansionary versus contractionary policy.
+
+PTSI:
+- Confusing Manage, Operate, and Support Processes.
+- Misidentifying internal and external SWOT factors.
+- Misclassifying reinforcing and balancing loops.
+- Confusing normal time and standard time.
+- Misunderstanding the relationship between product requirements and engineering specifications.
+
+Feedback should teach the concept, not merely reveal the correct answer.
+
+## D. Spaced review
+
+Preserve previously learned concepts through review sessions.
+
+Prioritize:
+- Incorrect answers.
+- Repeated misconceptions.
+- Concepts not reviewed recently.
+- Topics that serve as prerequisites for other subjects.
+
+Do not make the user repeat identical questions endlessly.
+
+---
+
+# PART 11. QUESTION BANK RECONSTRUCTION
+
+The current question banks are insufficient.
+
+Develop a substantial and varied question bank for both subjects.
+
+Suggested initial target:
+
+- Approximately 8–12 validated questions per topic.
+- More for topics with complex or varied competencies.
+- Distinct competencies across the questions.
+- Balanced coverage of the guidebook.
+
+This is a development target, not an official examination distribution.
+
+## Question types for learning mode
+
+Use:
+- Multiple Choice.
+- Multiple Select where appropriate.
+- Scenario-Based Questions.
+- Diagram Interpretation.
+- Graph Interpretation.
+- Numerical Answer.
+- Matching.
+- Classification.
+- Process Sequencing.
+
+## Competition mode
+
+Preserve the official multiple-choice format.
+
+The final competitive examination simulation should reproduce the official subject allocation and scoring parameters.
+
+## Question metadata
+
+Each question must have:
+
+- Unique question ID.
+- World ID.
+- Topic ID.
+- Subtopic ID.
+- Competency.
+- Difficulty.
+- Question type.
+- Prompt.
+- Options when applicable.
+- Correct answer.
+- Explanation.
+- Distractor rationale.
+- Source metadata.
+- Verification status.
+
+Every question must have a defensible answer.
+
+Do not generate ambiguous questions.
+
+For questions derived from guidebook material, record source references.
+
+Generate new practice questions that test the same concepts without blindly copying every example.
+
+---
+
+# PART 12. MASTERY ENGINE
+
+Inspect and recalibrate the existing mastery system.
+
+Mastery should reflect genuine competency.
+
+It should not depend only on raw accuracy or repeated exposure to identical questions.
+
+Measure:
+
+1. Conceptual understanding.
+2. Accuracy.
+3. Consistency.
+4. Question variety.
+5. Difficulty coverage.
+6. Retention.
+7. Checkpoint performance.
+
+For PIE, the engine should evaluate economic interpretation and calculation skills.
+
+For PTSI, it should evaluate:
+- Conceptual classification.
+- Diagram interpretation.
+- Process relationships.
+- Scenario-based reasoning.
+- Procedural calculations.
+
+Do not use a single generic competency formula blindly for every topic.
+
+Provide transparent explanations of mastery status.
+
+Preserve separate records for learning progress, practice performance, mastery, and retention.
+
+---
+
+# PART 13. DATA VISUALIZATION ENGINEERING
+
+This project relies heavily on meaningful visualization.
+
+Do not substitute actual learning visualization with decorative cards or static illustrations.
+
+## Economic World
+
+Prioritize:
+- Interactive economic curves.
+- Equilibrium calculations.
+- Economic indicators.
+- Policy transmission diagrams.
+- Price and output relationships.
+- Time-series charts.
+- Comparative models.
+
+## Industrial World
+
+Prioritize:
+- Process maps.
+- System architecture.
+- Causal diagrams.
+- Network structures.
+- Industrial workflows.
+- Decision trees.
+- Matrices.
+- Product development timelines.
+- Department dependency diagrams.
+
+### Technical requirements
+
+1. Visualizations must be interactive where interactivity improves understanding.
+2. Every chart must have readable titles and labels.
+3. Units must be specified when applicable.
+4. Diagrams must use clear relationships and legends.
+5. Tooltips should explain important components.
+6. Visualizations must be responsive.
+7. Simulated data must be labeled.
+8. Empirical claims must have sources.
+9. Mathematical calculations must be testable.
+10. Visualizations must be linked to the lesson they support.
+
+Use reusable React components where appropriate.
+
+However, do not create one generic visualization component that makes every lesson look identical.
+
+Use a clear registry for each visualization type.
+
+---
+
+# PART 14. CROSS-WORLD APPLICATION
+
+Although PIE and PTSI must remain separate worlds, build a foundation for cross-world learning.
+
+Introduce selected applications connecting the two fields.
+
+Examples:
+
+1. Structure Biaya + Time Study:
+   Understanding how work time influences production cost.
+
+2. Permintaan dan Penawaran + Business Model Canvas:
+   Connecting market needs to value propositions.
+
+3. Pertumbuhan Ekonomi + Industrial Cluster:
+   Understanding industrial ecosystems.
+
+4. Opportunity Cost + Industrial Resource Allocation:
+   Understanding constrained resources.
+
+5. Inflasi + Enterprise Operations:
+   Understanding the effects of changing economic conditions on business decisions.
+
+These must be supplementary applications.
+
+Do not merge the official subject curricula or alter the original topic classifications.
+
+---
+
+# PART 15. USER EXPERIENCE AND DESIGN
+
+Preserve the existing IE ITS Academy design language.
+
+The two worlds should have distinctive identities.
+
+## Economic World Identity
+
+A data-oriented, analytical laboratory.
+
+Use:
+- Economic curves.
+- Interactive models.
+- Data charts.
+- Financial flow diagrams.
+- Scenario experiments.
+
+## Industrial World Identity
+
+A systems-oriented laboratory.
+
+Use:
+- Workflow diagrams.
+- System maps.
+- Process architecture.
+- Interactive matrices.
+- Industrial network maps.
+- Case simulations.
+
+The learning experience must remain:
+- Modern.
+- Intuitive.
+- Gamified.
+- Clear.
+- Responsive.
+- Academically credible.
+
+Maintain consistency with the existing Six Worlds interface.
+
+Do not make the application feel like a collection of disconnected educational tools.
+
+---
+
+# PART 16. TECHNICAL REQUIREMENTS
+
+Preserve the existing stack unless a specific technical problem justifies a change.
+
+Current architecture includes:
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- KaTeX.
+- Recharts.
+- Existing local persistence and curriculum architecture.
+
+Refactor `EconLabs.tsx` and `IndustrialLabs.tsx` into maintainable modular visualization components when appropriate.
+
+Example:
+
+```text
+components/
+└── visualizations/
+    ├── economics/
+    │   ├── PPFLab.tsx
+    │   ├── MarketStructureLab.tsx
+    │   ├── InflationLab.tsx
+    │   ├── PolicyLab.tsx
+    │   ├── MacroeconomicsLab.tsx
+    │   ├── SupplyDemandLab.tsx
+    │   ├── SustainabilityLab.tsx
+    │   ├── FinancialSystemLab.tsx
+    │   ├── ElasticityLab.tsx
+    │   ├── CostStructureLab.tsx
+    │   └── NationalIncomeLab.tsx
+    │
+    └── industrial/
+        ├── CIMOSALab.tsx
+        ├── PioneersTimeline.tsx
+        ├── SWOTTOWSLab.tsx
+        ├── IndustrialScopeMap.tsx
+        ├── SystemThinkingLab.tsx
+        ├── TimeStudyLab.tsx
+        ├── BusinessModelCanvasLab.tsx
+        ├── QualityDimensionsLab.tsx
+        ├── ProductDevelopmentLab.tsx
+        ├── ManageProcessLab.tsx
+        ├── IndustrialClusterLab.tsx
+        ├── ERPLab.tsx
+        └── SupportProcessLab.tsx
+```
+
+This is a suggested organization. Adapt it to the actual repository.
+
+Preserve existing stable IDs when possible.
+
+Do not break:
+- Mathematics World.
+- Physics World.
+- Statistics World.
+- Language World.
+- Dashboard.
+- Learning schedule.
+- Competitive Arena.
+- Existing user progress.
+
+If shared components must be changed, verify their behavior across all six worlds.
+
+---
+
+# PART 17. QUALITY ASSURANCE
+
+Do not declare the reconstruction complete merely because the application builds.
+
+Test the actual educational logic.
+
+## Curriculum testing
+
+- All 11 PIE topics exist.
+- All 13 PTSI topics exist.
+- No duplicate topic IDs.
+- All lessons have unique IDs.
+- All prerequisite references are valid.
+- All source references point to real guidebook material.
+
+## PIE testing
+
+- Economic formulas produce correct calculations.
+- PPF points are correctly classified.
+- Supply-demand equilibrium is calculated correctly.
+- Surplus and shortage are represented accurately.
+- Inflation calculations use consistent index values.
+- Elasticity calculations use correct conventions.
+- Cost curves agree with cost functions.
+- GDP approaches do not double-count.
+- Policy diagrams do not misrepresent causal relationships.
+
+## PTSI testing
+
+- CIMOSA classifications match the guidebook.
+- Historical figures and contributions are verified.
+- SWOT and TOWS classification is correct.
+- System-thinking diagrams use correct notation.
+- Time-study calculations follow the guidebook's allowance conventions.
+- BMC contains all nine blocks.
+- Quality dimensions are classified correctly.
+- Product development has seven stages as specified.
+- Manage Process follows the guidebook.
+- ERP modules are represented consistently.
+- Support Process follows the guidebook's structure.
+
+## Learning engine testing
+
+- Lessons open properly.
+- Worked examples are lesson-specific.
+- Questions are not accidentally repeated.
+- Answers and explanations match.
+- Mastery status changes correctly.
+- Progress persists after refresh.
+- Existing user data is preserved.
+
+## Responsive testing
+
+Test at:
+- Desktop.
+- Tablet.
+- Mobile.
+
+---
+
+# PART 18. IMPLEMENTATION SEQUENCE
+
+Execute development in these phases.
+
+## PHASE 1: SOURCE RECONSTRUCTION
+
+Read the guidebook thoroughly.
+
+Build an explicit source mapping document for:
+- 11 PIE topics.
+- 13 PTSI topics.
+- All relevant subtopics.
+- Formulas.
+- Diagrams.
+- Examples.
+- Terminology.
+- Page references.
+
+Compare the source with existing repository content.
+
+Document omissions and discrepancies.
+
+Do not spend time redesigning the dashboard.
+
+## PHASE 2: CURRICULUM RECONSTRUCTION
+
+Rebuild the lesson architecture for both worlds.
+
+Replace generic lessons with topic-specific and competency-specific micro-lessons.
+
+Create proper prerequisite relationships.
+
+## PHASE 3: VISUALIZATION ENGINEERING
+
+Improve existing visualizations.
+
+Create missing visualizations.
+
+Refactor visualization components where necessary.
+
+Test their conceptual and mathematical correctness.
+
+## PHASE 4: QUESTION BANK
+
+Expand the question bank.
+
+Create original, validated questions from the guidebook's learning objectives.
+
+Assign questions to appropriate lessons and competencies.
+
+## PHASE 5: MASTERY AND REVIEW
+
+Implement topic-specific competency assessment.
+
+Improve feedback and review behavior.
+
+## PHASE 6: VALIDATION
+
+Run automated tests.
+
+Run mathematical and conceptual tests.
+
+Review the lesson flows.
+
+Test persistence.
+
+Test responsiveness.
+
+Fix detected problems.
+
+---
+
+# PART 19. FINAL DELIVERABLES
+
+When finished, provide a report covering:
+
+1. Guidebook source mapping.
+2. PIE curriculum reconstruction.
+3. PTSI curriculum reconstruction.
+4. Lesson architecture changes.
+5. New and improved visualizations.
+6. Question bank expansion.
+7. Mastery engine changes.
+8. Source verification status.
+9. Automated testing results.
+10. Remaining issues and limitations.
+
+Include direct references to changed repository files.
+
+Clearly distinguish:
+- Completed work.
+- Partially completed work.
+- Pending verification.
+- Content that requires additional source material.
+
+Do not falsely report that a feature is complete when it is only a placeholder.
+
+---
+
+# FINAL PRODUCT DIRECTIVE
+
+I want Economic World to become an interactive economic laboratory where I can experiment with models, observe relationships, analyze graphs, and understand the mechanisms behind economic decisions.
+
+I want Industrial World to become an interactive industrial systems laboratory where I can explore process architectures, construct system maps, analyze business scenarios, understand industrial engineering frameworks, and reason about operational decisions.
+
+Both worlds must feel like part of the same IE ITS Academy ecosystem, but they should have distinct pedagogical identities.
+
+The goal is not to build a digital copy of the guidebook.
+
+The goal is to transform its knowledge into an engaging, structured, interactive learning experience while preserving its academic accuracy and competition relevance.
+
+**Source fidelity, learning quality, visualization correctness, and genuine mastery take priority over the quantity of UI components.**
+
+Inspect the actual project and guidebook first, then implement the reconstruction directly.
+
+Do not stop after presenting a plan.
+
+Take ownership of technical decisions, document important changes, and test your implementation.

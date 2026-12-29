@@ -87,6 +87,131 @@ export interface MatchPair {
   right: string;
 }
 
+export type VerificationStatus =
+  | 'pending_verification'
+  | 'source_matched'
+  | 'mathematically_validated'
+  | 'verified_against_guidebook';
+
+export type EnglishStrand =
+  | 'reading_comprehension'
+  | 'grammar_architecture'
+  | 'conversational_pragmatics';
+
+export type EnglishCompetencyArea =
+  | 'reading_comprehension'
+  | 'vocabulary_in_context'
+  | 'grammar_accuracy'
+  | 'interpretation_pragmatics';
+
+export type PassageDifficulty = 'foundation' | 'intermediate' | 'advanced';
+
+export interface PassageSentence {
+  id: string;
+  text: string;
+  role:
+    | 'Topic Sentence'
+    | 'Supporting Evidence'
+    | 'Example'
+    | 'Contrast'
+    | 'Cause-Effect'
+    | 'Concession'
+    | 'Addition'
+    | 'Sequence'
+    | 'Conclusion';
+  discourseMarkers?: string[];
+  pronounRefs?: { pronoun: string; referent: string }[];
+  noteId: string;
+}
+
+export interface VocabAnnotation {
+  word: string;
+  partOfSpeech: 'noun' | 'verb' | 'adjective' | 'adverb';
+  contextualMeaning: string;
+  definition: string;
+  synonyms: string[];
+  antonyms: string[];
+  wordFamily: string[];
+  clueType:
+    | 'definition'
+    | 'example'
+    | 'contrast'
+    | 'cause-effect'
+    | 'restatement'
+    | 'morphology';
+  collocations: string[];
+  exampleSentence: string;
+}
+
+export interface ReadingPassage {
+  id: string;
+  title: string;
+  difficulty: PassageDifficulty;
+  theme: string;
+  estimatedReadingMinutes: number;
+  paragraphs: PassageSentence[][];
+  mainIdea: {
+    topic: string;
+    statedOrImplied: 'stated' | 'implied';
+    statement: string;
+    purpose: string;
+  };
+  attitude: {
+    toneLabel: string;
+    certaintyLevel: number; // 0-100
+    summary: string;
+    evidencePhrases: { phrase: string; category: 'Evaluative Diction' | 'Hedging' | 'Modality' }[];
+  };
+  vocabAnnotations: VocabAnnotation[];
+  questionIds: string[];
+  testedCompetencies: EnglishCompetencyArea[];
+}
+
+export interface DialogueTurn {
+  speaker: string;
+  line: string;
+  functionLabel:
+    | 'Request'
+    | 'Invitation'
+    | 'Suggestion'
+    | 'Offer'
+    | 'Agreement'
+    | 'Disagreement'
+    | 'Clarification'
+    | 'Polite Refusal'
+    | 'Inquiry'
+    | 'Confirmation';
+  literalMeaning: string;
+  impliedMeaning: string;
+  clues: string[];
+}
+
+export interface DialogueScript {
+  id: string;
+  title: string;
+  setting: string;
+  relationship: string;
+  socialRegister: 'formal' | 'semi-formal' | 'casual';
+  turns: DialogueTurn[];
+  overallIntentSummary: string;
+  questionIds: string[];
+}
+
+export interface SourceReference {
+  documentName: string;
+  page?: string;
+  section?: string;
+  sectionId?: string;
+  note?: string;
+}
+
+export interface Subtopic {
+  id: string;
+  title: string;
+  description: string;
+  competency: string;
+}
+
 export interface Question {
   id: string;
   worldId: WorldId;
@@ -97,6 +222,12 @@ export interface Question {
   competency: string;
   prompt: string;
   passage?: string;
+  passageId?: string;
+  dialogueId?: string;
+  textualEvidence?: string;
+  englishCompetency?: EnglishCompetencyArea;
+  misconceptionTag?: string;
+  remedialVizType?: string;
   formula?: string;
   options?: QuestionOption[];
   correctOptionId?: string;
@@ -107,18 +238,33 @@ export interface Question {
   fillBlankAnswer?: string[];
   matchPairs?: MatchPair[];
   explanation: string;
+  solutionSteps?: string[];
   hint?: string;
   errorCategoryOnWrong: ErrorCategory;
   isWorkedInLesson?: boolean;
+  coreTier?: 'core' | 'enrichment';
+  verificationStatus?: VerificationStatus;
+  sourceRef?: SourceReference;
 }
 
 export interface MicroLesson {
   id: string;
   topicId: string;
+  subtopicId?: string;
   order: number;
   title: string;
-  kind: 'concept' | 'exploration' | 'practice' | 'checkpoint' | 'review';
+  kind:
+    | 'concept'
+    | 'exploration'
+    | 'reasoning'
+    | 'guided_practice'
+    | 'practice'
+    | 'challenge'
+    | 'checkpoint'
+    | 'review';
   durationMinutes: number;
+  coreTier?: 'core' | 'enrichment';
+  learningObjectives?: string[];
   intro: string;
   exploration: {
     heading: string;
@@ -126,10 +272,24 @@ export interface MicroLesson {
     latex?: string;
     bullets?: string[];
   }[];
+  derivationSteps?: {
+    label: string;
+    explanation: string;
+    latex?: string;
+  }[];
   keyFormulas: KeyFormula[];
   workedExample?: WorkedExample;
+  vizType?: string;
+  vizMode?: string;
+  vizTitle?: string;
+  vizCaption?: string;
+  passageId?: string;
+  dialogueId?: string;
   questionIds: string[];
+  checkpointPassThreshold?: number;
   xpReward: number;
+  verificationStatus?: VerificationStatus;
+  sourceRef?: SourceReference;
 }
 
 export interface Topic {
@@ -138,6 +298,7 @@ export interface Topic {
   order: number;
   title: string;
   englishTerm?: string;
+  strand?: EnglishStrand;
   unitName: string;
   unitOrder: number;
   summary: string;
@@ -148,10 +309,13 @@ export interface Topic {
   vizCaption: string;
   vizIsIllustrative?: boolean;
   keyConcepts: string[];
+  subtopics?: Subtopic[];
   keyFormulas: KeyFormula[];
   workedExample: WorkedExample;
   prerequisites: string[];
   contentVerified: boolean;
+  verificationStatus?: VerificationStatus;
+  sourceRef?: SourceReference;
   lessons: MicroLesson[];
 }
 
@@ -181,6 +345,11 @@ export interface MasteryRecord {
   lessonsCompleted: string[];
   difficultySeen: Difficulty[];
   questionTypesSeen: QuestionType[];
+  distinctQuestionsSeen?: string[];
+  distinctQuestionsCorrect?: string[];
+  lastCheckpointAccuracy?: number;
+  lastCheckpointAttemptCount?: number;
+  masteryBlockers?: string[];
   lastReviewedAt: number | null;
   nextReviewAt: number | null;
   easeFactor: number;

@@ -29,7 +29,6 @@ export function SettingsView({
   const [showResetConfirm, setShowResetConfirm] = useState(false);
   const [savedNotice, setSavedNotice] = useState('');
 
-  // Manual schedule form
   const [date, setDate] = useState(getJakartaDateString());
   const [worldId, setWorldId] = useState<WorldId>('math');
   const worldTopics = getTopicsByWorld(worldId);
@@ -94,36 +93,40 @@ export function SettingsView({
   const sortedSchedule = [...state.schedule].sort((a, b) => a.date.localeCompare(b.date));
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
-      <div className="space-y-1">
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900">
-          Profil, Jadwal & Pengaturan
+    <div className="mx-auto max-w-4xl space-y-8">
+      <div className="rounded-2xl border border-[#BFDBFE] bg-gradient-to-r from-[#EAF2FF] via-[#F2F6FF] to-[#FEF3C7]/60 p-5 sm:p-6 shadow-xs space-y-2">
+        <div className="text-xs font-bold text-[#1D4ED8]">Preferensi &amp; Agenda Pribadi</div>
+        <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">
+          Profil, Jadwal &amp; Pengaturan
         </h2>
-        <p className="text-sm text-slate-600">
-          Jadwal yang Anda input di bawah ini menjadi satu-satunya sumber kebenaran bagi Today&apos;s Learning Journey.
+        <p className="text-sm text-slate-700">
+          Jadwal yang Anda input di bawah ini menjadi satu-satunya sumber kebenaran bagi Agenda Belajar Hari Ini.
         </p>
       </div>
 
       {savedNotice && (
-        <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-medium text-emerald-900">
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-800">
           {savedNotice}
         </div>
       )}
 
       {/* Profile */}
-      <section className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
-        <h3 className="text-base font-bold text-slate-900">Profil Peserta</h3>
+      <section className="overflow-hidden rounded-2xl border border-[#CBD8EC] bg-white shadow-xs">
+        <div className="border-b border-[#D5E3F7] bg-[#EEF4FD] px-6 py-4">
+          <h3 className="text-xl font-extrabold text-slate-900">Profil Peserta</h3>
+        </div>
+        <div className="p-6 space-y-5">
         <div className="grid gap-4 sm:grid-cols-2">
-          <label className="flex flex-col gap-1 text-xs font-medium text-slate-700">
+          <label className="flex flex-col gap-1.5 text-xs font-semibold text-slate-600">
             Nama Panggilan
             <input
               type="text"
               value={nameInput}
               onChange={(e) => setNameInput(e.target.value)}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900"
+              className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#2563EB] focus:bg-white focus:outline-none"
             />
           </label>
-          <label className="flex flex-col gap-1 text-xs font-medium text-slate-700">
+          <label className="flex flex-col gap-1.5 text-xs font-semibold text-slate-600">
             Target Durasi Harian (menit)
             <input
               type="number"
@@ -131,7 +134,7 @@ export function SettingsView({
               max={480}
               value={goalInput}
               onChange={(e) => setGoalInput(Number(e.target.value))}
-              className="rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm text-slate-900"
+              className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 font-mono text-sm text-slate-900 focus:border-[#2563EB] focus:bg-white focus:outline-none"
             />
           </label>
         </div>
@@ -142,52 +145,56 @@ export function SettingsView({
             setSavedNotice('Profil tersimpan.');
             window.setTimeout(() => setSavedNotice(''), 2500);
           }}
-          className="rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
+          className="rounded-xl bg-[#2563EB] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#1D4ED8] transition-colors shadow-xs"
         >
           Simpan Profil
         </button>
+        </div>
       </section>
 
       {/* Manual Schedule Editor */}
-      <section className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
-        <h3 className="text-base font-bold text-slate-900">Kelola Jadwal Persiapan IE ITS</h3>
+      <section className="overflow-hidden rounded-2xl border border-[#CBD8EC] bg-white shadow-xs">
+        <div className="border-b border-[#D5E3F7] bg-[#EEF4FD] px-6 py-4">
+          <h3 className="text-xl font-extrabold text-slate-900">Kelola Jadwal Persiapan IE ITS</h3>
+        </div>
+        <div className="p-6 space-y-5">
         <form onSubmit={handleAddSchedule} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5 items-end">
-          <label className="flex flex-col gap-1 text-xs font-medium text-slate-600">
+          <label className="flex flex-col gap-1.5 text-xs font-semibold text-slate-600">
             Tanggal
             <input
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="rounded-lg border border-slate-300 px-2.5 py-2 text-xs text-slate-900"
+              className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs text-slate-900 focus:border-[#2563EB] focus:bg-white focus:outline-none"
               required
             />
           </label>
-          <label className="flex flex-col gap-1 text-xs font-medium text-slate-600">
+          <label className="flex flex-col gap-1.5 text-xs font-semibold text-slate-600">
             Dunia
             <select
               value={worldId}
               onChange={(e) => handleWorldChange(e.target.value as WorldId)}
-              className="rounded-lg border border-slate-300 px-2.5 py-2 text-xs text-slate-900"
+              className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs text-slate-900 focus:border-[#2563EB] focus:bg-white focus:outline-none"
             >
               {WORLDS.map((w) => (
                 <option key={w.id} value={w.id}>{w.shortLabel}</option>
               ))}
             </select>
           </label>
-          <label className="flex flex-col gap-1 text-xs font-medium text-slate-600">
+          <label className="flex flex-col gap-1.5 text-xs font-semibold text-slate-600">
             Topik
             <select
               value={topicId}
               onChange={(e) => setTopicId(e.target.value)}
-              className="rounded-lg border border-slate-300 px-2.5 py-2 text-xs text-slate-900"
+              className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs text-slate-900 focus:border-[#2563EB] focus:bg-white focus:outline-none"
             >
               {worldTopics.map((t) => (
                 <option key={t.id} value={t.id}>{t.title}</option>
               ))}
             </select>
           </label>
-          <label className="flex flex-col gap-1 text-xs font-medium text-slate-600">
-            Durasi & Prioritas
+          <label className="flex flex-col gap-1.5 text-xs font-semibold text-slate-600">
+            Durasi &amp; Prioritas
             <div className="flex gap-1.5">
               <input
                 type="number"
@@ -195,12 +202,12 @@ export function SettingsView({
                 max={240}
                 value={duration}
                 onChange={(e) => setDuration(Number(e.target.value))}
-                className="w-16 rounded-lg border border-slate-300 px-2 py-2 font-mono text-xs"
+                className="w-16 rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 font-mono text-xs text-slate-900 focus:border-[#2563EB] focus:bg-white focus:outline-none"
               />
               <select
                 value={priority}
                 onChange={(e) => setPriority(e.target.value as 'high' | 'medium' | 'low')}
-                className="flex-1 rounded-lg border border-slate-300 px-1.5 py-2 text-xs"
+                className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-1.5 py-2 text-xs text-slate-900 focus:border-[#2563EB] focus:bg-white focus:outline-none"
               >
                 <option value="high">Tinggi</option>
                 <option value="medium">Sedang</option>
@@ -210,7 +217,7 @@ export function SettingsView({
           </label>
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-blue-700 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-600 whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#16A34A] px-3 py-2 text-xs font-bold text-white hover:bg-[#15803D] whitespace-nowrap shadow-xs"
           >
             <CalendarPlus className="h-3.5 w-3.5" />
             Tambah
@@ -222,17 +229,17 @@ export function SettingsView({
             Belum ada agenda terjadwal. Tambahkan sesi belajar sesuai rencana harian Anda.
           </p>
         ) : (
-          <div className="divide-y divide-slate-100 border-t border-slate-100 pt-2">
+          <div className="divide-y divide-slate-100 border-t border-slate-200 pt-2">
             {sortedSchedule.map((item) => (
-              <div key={item.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-xs">
+              <div key={item.id} className="flex flex-wrap items-center justify-between gap-2 py-3 text-xs">
                 <div>
                   <span className="font-mono text-slate-500">{formatDateID(item.date, false)}</span>
                   <span className="mx-2 text-slate-300">·</span>
-                  <span className="font-semibold" style={{ color: WORLD_MAP[item.worldId].color }}>
+                  <span className="font-bold" style={{ color: WORLD_MAP[item.worldId].color }}>
                     {WORLD_MAP[item.worldId].shortLabel}
                   </span>
                   <span className="mx-2 text-slate-300">·</span>
-                  <span className="font-medium text-slate-900">{item.lessonTitle}</span>
+                  <span className="font-semibold text-slate-900">{item.lessonTitle}</span>
                   <span className="ml-2 font-mono text-slate-500">({item.durationMinutes} mnt)</span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -242,7 +249,7 @@ export function SettingsView({
                     onChange={(e) =>
                       onUpdateScheduleStatus(item.id, e.target.value as ScheduleItem['status'])
                     }
-                    className="rounded border border-slate-200 bg-slate-50 px-2 py-1 text-[11px]"
+                    className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-medium text-slate-800"
                   >
                     <option value="pending">Belum Dimulai</option>
                     <option value="in_progress">Berjalan</option>
@@ -252,7 +259,7 @@ export function SettingsView({
                     type="button"
                     aria-label={`Hapus jadwal ${item.lessonTitle}`}
                     onClick={() => onDeleteScheduleItem(item.id)}
-                    className="rounded p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                    className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition-colors"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -261,57 +268,63 @@ export function SettingsView({
             ))}
           </div>
         )}
+        </div>
       </section>
 
       {/* Achievements */}
-      <section className="rounded-xl border border-slate-200 bg-white p-5 space-y-3">
-        <div className="flex items-center gap-2 text-base font-bold text-slate-900">
-          <Award className="h-4 w-4 text-amber-600" />
-          Pencapaian (Achievements)
+      <section className="overflow-hidden rounded-2xl border border-[#CBD8EC] bg-white shadow-xs">
+        <div className="flex items-center gap-2 border-b border-[#D5E3F7] bg-[#EEF4FD] px-6 py-4 text-xl font-extrabold text-slate-900">
+          <Award className="h-5 w-5 text-amber-500" />
+          Pencapaian
         </div>
+        <div className="p-6">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 text-xs">
           {ACHIEVEMENTS.map((ach) => {
             const unlocked = state.profile.unlockedAchievements.includes(ach.id);
             return (
               <div
                 key={ach.id}
-                className={`rounded-lg border p-3 ${
+                className={`rounded-xl border p-4 ${
                   unlocked
-                    ? 'border-emerald-200 bg-emerald-50/50 text-emerald-950'
-                    : 'border-slate-200 bg-slate-50/50 text-slate-500'
+                    ? 'border-[#86EFAC] bg-[#DCFCE7] text-emerald-950'
+                    : 'border-[#CBD8EC] bg-[#EEF4FC] text-slate-700'
                 }`}
               >
-                <div className="font-semibold text-slate-900">{ach.title}</div>
-                <p className="mt-0.5 text-[11px]">{ach.description}</p>
-                <div className="mt-2 font-mono text-[10px]">
+                <div className="font-bold text-slate-900">{ach.title}</div>
+                <p className="mt-1 text-[11px] leading-relaxed">{ach.description}</p>
+                <div className="mt-2.5 font-mono text-[10px] font-semibold">
                   {unlocked ? 'Terbuka' : `Syarat: ${ach.criteria}`}
                 </div>
               </div>
             );
           })}
         </div>
+        </div>
       </section>
 
       {/* Backup & Reset */}
-      <section className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
-        <h3 className="text-base font-bold text-slate-900">Penyimpanan Data & Reset</h3>
+      <section className="overflow-hidden rounded-2xl border border-[#CBD8EC] bg-white shadow-xs">
+        <div className="border-b border-[#D5E3F7] bg-[#EEF4FD] px-6 py-4">
+          <h3 className="text-xl font-extrabold text-slate-900">Penyimpanan Data &amp; Reset</h3>
+        </div>
+        <div className="p-6 space-y-4">
         <div className="flex flex-wrap gap-3">
           <button
             type="button"
             onClick={handleExport}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-2xs"
           >
             <Download className="h-3.5 w-3.5" />
             Unduh Backup JSON
           </button>
-          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50">
+          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-2xs">
             Pulihkan Backup
             <input type="file" accept="application/json" onChange={handleImport} className="sr-only" />
           </label>
           <button
             type="button"
             onClick={() => setShowResetConfirm(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-xs font-medium text-red-700 hover:bg-red-100"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100"
           >
             <Trash2 className="h-3.5 w-3.5" />
             Reset Semua Data
@@ -319,8 +332,8 @@ export function SettingsView({
         </div>
 
         {showResetConfirm && (
-          <div className="rounded-lg border border-red-200 bg-red-50 p-4 space-y-3 text-xs">
-            <p className="font-medium text-red-950">
+          <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 space-y-3 text-xs">
+            <p className="font-semibold text-rose-900">
               Tindakan ini akan menghapus seluruh progres, riwayat latihan, jadwal, dan skor ujian dari penyimpanan lokal. Yakin ingin melanjutkan?
             </p>
             <div className="flex gap-2">
@@ -331,20 +344,21 @@ export function SettingsView({
                   setShowResetConfirm(false);
                   setSavedNotice('Semua data berhasil direset.');
                 }}
-                className="rounded-lg bg-red-700 px-3 py-1.5 font-semibold text-white"
+                className="rounded-xl bg-rose-600 px-3.5 py-1.5 font-bold text-white hover:bg-rose-700"
               >
                 Ya, Hapus Semua
               </button>
               <button
                 type="button"
                 onClick={() => setShowResetConfirm(false)}
-                className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700"
+                className="rounded-xl border border-slate-200 bg-white px-3.5 py-1.5 font-semibold text-slate-700 hover:bg-slate-50"
               >
                 Batal
               </button>
             </div>
           </div>
         )}
+        </div>
       </section>
     </div>
   );

@@ -1,0 +1,1073 @@
+# MASTER IMPLEMENTATION PROMPT: ENGLISH WORLD RECONSTRUCTION
+## IE ITS Academy — English Comprehension & Language Lab
+
+Kamu bertugas merekonstruksi dan mengembangkan **English World** dalam proyek IE ITS Academy.
+
+Repository:
+https://github.com/aktamamuska2-arch/IE-ITS-22nd-2027
+
+Ini adalah pekerjaan rekonstruksi sistem pembelajaran, bukan sekadar penambahan halaman, perubahan desain UI, atau pengisian beberapa contoh soal.
+
+Tujuan utamanya adalah mengubah English World dari kumpulan topik dengan lesson generik menjadi lingkungan pembelajaran Bahasa Inggris yang memiliki materi terstruktur, latihan kontekstual, visualisasi linguistik interaktif, evaluasi kompetensi, dan integrasi dengan Competitive Arena.
+
+**Kamu harus memeriksa implementasi aktual di repository sebelum mengubah kode.** Jangan mengasumsikan bahwa hasil audit sebelumnya masih sepenuhnya sesuai dengan kondisi terbaru.
+
+---
+
+# PART 1. PRINSIP DAN IDENTITAS PEMBELAJARAN
+
+## 1.1. Identitas English World
+
+Bangun English World dengan identitas:
+
+**English Comprehension & Language Lab**
+
+Ini bukan:
+- Aplikasi belajar Bahasa Inggris umum.
+- Duolingo versi grammar.
+- Platform persiapan IELTS atau TOEFL.
+- Kumpulan soal pilihan ganda tanpa pembelajaran konseptual.
+
+English World harus menjadi lingkungan untuk mengembangkan kemampuan:
+
+1. Memahami isi dan struktur teks.
+2. Menemukan gagasan utama dan informasi pendukung.
+3. Menafsirkan sikap penulis dan makna tersirat.
+4. Memahami kosakata berdasarkan konteks.
+5. Mengenali dan menganalisis struktur bahasa.
+6. Memahami maksud pembicara dalam percakapan.
+7. Menjawab pertanyaan Bahasa Inggris secara akurat dalam konteks kompetisi.
+
+Prinsip utamanya:
+
+> Jangan hanya membuat pengguna mengetahui arti kata atau menghafal rumus grammar. Buat pengguna mampu memahami apa yang sebenarnya sedang disampaikan oleh sebuah teks.
+
+## 1.2. Tiga Learning Strands
+
+Sembilan topik resmi harus dipertahankan, tetapi tidak boleh diperlakukan sebagai sembilan bab yang sepenuhnya terisolasi.
+
+Organisasikan pembelajaran menjadi tiga kelompok kompetensi:
+
+### A. Reading Comprehension & Interpretation
+
+Topik:
+1. Reading / Understanding Paragraphs
+2. Main Idea of Text / Paragraph
+3. Author's Attitude
+4. Synonym, Antonym, or Definition of a Word
+9. Figure of Speech
+
+Ini adalah identitas utama English World. Teks harus menjadi pusat pengalaman belajar.
+
+### B. Grammar & Sentence Architecture
+
+Topik:
+5. Active and Passive Word
+7. Tenses
+8. Structure of Sentence on Paragraphs
+
+Kelompok ini berfokus pada bagaimana bahasa dibentuk, bagaimana kalimat bekerja, dan bagaimana struktur gramatikal memengaruhi makna.
+
+Untuk terminologi pembelajaran, gunakan istilah linguistik yang tepat. Contohnya, *Active and Passive Voice* merupakan istilah yang benar untuk topik Active and Passive Word. Namun, jangan menghilangkan atau mengganti label kisi-kisi resmi secara diam-diam.
+
+### C. Conversational Pragmatics
+
+Topik:
+6. Identifying Conversations
+
+Kelompok ini berfokus pada maksud pembicara, konteks sosial, respons tidak langsung, serta hubungan antargiliran percakapan.
+
+Ketiga kelompok tersebut adalah pengorganisasian kompetensi, bukan sistem penguncian linear. Pengguna tetap harus bisa mempelajari topik sesuai jadwal persiapan IE ITS yang sudah ditentukan.
+
+---
+
+# PART 2. SOURCE OF TRUTH DAN AUDIT
+
+Sebelum melakukan implementasi:
+
+1. Periksa seluruh struktur repository.
+2. Identifikasi komponen, tipe data, lesson engine, question engine, visualisasi, mastery, navigasi, dan integrasi yang sudah tersedia.
+3. Periksa seluruh implementasi English World yang relevan.
+4. Periksa apakah guidebook IE ITS yang telah diunggah sebelumnya tersedia di attachment, storage, atau workspace saat ini.
+
+Jangan meminta pengguna mengunggah ulang guidebook sebelum memeriksa akses yang tersedia.
+
+### Batas penggunaan sumber
+
+Kisi-kisi resmi sembilan topik merupakan batas utama cakupan English World.
+
+Guidebook dapat digunakan untuk memverifikasi cakupan resmi, tetapi jangan menganggap bahwa guidebook menyediakan uraian pedagogis mendalam untuk setiap topik Bahasa Inggris apabila memang tidak tersedia.
+
+Gunakan referensi pembelajaran Bahasa Inggris yang kredibel apabila dibutuhkan untuk menyusun penjelasan, contoh, dan metode pembelajaran. Bedakan dengan jelas:
+
+- **Official Scope:** materi yang memang tercantum dalam kisi-kisi.
+- **Learning Explanation:** penjelasan pedagogis untuk membantu pengguna memahami materi.
+- **Enrichment:** materi tambahan yang tidak boleh menggantikan cakupan resmi.
+
+Jangan mengarang materi dan mengklaim bahwa materi tersebut berasal dari guidebook.
+
+### Audit repository
+
+Periksa setidaknya:
+
+- `src/data/topics_stats_lang.ts`
+- `src/components/visualizations/LanguageLabs.tsx`
+- `src/data/questions.ts`
+- `src/data/curriculum.ts`
+- `src/components/views/LessonRunner.tsx`
+- `src/lib/mastery.ts`
+- `src/components/visualizations/TopicVisualizer.tsx`
+- Test files yang relevan.
+
+Periksa apakah masalah berikut masih terjadi:
+
+- Lesson masih menggunakan `stdLessons()` atau generator generik.
+- Worked example yang sama muncul berulang pada beberapa lesson.
+- Pertanyaan dari lesson lain atau pertanyaan pertama topik digunakan sebagai fallback.
+- Visualisasi yang sama ditampilkan tanpa perubahan konteks pada seluruh lesson.
+- Topik tertentu belum memiliki bank soal.
+- Figure of Speech masih menggunakan fallback visualisasi.
+- Konten ditandai `contentVerified: true` tanpa proses verifikasi yang dapat ditelusuri.
+
+Pertahankan arsitektur yang sudah baik. Jangan melakukan refactor besar terhadap lima World lainnya.
+
+---
+
+# PART 3. REKONSTRUKSI KURIKULUM SEMBILAN TOPIK
+
+Setiap topik harus mempunyai materi yang spesifik, bukan tiga lesson generik dengan judul berbeda.
+
+Lesson dapat memiliki struktur yang berbeda sesuai karakteristik materi. Gunakan prinsip berikut sebagai fondasi:
+
+1. Concept Introduction.
+2. Intuitive Explanation.
+3. Contextual Example.
+4. Interactive Exploration.
+5. Guided Practice.
+6. Independent Practice.
+7. Feedback and Misconception Correction.
+8. Mastery Checkpoint.
+
+Tidak semua tahap harus muncul dengan format identik. Prioritaskan metode yang paling tepat untuk kompetensi yang sedang dipelajari.
+
+## TOPIC 1 — Reading / Understanding Paragraphs
+
+Materi minimum:
+
+- Topic sentence dan supporting sentences.
+- Paragraph organization.
+- Cohesion dan coherence.
+- Discourse markers.
+- Pronoun dan reference identification.
+- Cause-effect.
+- Contrast.
+- Addition.
+- Concession.
+- Sequence.
+- Contextual inference.
+
+Pengalaman belajar:
+
+Pengguna membaca paragraf, mengidentifikasi peran setiap kalimat, dan memahami hubungan logis antarkalimat.
+
+Contoh kemampuan yang harus dilatih:
+
+- Menemukan topic sentence.
+- Membedakan supporting evidence dan example.
+- Menentukan fungsi kata penghubung seperti *although*, *therefore*, *however*, dan *furthermore*.
+- Menentukan kata ganti merujuk pada objek atau gagasan yang mana.
+- Menemukan hubungan sebab-akibat.
+- Menarik kesimpulan yang didukung teks.
+
+## TOPIC 2 — Main Idea of Text / Paragraph
+
+Materi minimum:
+
+- Topic versus main idea.
+- Stated main idea.
+- Implied main idea.
+- Supporting details.
+- Evidence identification.
+- Main idea versus author's purpose.
+- Distractor analysis.
+
+Ajarkan empat jenis distraktor penting:
+
+1. Too broad.
+2. Too narrow.
+3. Partly true.
+4. Unsupported.
+
+Pengalaman belajar:
+
+Pengguna membaca sebuah teks, menentukan gagasan utama, kemudian memeriksa kalimat mana yang mendukung kesimpulan tersebut.
+
+Jangan mengajarkan main idea sebagai aktivitas menebak kalimat yang terdengar paling umum. Latih pengguna menguji apakah sebuah pilihan mencakup keseluruhan teks.
+
+## TOPIC 3 — Author's Attitude
+
+Materi minimum:
+
+- Objective versus subjective.
+- Positive dan negative attitude.
+- Critical.
+- Skeptical.
+- Cautious.
+- Optimistic.
+- Neutral.
+- Supportive.
+- Concerned.
+- Evaluative vocabulary.
+- Hedging dan modality.
+- Evidence-based inference.
+
+Pengalaman belajar:
+
+Pengguna membaca pilihan kata, frasa, dan keseluruhan konteks untuk menafsirkan sikap penulis.
+
+Jangan menyederhanakan tone analysis menjadi sentiment analysis atau menentukan sikap penulis berdasarkan satu kata saja.
+
+Setiap interpretasi harus memiliki bukti tekstual.
+
+## TOPIC 4 — Synonym, Antonym, or Definition of a Word
+
+Materi minimum:
+
+- Synonyms dan antonyms.
+- Context clues.
+- Definition clues.
+- Example clues.
+- Contrast clues.
+- Cause-effect clues.
+- Restatement clues.
+- Prefixes.
+- Suffixes.
+- Word roots.
+- Parts of speech.
+- Collocations.
+- Contextual meaning.
+- Contextual polysemy.
+
+Pengalaman belajar:
+
+Pengguna menemukan sebuah kata dalam paragraf dan menyimpulkan artinya dari konteks.
+
+Jangan hanya menyajikan daftar kosakata dengan definisi kamus. Pengguna harus terbiasa memahami makna kata ketika kata tersebut berada di dalam kalimat dan paragraf.
+
+## TOPIC 5 — Active and Passive Word / Voice
+
+Pertahankan label resmi kisi-kisi, tetapi gunakan istilah pembelajaran *Active and Passive Voice*.
+
+Materi minimum:
+
+- Subject, verb, dan object.
+- Active voice.
+- Passive voice.
+- Be + past participle.
+- Tense preservation.
+- Agent dan by-phrase.
+- Transitive dan intransitive verbs.
+- Passive construction dalam konteks formal.
+
+Pengalaman belajar:
+
+Pengguna memindahkan komponen kalimat dari active menjadi passive dan sebaliknya.
+
+Ajarkan bahwa perubahan struktur tidak boleh mengubah makna dasar atau tense secara tidak sengaja.
+
+Jangan hanya mengajarkan pola hafalan. Tampilkan peran semantis subject, object, verb, dan agent.
+
+## TOPIC 6 — Identifying Conversations
+
+Materi minimum:
+
+- Speaker intention.
+- Asking dan answering.
+- Request.
+- Invitation.
+- Suggestion.
+- Offer.
+- Agreement dan disagreement.
+- Clarification.
+- Polite refusal.
+- Implied meaning.
+- Speaker relationship.
+- Context dan setting.
+- Turn-taking.
+
+Pengalaman belajar:
+
+Pengguna membaca dialog dan menentukan maksud sebenarnya dari pembicara.
+
+Contoh:
+
+A: "Could you possibly send me the revised report?"
+
+B: "I would, but the final data hasn't arrived yet."
+
+Pengguna harus memahami bahwa B sedang menjelaskan alasan belum dapat memenuhi permintaan.
+
+Bangun beragam dialog dengan konteks yang berbeda. Jangan membatasi materi pada satu percakapan tetap.
+
+Untuk tahap ini, gunakan dialog tekstual. Jangan mengasumsikan kebutuhan audio atau listening comprehension sebelum format kompetisi mengonfirmasinya.
+
+## TOPIC 7 — Tenses
+
+Materi minimum:
+
+### Present
+- Present Simple.
+- Present Continuous.
+- Present Perfect.
+- Present Perfect Continuous.
+
+### Past
+- Past Simple.
+- Past Continuous.
+- Past Perfect.
+- Past Perfect Continuous.
+
+### Future
+- Future Simple.
+- Future Continuous.
+- Future Perfect.
+- Future Perfect Continuous.
+
+Materi pendukung:
+
+- Time expressions.
+- Tense consistency.
+- Sequence of events.
+- Duration.
+- Completion.
+- Reference time.
+
+Pengalaman belajar:
+
+Pengguna memahami hubungan antara waktu, aspek, durasi, dan titik acuan suatu peristiwa.
+
+Jangan hanya menghafalkan 12 pola kalimat. Ajarkan mengapa suatu tense lebih tepat daripada tense lainnya berdasarkan konteks.
+
+## TOPIC 8 — Structure of Sentence on Paragraphs
+
+Materi minimum:
+
+- Parts of speech.
+- Phrases dan clauses.
+- Subject dan predicate.
+- Independent clauses.
+- Dependent clauses.
+- Simple sentences.
+- Compound sentences.
+- Complex sentences.
+- Compound-complex sentences.
+- Conjunctions.
+- Sentence fragments.
+- Run-on sentences.
+- Sentence relationships dalam paragraf.
+
+Pengalaman belajar:
+
+Pengguna membedah kalimat menjadi komponen-komponennya, memahami hubungan antarklausa, kemudian membangun kalimat yang benar.
+
+Jangan membatasi topik ini pada klasifikasi simple, compound, dan complex saja.
+
+## TOPIC 9 — Figure of Speech
+
+Materi minimum:
+
+- Simile.
+- Metaphor.
+- Personification.
+- Hyperbole.
+- Irony.
+- Literal versus figurative meaning.
+- Contextual interpretation.
+- Rhetorical effect.
+
+Idiomatic expressions dapat dimasukkan sebagai enrichment apabila relevan.
+
+Pengalaman belajar:
+
+Pengguna mengidentifikasi jenis figurative language, memahami makna sebenarnya, dan mengetahui efek ungkapan tersebut dalam konteks.
+
+Jaga cakupan agar tetap proporsional. Figure of Speech tidak perlu berkembang menjadi ensiklopedia seluruh gaya bahasa.
+
+---
+
+# PART 4. VISUALIZATION ENGINEERING
+
+Buat sembilan laboratorium interaktif yang benar-benar berfungsi.
+
+Visualisasi harus berorientasi pada bahasa, teks, makna, dan struktur kalimat. Jangan sekadar menggunakan grafik generik.
+
+## 4.1. Paragraph Annotation Studio
+
+Fitur:
+
+- Menampilkan paragraf yang dapat dianotasi.
+- Pengguna dapat memilih atau mengklik kalimat.
+- Setiap kalimat memiliki fungsi yang dapat dipelajari.
+- Identifikasi topic sentence.
+- Identifikasi supporting evidence.
+- Identifikasi example.
+- Identifikasi contrast.
+- Identifikasi conclusion.
+- Identifikasi discourse markers dan pronoun references.
+
+Interaksi harus memengaruhi teks yang sedang dibaca, bukan hanya mengganti label pada panel terpisah.
+
+## 4.2. Main Idea Evidence Map
+
+Fitur:
+
+- Central idea berada di tengah.
+- Supporting sentences terhubung dengan gagasan utama.
+- Evidence ditampilkan secara terstruktur.
+- Pengguna dapat membedakan gagasan utama dari detail pendukung.
+- Pengguna dapat menguji pilihan yang terlalu luas, terlalu sempit, sebagian benar, atau tidak didukung teks.
+
+## 4.3. Author Attitude Analyzer
+
+Fitur:
+
+- Pengguna dapat menyoroti frasa tertentu.
+- Tampilkan evaluative diction.
+- Tampilkan hedging.
+- Tampilkan modality.
+- Tampilkan tingkat kepastian dan indikasi sikap penulis.
+- Hubungkan interpretasi dengan bukti tekstual.
+
+Jangan hanya menghasilkan angka sentiment positif atau negatif.
+
+## 4.4. Contextual Vocabulary Explorer
+
+Fitur:
+
+Ketika pengguna mengklik suatu kata di dalam paragraf, tampilkan:
+
+- Contextual meaning.
+- Definition.
+- Synonym.
+- Antonym.
+- Word family.
+- Part of speech.
+- Context clues.
+- Collocations.
+- Example sentences.
+
+Gunakan lebih dari beberapa contoh kata tetap. Buat sistem yang dapat menampilkan kosakata dari passage yang sedang dipelajari.
+
+## 4.5. Sentence Transformation Studio
+
+Fitur:
+
+- Manipulasi subject.
+- Verb.
+- Object.
+- Auxiliary.
+- Agent.
+- By-phrase.
+- Transformasi active ke passive.
+- Transformasi passive ke active.
+- Tense preservation.
+
+Tampilkan susunan sebelum dan sesudah transformasi serta penjelasan mengapa bentuk tersebut benar atau salah.
+
+## 4.6. Tense Timeline Laboratory
+
+Fitur:
+
+- Timeline untuk present, past, dan future.
+- Representasi waktu mulai dan selesai.
+- Representasi durasi.
+- Representasi hubungan satu peristiwa dengan peristiwa lain.
+- Pemilihan tense berdasarkan konteks.
+- Perbandingan dua tense yang sering membingungkan.
+
+Visualisasi harus benar-benar terhubung dengan contoh kalimat dan latihan.
+
+## 4.7. Sentence Architecture Explorer
+
+Fitur:
+
+- Sentence parsing.
+- Subject.
+- Predicate.
+- Phrases.
+- Clauses.
+- Independent dan dependent clauses.
+- Connectors.
+- Modifiers.
+- Sentence types.
+- Sentence fragments.
+- Run-on sentences.
+
+Berikan kemampuan membedah dan menyusun ulang komponen kalimat.
+
+Apabila memungkinkan, gunakan tampilan syntax tree atau struktur hierarkis yang mudah dipahami.
+
+## 4.8. Conversation Intent Analyzer
+
+Fitur:
+
+- Dialogue turn visualization.
+- Speaker intention.
+- Implied response.
+- Communication function.
+- Social context.
+- Speaker relationship.
+- Turn-taking.
+
+Pengguna harus dapat mengeksplorasi maksud pembicara, bukan hanya membaca dialog dan memilih jawabannya.
+
+## 4.9. Figure of Speech Decoder
+
+Fitur:
+
+- Literal meaning.
+- Figurative meaning.
+- Figure of speech classification.
+- Contextual interpretation.
+- Rhetorical effect.
+
+Pengguna dapat membandingkan makna literal dengan makna sebenarnya.
+
+### Standar semua visualisasi
+
+Setiap visualisasi harus:
+
+1. Interaktif, bukan gambar statis.
+2. Memiliki tujuan pedagogis yang jelas.
+3. Berhubungan dengan materi yang sedang dipelajari.
+4. Memiliki beberapa contoh atau variasi.
+5. Responsif terhadap ukuran layar.
+6. Memiliki penjelasan tentang apa yang sedang ditampilkan.
+7. Tidak menyajikan kesimpulan yang keliru secara linguistik.
+8. Terintegrasi dengan lesson yang relevan.
+
+Jangan membuat sembilan komponen yang sekadar terlihat berbeda, tetapi sebenarnya hanya mengganti teks dan warna.
+
+---
+
+# PART 5. READING MISSIONS: INTEGRATED READING ENGINE
+
+Ini merupakan salah satu fitur terpenting dalam English World.
+
+Bangun **Reading Missions** sebagai aktivitas utama untuk melatih kompetensi membaca secara terintegrasi.
+
+Satu passage harus dapat menghasilkan beberapa pertanyaan dengan kompetensi berbeda.
+
+Contoh konseptual:
+
+### Supply Chain Disruptions
+
+Sebuah passage dapat menguji:
+
+1. Main idea.
+2. Vocabulary in context.
+3. Author's attitude.
+4. Discourse markers.
+5. Pronoun reference.
+6. Inference.
+7. Supporting details.
+
+Jangan menganggap contoh passage tersebut sebagai konten final. Buat koleksi passage yang lebih beragam.
+
+### Tingkat kesulitan
+
+Bangun tiga tingkat:
+
+**Foundation**
+- Paragraf pendek.
+- Kosakata umum.
+- Struktur sederhana.
+- Informasi relatif eksplisit.
+
+**Intermediate**
+- Teks lebih padat.
+- Hubungan antargagasan lebih kompleks.
+- Contextual inference.
+- Variasi struktur kalimat.
+
+**Advanced**
+- Teks akademik.
+- Argumen kompleks.
+- Nuansa sikap penulis.
+- Implied meaning.
+- Vocabulary yang lebih menantang.
+
+Panjang teks dan kompleksitas harus meningkat secara bertahap.
+
+Jangan langsung memaksa pengguna membaca teks akademik panjang.
+
+### Variasi tema
+
+Gunakan konteks bacaan yang bervariasi:
+
+- Technology.
+- Industrial systems.
+- Science.
+- Economics.
+- Environment.
+- Social issues.
+- Education.
+- Daily life.
+- Business and organizations.
+
+Jangan membuat seluruh passage berhubungan dengan Teknik Industri. Vocabulary pengguna harus tetap berkembang secara luas.
+
+### Passage architecture
+
+Buat struktur data yang menghubungkan:
+
+- Passage ID.
+- Passage title.
+- Passage content.
+- Difficulty.
+- Topic context.
+- Vocabulary annotations.
+- Textual evidence.
+- Associated question IDs.
+- Tested competencies.
+
+Setiap soal reading wajib terhubung dengan passage yang benar.
+
+Jangan membuat pertanyaan main idea, inference, vocabulary, atau author's attitude tanpa menyediakan passage yang menjadi dasar jawabannya.
+
+Pastikan referensi evidence benar-benar ada di dalam teks. Jangan mengarang kutipan sebagai bukti jawaban.
+
+---
+
+# PART 6. LESSON ENGINE RECONSTRUCTION
+
+Jangan menggunakan lesson generator generik yang menghasilkan tiga lesson dengan konten hampir identik untuk semua topik.
+
+Setiap lesson harus mempunyai identitas dan materi sendiri.
+
+Contoh struktur:
+
+Topic: Main Idea
+
+- Lesson 1: Topic vs Main Idea.
+- Lesson 2: Finding Stated and Implied Main Ideas.
+- Lesson 3: Supporting Details and Evidence.
+- Lesson 4: Understanding Main Idea Distractors.
+- Lesson 5: Integrated Practice.
+
+Contoh lain:
+
+Topic: Tenses
+
+- Lesson 1: Understanding Time and Aspect.
+- Lesson 2: Present Tenses.
+- Lesson 3: Past Tenses.
+- Lesson 4: Future Tenses.
+- Lesson 5: Tense Selection in Context.
+
+Jumlah lesson tidak harus sama pada seluruh topik. Sesuaikan dengan kebutuhan materi.
+
+### Setiap lesson setidaknya harus memiliki:
+
+- Learning objective.
+- Concept explanation.
+- Contextual example.
+- Worked example yang spesifik untuk lesson tersebut.
+- Interactive exploration jika relevan.
+- Assigned practice questions.
+- Feedback.
+- Mastery checkpoint.
+
+### Perbaikan LessonRunner
+
+Audit dan perbaiki mekanisme `LessonRunner.tsx`.
+
+Pastikan:
+
+1. Lesson memiliki ID dan konten yang jelas.
+2. Question ID ditentukan secara eksplisit oleh lesson.
+3. Worked example berasal dari lesson terkait.
+4. Passage yang ditampilkan sesuai dengan lesson dan soal.
+5. Visualisasi menerima konteks lesson yang tepat.
+6. Tidak terjadi pengulangan materi hanya karena fallback generik.
+7. Tidak mengambil soal pertama dari sebuah topik untuk semua lesson.
+
+Apabila data lesson tidak lengkap, tampilkan status atau fallback yang jelas. Jangan diam-diam mengambil konten yang tidak relevan.
+
+---
+
+# PART 7. BILINGUAL LEARNING SCAFFOLDING
+
+Gunakan pendekatan bilingual secara bertahap.
+
+**Materi utama:** Bahasa Inggris.
+
+**Penjelasan konseptual dan feedback:** Bahasa Indonesia pada tahap awal.
+
+Istilah teknis tetap ditampilkan dalam Bahasa Inggris, disertai penjelasan Bahasa Indonesia.
+
+Contoh:
+
+- Main Idea: gagasan utama yang menjadi fokus paragraf.
+- Supporting Detail: informasi yang mendukung gagasan utama.
+- Inference: kesimpulan yang ditarik berdasarkan petunjuk dalam teks.
+- Author's Attitude: sikap atau pandangan penulis terhadap topik.
+- Context Clues: petunjuk dalam konteks untuk menebak arti kata.
+
+Jangan langsung menerjemahkan seluruh passage.
+
+Bantu pengguna memahami teks berdasarkan konteks, petunjuk bahasa, dan hubungan antarkalimat.
+
+Hint dapat dikurangi secara bertahap berdasarkan perkembangan pengguna, tetapi jangan membuat bahasa Inggris menjadi sulit secara tidak proporsional.
+
+---
+
+# PART 8. QUESTION BANK RECONSTRUCTION
+
+Bank soal harus berkembang dari tujuh soal awal menjadi kumpulan latihan yang benar-benar memadai.
+
+### Target konten awal
+
+- Target 8–12 soal tervalidasi untuk setiap topik.
+- Minimal 2–3 passage berbeda untuk kelompok latihan reading.
+- Beberapa rangkaian dialogue untuk Conversation.
+- Variasi Easy, Medium, dan Hard.
+
+Angka tersebut adalah target kualitas dan cakupan, bukan alasan untuk memasukkan soal yang belum diverifikasi.
+
+Apabila belum dapat mencapai target tanpa menurunkan kualitas, prioritaskan soal yang benar dan catat kekurangan cakupannya secara transparan.
+
+### Jenis soal yang harus tersedia
+
+- Main Idea.
+- Supporting Detail.
+- Inference.
+- Author's Attitude.
+- Vocabulary in Context.
+- Pronoun Reference.
+- Discourse Marker.
+- Active-Passive Transformation.
+- Tense Selection.
+- Sentence Structure.
+- Conversation Intention.
+- Figure of Speech.
+
+### Setiap soal harus memiliki
+
+- Question ID.
+- Topic ID.
+- Tested competency.
+- Difficulty.
+- Question prompt.
+- Answer options.
+- Correct answer.
+- Explanation.
+- Distractor rationale.
+- Misconception tag.
+- Passage ID atau Dialogue ID jika dibutuhkan.
+- Textual evidence jika soal berbasis teks.
+
+Untuk reading question, evidence harus mengarah kepada bagian nyata dari passage.
+
+Untuk grammar question, explanation harus menerangkan aturan yang relevan, bukan sekadar menyatakan bahwa suatu pilihan benar.
+
+Untuk conversation question, explanation harus membahas maksud pembicara dan konteks dialog.
+
+### Validasi soal
+
+Pastikan:
+
+- Hanya terdapat satu jawaban terbaik.
+- Tidak ada pilihan yang ambigu secara tidak sengaja.
+- Tidak ada kesalahan grammar pada soal atau opsi.
+- Distraktor masuk akal tetapi dapat dibantah.
+- Explanation sesuai dengan jawaban.
+- Difficulty mencerminkan kompleksitas kompetensi.
+- Tidak ada duplikasi soal yang hanya mengganti satu atau dua kata.
+
+Jangan menganggap semua soal otomatis tervalidasi hanya karena sudah tersimpan dalam database.
+
+---
+
+# PART 9. ADAPTIVE LEARNING DAN MASTERY
+
+Jangan mengukur kemampuan Bahasa Inggris hanya menggunakan persentase benar secara keseluruhan.
+
+Pisahkan mastery menjadi empat kompetensi:
+
+### 1. Reading Comprehension
+Mengukur kemampuan memahami isi, struktur, dan hubungan antargagasan dalam teks.
+
+### 2. Vocabulary in Context
+Mengukur kemampuan memahami makna kata berdasarkan konteks dan penggunaan.
+
+### 3. Grammar Accuracy
+Mengukur kemampuan menganalisis dan menggunakan struktur bahasa dengan tepat.
+
+### 4. Interpretation & Pragmatics
+Mengukur kemampuan memahami implied meaning, author's attitude, percakapan, dan figurative language.
+
+### Misconception diagnosis
+
+Bangun hubungan antara pola kesalahan dan remedial.
+
+| Pola Kesalahan | Remedial |
+|---|---|
+| Memilih detail sebagai main idea | Main Idea Evidence Map |
+| Salah menentukan pronoun reference | Textual Reference Practice |
+| Salah memahami sinonim | Context Clues dan Word Class |
+| Salah memilih tense | Tense Timeline Lab |
+| Salah mengubah passive voice | Sentence Transformation |
+| Salah memahami indirect refusal | Conversation Intent Analyzer |
+| Salah mengenali majas | Figure of Speech Decoder |
+| Salah menentukan attitude | Author Attitude Analyzer |
+
+Mastery engine harus mampu menentukan kompetensi mana yang perlu diperkuat.
+
+Kecepatan menjawab boleh dicatat sebagai indikator efisiensi, tetapi jangan menyimpulkan bahwa jawaban cepat selalu menunjukkan pemahaman yang baik.
+
+Gunakan riwayat latihan, variasi soal, konsistensi, dan perkembangan pengguna. Jangan mengunci mastery hanya berdasarkan satu jawaban.
+
+Integrasikan dengan sistem mastery yang sudah digunakan oleh IE ITS Academy apabila memungkinkan. Hindari membuat sistem penilaian kedua yang terpisah tanpa alasan teknis yang kuat.
+
+---
+
+# PART 10. COMPETITIVE ARENA INTEGRATION
+
+English World harus terhubung dengan Competitive Arena.
+
+Pastikan konten dan bank soal dapat digunakan oleh sistem simulasi ujian.
+
+Berdasarkan format Preliminary yang perlu dipertahankan:
+
+- Bahasa Inggris memiliki bobot 15 soal.
+- Bentuk soal pilihan ganda.
+- Simulasi harus mendukung waktu pengerjaan dan evaluasi.
+
+Jangan mengarang pembagian resmi 15 soal ke dalam sembilan topik. Distribusi resmi per topik tidak boleh diasumsikan tersedia apabila memang tidak tercantum dalam sumber.
+
+Apabila menerapkan sistem scoring resmi, verifikasi kembali dengan guidebook. Jangan membuat aturan penilaian baru dan mengklaimnya sebagai aturan resmi.
+
+Competitive Arena harus dapat:
+
+- Mengambil soal dari English Question Bank.
+- Mengambil passage dan dialogue yang diperlukan.
+- Menyimpan jawaban.
+- Menangani soal yang dilewati.
+- Menghitung hasil.
+- Menampilkan analisis kompetensi.
+- Memberikan rekomendasi remedial ke English World.
+
+Jangan membuat Competitive Arena menjadi sistem terpisah yang tidak dapat menggunakan hasil pembelajaran dari English World.
+
+---
+
+# PART 11. UI, UX, DAN NAVIGASI
+
+Pertahankan identitas visual keseluruhan IE ITS Academy.
+
+Namun, English World boleh memiliki karakter pengalaman yang sedikit berbeda karena materi utamanya adalah teks dan bahasa.
+
+Prioritas UI:
+
+1. Passage harus nyaman dibaca.
+2. Typography harus jelas dan memiliki hierarki.
+3. Highlight dan annotation harus mudah dikenali.
+4. Visualisasi linguistik harus interaktif tanpa membuat layar terlalu padat.
+5. Lesson progression harus jelas.
+6. Feedback harus langsung terbaca.
+7. Tampilan responsif pada desktop dan mobile.
+
+Jangan mengorbankan keterbacaan teks demi dekorasi.
+
+Gamification seperti XP, streak, dan reward dapat dipertahankan, tetapi tidak boleh mengganggu aktivitas membaca.
+
+Jangan menambahkan animasi atau komponen dekoratif yang memperlambat interaksi utama.
+
+---
+
+# PART 12. BATASAN SCOPE
+
+Jangan memperluas proyek menjadi platform pembelajaran bahasa Inggris yang tidak relevan dengan kebutuhan kompetisi.
+
+Untuk tahap ini, jangan memprioritaskan:
+
+- Essay writing.
+- Speaking simulator.
+- Pronunciation scoring.
+- IELTS Writing Task 1 dan 2.
+- TOEFL-specific preparation.
+- Audio listening comprehension jika belum dikonfirmasi menjadi bagian dari format kompetisi.
+
+Materi tambahan hanya boleh menjadi enrichment dan tidak boleh menggeser sembilan topik resmi.
+
+Jangan pula membangun backend, database, atau sistem autentikasi baru apabila infrastruktur repository yang ada sudah mencukupi.
+
+Gunakan arsitektur yang sudah ada dan lakukan perubahan secara proporsional.
+
+---
+
+# PART 13. IMPLEMENTATION STRATEGY
+
+Kerjakan dalam tahapan yang saling terintegrasi.
+
+## Phase 1 — Repository Audit
+
+Hasilkan audit singkat yang mencakup:
+
+- Kondisi kurikulum.
+- Kondisi lesson engine.
+- Kondisi question bank.
+- Kondisi visualisasi.
+- Kondisi mastery.
+- Integrasi Competitive Arena.
+- Masalah teknis yang ditemukan.
+
+Setelah audit, lanjutkan implementasi. Jangan berhenti hanya dengan memberikan rekomendasi.
+
+## Phase 2 — Curriculum and Content Reconstruction
+
+Rekonstruksi sembilan topik, learning strands, learning objectives, submateri, dan lesson khusus setiap topik.
+
+Pastikan tidak ada generic lesson yang sekadar mengganti judul.
+
+## Phase 3 — Lesson and Data Architecture
+
+Perbaiki struktur data agar mendukung:
+
+- Lesson-specific content.
+- Passage-linked questions.
+- Dialogue-linked questions.
+- Competency tagging.
+- Evidence mapping.
+- Difficulty.
+- Misconception diagnosis.
+- Mastery tracking.
+
+Sesuaikan dengan arsitektur repository. Jangan membuat duplikasi sistem yang tidak diperlukan.
+
+## Phase 4 — Visualization Labs
+
+Implementasikan sembilan visualisasi linguistik.
+
+Prioritaskan interaksi yang benar-benar mendukung pembelajaran, bukan sekadar tampilan.
+
+## Phase 5 — Reading Missions
+
+Bangun integrated reading engine dengan passage yang bervariasi, tingkat kesulitan bertahap, dan banyak tipe pertanyaan per passage.
+
+## Phase 6 — Question Bank and Adaptive Mastery
+
+Isi dan validasi bank soal, hubungkan dengan passage dan dialogue, lalu integrasikan dengan mastery engine.
+
+## Phase 7 — Competitive Arena Integration
+
+Pastikan English World dapat memasok soal dan materi yang dibutuhkan simulasi Preliminary.
+
+## Phase 8 — Quality Assurance
+
+Jalankan pemeriksaan berikut:
+
+- TypeScript typecheck.
+- Build.
+- Existing unit tests.
+- Lesson rendering tests.
+- Question validation tests.
+- Passage-reference integrity.
+- Answer-key validation.
+- Mastery calculation tests.
+- Visual interaction tests.
+- Responsive layout checks.
+
+Periksa setiap topik, bukan hanya satu atau dua sampel.
+
+Jangan menyatakan implementasi selesai apabila build gagal atau fitur utama hanya berupa placeholder.
+
+---
+
+# PART 14. ACCEPTANCE CRITERIA
+
+Rekonstruksi dianggap berhasil apabila seluruh kondisi berikut terpenuhi:
+
+### Curriculum
+- Kesembilan topik resmi tersedia.
+- Setiap topik mempunyai materi dan lesson yang spesifik.
+- Tiga learning strands terorganisasi dengan benar.
+- Tidak ada perluasan scope yang mengganggu materi inti.
+
+### Learning Experience
+- Lesson tidak lagi mengulang worked example yang sama.
+- Pengguna mendapatkan penjelasan konseptual, contoh, latihan, dan feedback.
+- Bahasa Indonesia digunakan sebagai scaffolding yang membantu pemahaman.
+- Lesson dapat diakses sesuai jadwal belajar pengguna.
+
+### Reading System
+- Passage mempunyai struktur data yang jelas.
+- Pertanyaan terhubung dengan passage yang benar.
+- Satu passage dapat menguji beberapa kompetensi.
+- Textual evidence dapat ditelusuri.
+
+### Visualization
+- Kesembilan visualization labs tersedia.
+- Interaksi berjalan.
+- Visualisasi sesuai dengan konsep linguistik yang dijelaskan.
+- Tidak ada visualisasi yang hanya menjadi dekorasi statis.
+
+### Question Bank
+- Soal memiliki answer key dan explanation.
+- Distraktor masuk akal.
+- Difficulty dan competency tercatat.
+- Tidak terdapat pertanyaan reading tanpa passage yang relevan.
+
+### Adaptive Mastery
+- Empat kompetensi dapat dilacak secara terpisah.
+- Sistem dapat mengidentifikasi pola kesalahan.
+- Rekomendasi remedial relevan dengan kesalahan pengguna.
+
+### Competitive Arena
+- English World dapat digunakan sebagai sumber latihan simulasi.
+- Bobot 15 soal Bahasa Inggris dapat diakomodasi.
+- Tidak ada distribusi topik resmi yang dikarang.
+
+### Technical Quality
+- Tidak ada error build yang belum diselesaikan.
+- Tidak merusak lima World lainnya.
+- Fitur lama yang masih digunakan tetap berfungsi.
+- Tidak ada klaim validasi yang tidak didukung pengujian.
+
+---
+
+# FINAL DIRECTIVE
+
+Lakukan rekonstruksi langsung pada repository.
+
+Jangan hanya membuat mockup, proposal, atau dokumentasi desain. Implementasikan sistem yang benar-benar berjalan.
+
+Gunakan prinsip berikut dalam setiap keputusan teknis:
+
+**1. Content before decoration.** Materi harus akurat dan bermakna sebelum mempercantik tampilan.
+
+**2. Context before memorization.** Vocabulary, grammar, dan comprehension harus dipelajari melalui konteks.
+
+**3. Evidence before guessing.** Jawaban reading harus didukung bukti dari passage.
+
+**4. Integration before isolation.** Passage, lesson, question bank, visualization, mastery, dan Competitive Arena harus saling terhubung.
+
+**5. Accuracy before quantity.** Jangan memenuhi target jumlah soal dengan konten yang tidak tervalidasi.
+
+**6. Usability before overengineering.** Prioritaskan sistem yang dapat langsung digunakan dalam persiapan kompetisi. Jangan menghabiskan waktu membangun fitur tambahan yang belum dibutuhkan.
+
+Setelah implementasi, berikan laporan akhir yang mencakup:
+
+- File yang dibuat dan diubah.
+- Rekonstruksi sembilan topik.
+- Lesson yang berhasil diimplementasikan.
+- Jumlah passage, dialogue, dan soal tervalidasi.
+- Sembilan visualization labs beserta status fungsinya.
+- Integrasi mastery dan Competitive Arena.
+- Hasil build dan test.
+- Kekurangan yang masih tersisa dan alasan teknisnya.
+
+Jangan menyatakan seluruh acceptance criteria terpenuhi apabila masih terdapat bagian yang belum selesai.
+
+**Mulai dari audit repository, kemudian langsung kerjakan implementasinya.**

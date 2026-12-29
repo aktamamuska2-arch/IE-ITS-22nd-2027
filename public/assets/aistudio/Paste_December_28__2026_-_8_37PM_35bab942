@@ -1,0 +1,1002 @@
+# MATHEMATICS WORLD REVISION 01
+## IE ITS Academy | Curriculum Reconstruction, Pedagogical Enhancement & Visualization Engineering
+
+### 1. Konteks proyek
+
+Kita sedang mengembangkan IE ITS Academy, sebuah personal learning platform untuk persiapan kompetisi IE ITS 22nd 2027.
+
+Repository:
+https://github.com/aktamamuska2-arch/IE-ITS-22nd-2027
+
+Saat ini, fondasi utama aplikasi sudah tersedia:
+- Six Worlds.
+- Dashboard.
+- Learning Path.
+- Lesson Runner.
+- Visualization Engine.
+- Question Bank.
+- Mastery Engine.
+- Practice Arena.
+- Competitive Arena.
+- Analytics.
+
+Untuk tahap ini, saya ingin kita memusatkan perhatian pada **Mathematical World**, yang terdiri atas 16 topik.
+
+Jangan mengubah keseluruhan aplikasi atau melakukan redesign besar terhadap dunia pembelajaran lain. Fokuskan pekerjaan pada peningkatan kualitas Mathematics World dan shared components yang memang perlu diperbaiki agar Mathematics World dapat bekerja dengan baik.
+
+### 2. Filosofi pedagogis yang harus diikuti
+
+Saya memilih pendekatan:
+
+**Concept-first Mathematics, Competition-oriented Assessment.**
+
+Artinya, pengguna harus memahami konsep sebelum diminta menyelesaikan soal kompetitif.
+
+Jangan menjadikan platform ini sebagai mesin drill yang hanya menampilkan rumus, memberikan pilihan ganda, lalu menghitung skor.
+
+Saya ingin pengalaman belajar yang mengalir seperti Duolingo, tetapi dengan kedalaman materi yang lebih serius.
+
+Urutan pembelajaran ideal:
+
+1. Concept Introduction.
+2. Intuitive Explanation.
+3. Interactive Visualization.
+4. Mathematical Reasoning and Derivation.
+5. Worked Examples.
+6. Guided Practice.
+7. Independent Practice.
+8. Competition Challenge.
+9. Mastery Checkpoint.
+10. Spaced Review.
+
+Tidak semua subtopik harus mengikuti urutan yang identik. Tentukan struktur terbaik berdasarkan karakter materi.
+
+Pengguna harus memahami:
+- Apa konsep yang sedang dipelajari.
+- Mengapa konsep tersebut bekerja.
+- Bagaimana konsep tersebut divisualisasikan.
+- Bagaimana rumus diperoleh atau digunakan.
+- Bagaimana menyelesaikan persoalan.
+- Bagaimana mengenali pola soal kompetisi.
+
+Jangan melompat dari definisi langsung ke soal sulit.
+
+---
+
+# 3. PENTING: Saya akan mengirimkan guidebook sebagai sumber materi utama
+
+Saya ingin memberitahukan bahwa **saya akan mengirimkan guidebook yang berisi materi lengkap Matematika beserta pembahasan dan penyelesaian soalnya.**
+
+Guidebook tersebut akan menjadi referensi utama untuk memastikan konten di IE ITS Academy benar-benar sesuai dengan materi kompetisi.
+
+Karena guidebook belum saya kirimkan pada tahap ini, lakukan persiapan berikut.
+
+### A. Jangan mengarang kelengkapan kurikulum
+
+Konten yang saat ini berada dalam repository merupakan fondasi awal, bukan sumber final yang tidak boleh dipertanyakan.
+
+Jangan menganggap:
+- Semua subtopik sudah tercakup.
+- Semua rumus sudah lengkap.
+- Semua worked examples sudah benar dan memadai.
+- Semua visualisasi sudah sesuai.
+- Semua materi yang ditandai `contentVerified: true` sudah terverifikasi.
+
+Tinjau ulang klaim tersebut.
+
+### B. Siapkan sistem integrasi guidebook
+
+Buat mekanisme agar guidebook dapat digunakan untuk memperkaya dan mengoreksi materi yang ada.
+
+Ketika guidebook saya kirimkan, lakukan proses:
+
+1. Identifikasi seluruh bab, subbab, dan subkonsep.
+2. Ekstrak rumus, definisi, contoh soal, serta pembahasannya.
+3. Petakan setiap materi ke dalam 16 topik Mathematics World.
+4. Bandingkan materi guidebook dengan materi yang sudah ada di repository.
+5. Identifikasi subtopik yang belum tersedia.
+6. Identifikasi konten yang salah, tidak lengkap, atau berada di luar cakupan.
+7. Rekonstruksi lesson berdasarkan isi guidebook.
+8. Adaptasikan contoh soal dan pembahasan menjadi aktivitas belajar interaktif.
+9. Hubungkan setiap konten dengan visualisasi yang sesuai.
+10. Validasi hasil akhirnya terhadap sumber asli.
+
+Jika memungkinkan, setiap materi dan worked example menyimpan metadata referensi:
+- Nama dokumen.
+- Nomor halaman.
+- Bab atau subbab.
+- Identitas bagian sumber.
+
+Dengan demikian, setiap materi dapat ditelusuri kembali ke guidebook.
+
+### C. Source of Truth
+
+Gunakan hierarki referensi berikut:
+
+1. Guidebook yang diberikan pengguna sebagai sumber utama materi kompetisi.
+2. Referensi akademik tepercaya untuk menjelaskan konsep tambahan apabila diperlukan.
+3. Pengetahuan internal model hanya sebagai bantuan, bukan pengganti validasi.
+
+Jangan menciptakan fakta atau mengklaim suatu materi berasal dari guidebook jika belum diperiksa.
+
+Jika terdapat perbedaan antara konten saat ini dan guidebook, dokumentasikan perbedaannya dan prioritaskan sumber yang diberikan pengguna.
+
+Buat status verifikasi yang jujur:
+- Pending Verification.
+- Source Matched.
+- Mathematically Validated.
+- Verified Against Guidebook.
+
+Jangan menandai seluruh topik sebagai verified secara otomatis.
+
+**Pekerjaan infrastruktur, struktur kurikulum awal, dan perbaikan komponen dapat dilakukan sekarang. Finalisasi konten berdasarkan guidebook dilakukan setelah dokumen tersebut tersedia.**
+
+---
+
+# 4. Audit dan perbaiki masalah yang ditemukan pada implementasi sekarang
+
+Periksa kembali kondisi aktual repository sebelum melakukan perubahan.
+
+Saya sebelumnya menemukan beberapa indikasi masalah yang perlu diverifikasi:
+
+### A. Generic lesson generator
+
+`src/data/topics_math_physics.ts` memiliki fungsi `makeStandardLessons()` yang menghasilkan tiga lesson generik bagi sebagian besar topik.
+
+Saat ini, mayoritas topik memiliki:
+- Pengantar & Intuisi.
+- Eksplorasi Visual & Contoh.
+- Mastery Checkpoint.
+
+Struktur tersebut membuat lesson berbeda secara nama, tetapi belum tentu berbeda secara substansi.
+
+Revisi menjadi lesson yang benar-benar mempunyai tujuan pembelajaran dan konten spesifik.
+
+Jangan memakai template teks generik sebagai pengganti materi.
+
+### B. LessonRunner
+
+Periksa `src/components/views/LessonRunner.tsx`.
+
+Saat ini, worked example mengambil data dari `topic.workedExample`, sehingga beberapa lesson dalam topik yang sama berpotensi menampilkan contoh identik.
+
+Ubah data architecture agar:
+- Setiap lesson dapat mempunyai worked example sendiri.
+- Setiap lesson mempunyai question assignment sendiri.
+- Setiap lesson mempunyai visualisasi yang relevan.
+- Setiap lesson memiliki tujuan dan learning outcome yang berbeda.
+- Aktivitas yang telah diselesaikan tidak perlu diulang secara tidak sengaja.
+
+Sediakan fleksibilitas agar satu lesson dapat berisi beberapa konsep atau aktivitas bila diperlukan.
+
+### C. Question assignment
+
+Periksa `src/data/curriculum.ts`.
+
+Pastikan soal tidak sekadar ditempelkan seluruhnya pada checkpoint terakhir dan kemudian digunakan ulang sebagai fallback di lesson sebelumnya.
+
+Distribusikan soal berdasarkan:
+- Kompetensi.
+- Subtopik.
+- Tingkat kesulitan.
+- Tipe pertanyaan.
+- Tujuan masing-masing lesson.
+
+Jangan membuat pengguna menjawab pertanyaan identik berkali-kali hanya karena lesson berbeda.
+
+### D. Visualization registry
+
+Periksa `MathLabs.tsx` dan `TopicVisualizer.tsx`.
+
+Pastikan seluruh `vizType` memiliki implementasi eksplisit.
+
+Jangan membiarkan visualisasi yang belum dikenal otomatis masuk ke visualisasi persentase atau visualisasi default lain.
+
+Gunakan registry atau pemetaan komponen yang eksplisit.
+
+### E. Mathematical correctness
+
+Periksa seluruh rumus, perhitungan, koordinat grafik, interval, unit, dan pembahasan.
+
+Contoh isu yang sudah ditemukan:
+- `math-16` belum memiliki visualization branch khusus.
+- Visualisasi matriks belum mencakup operasi matriks.
+- Caption fungsi komposisi/invers menjanjikan grafik fungsi, tetapi implementasi saat ini lebih banyak berupa diagram aliran.
+- Parameter awal barisan dan deret masih tetap.
+- Visualisasi geometri belum mencakup seluruh bangun yang dijanjikan.
+- Visualisasi integral mempunyai inkonsistensi antara deskripsi fungsi di caption topik dan fungsi yang dihitung di komponen.
+- Visualisasi trigonometri harus memperjelas konsistensi satuan sudut.
+- Fungsi `solveQuadratic()` harus menangani kasus ketika koefisien kuadrat bernilai nol dengan benar.
+
+Temukan pula masalah lain yang belum disebutkan.
+
+Jangan hanya memperbaiki tampilan. Perbaiki logika matematisnya.
+
+---
+
+# 5. Rekonstruksi kurikulum Mathematics World
+
+Saat ini terdapat 16 topik resmi yang harus dipertahankan.
+
+Jangan menghapus, mengganti nama, atau menggabungkan topik tanpa alasan yang jelas.
+
+Namun, pecah masing-masing topik ke dalam subtopik dan micro-lessons.
+
+Berikut peta awal yang perlu dikembangkan. Daftar di bawah merupakan rancangan awal untuk dipetakan kembali terhadap guidebook, bukan klaim bahwa seluruh subkonsep pasti termasuk dalam cakupan resmi.
+
+## Unit 1: Aljabar dan Fungsi Dasar
+
+### 01. Persamaan dan Pertidaksamaan Mutlak
+
+Kembangkan pembelajaran seputar:
+- Definisi nilai mutlak sebagai jarak.
+- Bentuk fungsi nilai mutlak.
+- Persamaan nilai mutlak.
+- Pertidaksamaan nilai mutlak kurang dari.
+- Pertidaksamaan nilai mutlak lebih dari.
+- Pemecahan kasus dan penggunaan interval.
+- Interpretasi grafik.
+- Aplikasi toleransi dan galat pengukuran.
+
+### 02. Matriks
+
+Kembangkan:
+- Ordo dan elemen matriks.
+- Jenis matriks.
+- Kesamaan matriks.
+- Penjumlahan dan pengurangan.
+- Perkalian skalar.
+- Perkalian matriks.
+- Determinan.
+- Invers.
+- Sistem persamaan linear menggunakan matriks jika tercakup dalam guidebook.
+- Interpretasi geometris transformasi matriks.
+
+Jangan menjadikan transformasi geometris sebagai satu-satunya pembelajaran matriks. Operasi aljabarnya harus mendapatkan perhatian utama.
+
+### 03. Logaritma
+
+Kembangkan:
+- Hubungan logaritma dan eksponen.
+- Syarat basis dan numerus.
+- Sifat-sifat logaritma.
+- Operasi logaritma.
+- Perubahan basis.
+- Persamaan logaritma.
+- Grafik eksponen dan logaritma.
+- Domain dan range.
+
+### 04. Barisan dan Deret Bilangan
+
+Kembangkan:
+- Mengenali pola bilangan.
+- Barisan aritmetika.
+- Suku ke-n.
+- Jumlah n suku pertama.
+- Barisan geometri.
+- Rasio.
+- Jumlah deret geometri.
+- Deret geometri tak hingga dan konvergensi jika tercakup.
+- Aplikasi pertumbuhan dan akumulasi.
+
+## Unit 2: Fungsi, Persamaan, dan Polinomial
+
+### 05. Persamaan dan Pertidaksamaan Kuadrat
+
+Kembangkan:
+- Bentuk umum fungsi kuadrat.
+- Faktorisasi.
+- Penyelesaian persamaan kuadrat.
+- Diskriminan.
+- Hubungan akar dan koefisien.
+- Sumbu simetri.
+- Titik puncak.
+- Grafik parabola.
+- Interval positif dan negatif.
+- Pertidaksamaan kuadrat.
+
+### 06. Fungsi Komposisi dan Invers
+
+Kembangkan:
+- Pengertian fungsi.
+- Domain, kodomain, dan range.
+- Diagram pemetaan.
+- Operasi komposisi.
+- Urutan fungsi dalam komposisi.
+- Domain fungsi komposisi.
+- Fungsi invers.
+- Syarat keberadaan invers.
+- Grafik refleksi terhadap y = x.
+- Invers dari fungsi komposisi.
+
+### 07. Limit
+
+Kembangkan:
+- Intuisi limit.
+- Limit secara numerik dan grafik.
+- Limit kiri dan kanan.
+- Eksistensi limit.
+- Limit aljabar.
+- Bentuk tak tentu.
+- Pemfaktoran.
+- Perkalian sekawan.
+- Kekontinuan jika tercakup.
+
+### 08. Suku Banyak (Polinomial)
+
+Kembangkan:
+- Derajat polinomial.
+- Koefisien dan suku.
+- Operasi polinomial jika tercakup.
+- Pembagian polinomial.
+- Teorema sisa.
+- Teorema faktor.
+- Akar polinomial.
+- Multiplisitas akar.
+- Perilaku grafik polinomial.
+
+## Unit 3: Kalkulus
+
+### 09. Diferensial (Turunan)
+
+Ini salah satu topik yang harus dikembangkan secara lebih mendalam.
+
+Kembangkan:
+- Konsep perubahan.
+- Laju perubahan rata-rata.
+- Laju perubahan sesaat.
+- Limit sebagai fondasi turunan.
+- Garis singgung.
+- Definisi turunan dari limit.
+- Aturan pangkat.
+- Aturan konstanta dan penjumlahan.
+- Aturan perkalian dan pembagian jika tercakup.
+- Chain rule jika tercakup.
+- Turunan fungsi aljabar.
+- Interpretasi f'(x).
+- Fungsi naik dan turun.
+- Titik stasioner.
+- Maksimum dan minimum.
+- Optimasi.
+
+### 10. Transformasi Geometri
+
+Kembangkan:
+- Translasi.
+- Refleksi.
+- Rotasi.
+- Dilatasi.
+- Transformasi titik dan bangun.
+- Matriks transformasi jika termasuk cakupan.
+- Komposisi transformasi.
+
+### 11. Vektor
+
+Kembangkan:
+- Pengertian vektor.
+- Komponen vektor.
+- Besar dan arah.
+- Penjumlahan dan pengurangan.
+- Perkalian skalar.
+- Dot product.
+- Sudut antarvektor.
+- Proyeksi vektor jika tercakup.
+
+### 12. Program Linier
+
+Kembangkan:
+- Pemodelan variabel keputusan.
+- Fungsi objektif.
+- Kendala.
+- Pertidaksamaan linear.
+- Daerah penyelesaian.
+- Feasible region.
+- Titik pojok.
+- Penentuan nilai optimum.
+- Interpretasi masalah alokasi sumber daya.
+
+### 13. Trigonometri
+
+Kembangkan:
+- Derajat dan radian.
+- Sudut.
+- Perbandingan trigonometri.
+- Lingkaran satuan.
+- Identitas dasar.
+- Hubungan sinus, cosinus, dan tangen.
+- Grafik fungsi trigonometri.
+- Amplitudo dan periode.
+- Pergeseran fase.
+- Persamaan trigonometri apabila tercakup.
+
+### 14. Geometri
+
+Kembangkan:
+- Geometri bidang.
+- Sudut dan hubungan antarsudut.
+- Segitiga dan kesebangunan.
+- Teorema Pythagoras.
+- Bangun datar.
+- Lingkaran.
+- Luas dan keliling.
+- Bangun ruang.
+- Luas permukaan.
+- Volume.
+- Perbandingan dimensi dan skala.
+
+### 15. Integral
+
+Kembangkan:
+- Integral sebagai akumulasi.
+- Antiturunan.
+- Integral tak tentu.
+- Aturan dasar integral.
+- Integral tentu.
+- Luas di bawah kurva.
+- Jumlah Riemann.
+- Teorema Dasar Kalkulus.
+- Hubungan integral dengan turunan.
+- Interpretasi aplikasi jika tercakup.
+
+## Unit 4: Penalaran
+
+### 16. Penalaran Kuantitatif dan Matematika
+
+Topik ini harus mendapat perhatian khusus karena cakupannya luas.
+
+Kembangkan:
+- Rasio dan proporsi.
+- Perbandingan senilai.
+- Perbandingan berbalik nilai.
+- Persentase.
+- Perubahan persentase beruntun.
+- Perbandingan kuantitatif.
+- Campuran dan konsentrasi jika tercakup.
+- Interpretasi tabel.
+- Interpretasi grafik.
+- Soal cerita.
+- Penalaran numerik.
+- Strategi penyelesaian cepat.
+
+Jangan membuat seluruh topik ini hanya berisi kalkulator persentase.
+
+---
+
+# 6. Desain ulang Micro-Learning Architecture
+
+Untuk setiap subtopik, buat satu atau beberapa micro-lessons.
+
+Gunakan struktur berikut sebagai acuan:
+
+### Lesson A: Concept Discovery
+Memahami pengertian dan intuisi konsep.
+
+### Lesson B: Visual Exploration
+Mengeksplorasi konsep melalui grafik atau simulasi.
+
+### Lesson C: Mathematical Reasoning
+Memahami hubungan rumus dan penalaran di baliknya.
+
+### Lesson D: Worked Examples
+Mengerjakan contoh secara bertahap.
+
+### Lesson E: Guided Practice
+Menyelesaikan soal dengan petunjuk yang tersedia.
+
+### Lesson F: Independent Challenge
+Menyelesaikan soal mandiri dengan variasi dan tingkat kesulitan meningkat.
+
+### Lesson G: Mastery Checkpoint
+Mengukur pemahaman subtopik atau topik secara menyeluruh.
+
+Jangan memaksakan tujuh lesson untuk setiap subtopik. Tentukan jumlah yang diperlukan berdasarkan kompleksitas.
+
+Satu lesson tidak boleh sekadar mengulang teks dari lesson sebelumnya.
+
+Setiap lesson wajib memiliki learning outcomes yang spesifik dan terukur.
+
+Misalnya, pada Matriks:
+
+- Lesson 1: Mengidentifikasi ordo dan elemen matriks.
+- Lesson 2: Melakukan penjumlahan dan pengurangan.
+- Lesson 3: Melakukan perkalian matriks.
+- Lesson 4: Menghitung determinan.
+- Lesson 5: Menentukan invers.
+- Lesson 6: Menyelesaikan persoalan menggunakan matriks.
+
+Buat alur yang natural dan progresif.
+
+---
+
+# 7. Visualization Engineering: tingkatkan kualitas visualisasi
+
+Saya ingin visualisasi menjadi salah satu kekuatan utama Mathematics World.
+
+Setiap topik harus mempunyai visualisasi yang spesifik, bukan sekadar satu grafik untuk memenuhi checklist.
+
+Sediakan 1–3 visualisasi utama untuk setiap topik sebagai target awal, dan lebih banyak bila materi membutuhkan.
+
+Prioritaskan interaktivitas yang benar-benar membantu pemahaman.
+
+Gunakan:
+- Graph parameter sliders.
+- Dynamic coordinate systems.
+- Function plotting.
+- Animated transitions.
+- Number lines.
+- Geometric transformations.
+- Riemann rectangles.
+- Tangent lines.
+- Matrix transformations.
+- Interactive mathematical models.
+- Multiple graph comparisons.
+
+### Persyaratan setiap visualisasi
+
+Setiap visualisasi harus:
+1. Menjelaskan satu konsep utama dengan jelas.
+2. Mempunyai judul dan deskripsi.
+3. Memiliki label sumbu dan satuan.
+4. Menampilkan rumus yang sedang divisualisasikan.
+5. Memiliki kontrol yang bermakna.
+6. Memperbarui grafik ketika parameter berubah.
+7. Menampilkan interpretasi hasil perubahan.
+8. Responsif pada perangkat mobile.
+9. Memastikan domain dan range grafik valid.
+10. Diuji terhadap kasus batas.
+
+Jangan menggunakan grafik yang hanya terlihat menarik tetapi tidak mengajarkan konsep.
+
+### Prioritas visualisasi berdasarkan topik
+
+Pastikan perbaikan berikut dilakukan:
+
+**Mutlak**
+- Persamaan dan pertidaksamaan.
+- Number line untuk interval terbuka dan tertutup.
+- Kurva nilai mutlak.
+- Visualisasi jarak.
+
+**Matriks**
+- Matrix grid.
+- Operasi matriks secara bertahap.
+- Perkalian baris-kolom.
+- Determinan dan luas.
+- Invers.
+- Transformasi 2D.
+
+**Logaritma**
+- Grafik eksponen dan logaritma.
+- Refleksi y = x.
+- Perubahan basis.
+- Pengaruh parameter basis.
+
+**Barisan dan Deret**
+- Grafik suku.
+- Jumlah parsial.
+- Aritmetika dan geometri.
+- Kontrol suku pertama, beda, rasio, dan jumlah suku.
+- Konvergensi deret.
+
+**Kuadrat**
+- Grafik parabola.
+- Diskriminan.
+- Akar.
+- Vertex.
+- Shading interval penyelesaian.
+
+**Komposisi dan Invers**
+- Function mapping.
+- Composition pipeline.
+- Domain-range.
+- Grafik fungsi dan invers.
+- Refleksi terhadap y = x.
+
+**Limit**
+- Limit kiri dan kanan.
+- Titik diskontinuitas.
+- Pendekatan numerik.
+- Grafik fungsi kontinu dan tidak kontinu.
+
+**Polinomial**
+- Grafik berbagai derajat.
+- Akar dan multiplisitas.
+- Teorema faktor.
+- Perilaku ujung kurva.
+
+**Turunan**
+- Secant versus tangent.
+- Interactive tangent line.
+- f(x) versus f'(x).
+- Interval naik dan turun.
+- Titik stasioner.
+- Optimasi.
+
+**Transformasi Geometri**
+- Translasi dengan parameter.
+- Refleksi.
+- Rotasi.
+- Dilatasi.
+- Komposisi transformasi.
+
+**Vektor**
+- Komponen.
+- Resultan.
+- Dot product.
+- Sudut.
+- Proyeksi.
+
+**Program Linier**
+- Constraint lines.
+- Feasible region.
+- Shading daerah layak.
+- Objective function contour lines.
+- Titik pojok.
+- Evaluasi solusi optimum.
+
+**Trigonometri**
+- Unit circle.
+- Sinus, cosinus, dan tangen.
+- Grafik masing-masing fungsi.
+- Amplitudo, periode, fase.
+- Degree-radian consistency.
+
+**Geometri**
+- Bangun datar.
+- Bangun ruang.
+- Dimensi dan penampang.
+- Luas dan keliling.
+- Luas permukaan dan volume.
+- Kesebangunan dan perubahan skala.
+
+**Integral**
+- Riemann sum.
+- Left, right, midpoint approximation.
+- Perubahan jumlah partisi.
+- Luas di bawah kurva.
+- Integral tentu dan tak tentu.
+- Relasi dengan turunan.
+
+**Penalaran Kuantitatif**
+- Ratio models.
+- Perbandingan senilai dan berbalik nilai.
+- Persentase bertingkat.
+- Tabel dan grafik.
+- Ilustrasi campuran jika tercakup.
+
+Tidak semua visualisasi harus menggunakan grafik Cartesian. Gunakan diagram dan manipulasi visual yang sesuai untuk konsep tertentu.
+
+---
+
+# 8. Worked Examples dan Question Bank
+
+Saat ini, bank soal Matematika masih relatif kecil dibandingkan jumlah topik.
+
+Saya ingin bank soal berkembang menjadi instrumen pembelajaran dan evaluasi yang layak.
+
+Target pengembangan awal adalah sekitar 8–12 soal tervalidasi per topik, dengan variasi sesuai kompleksitas.
+
+Gunakan beberapa tipe:
+
+- Multiple Choice.
+- Numerical.
+- Multiple Select.
+- Graph Interpretation.
+- Diagram Interpretation.
+- Application Problems.
+- Short Scenario-Based Problems.
+
+### Tingkat kesulitan
+
+Gunakan empat kategori:
+
+1. Easy.
+2. Medium.
+3. Hard.
+4. Advanced.
+
+Jangan sekadar mengubah angka dalam soal yang sama untuk membuat kesan variasi.
+
+Variasikan kompetensi, konteks, dan cara berpikir yang dibutuhkan.
+
+### Question metadata
+
+Setiap pertanyaan harus mempunyai:
+- ID unik.
+- Topic ID.
+- Subtopic ID.
+- Competency.
+- Difficulty.
+- Question type.
+- Prompt.
+- Correct answer.
+- Explanation.
+- Distractor rationale jika pilihan ganda.
+- Source reference jika berasal dari guidebook.
+
+### Kualitas pembahasan
+
+Jangan hanya memberikan satu baris jawaban.
+
+Pembahasan idealnya menjelaskan:
+- Mengidentifikasi informasi yang diketahui.
+- Menentukan konsep yang digunakan.
+- Memilih rumus atau metode.
+- Melakukan penyelesaian.
+- Memeriksa hasil.
+- Mengidentifikasi kesalahan umum.
+
+Untuk soal yang membutuhkan waktu berpikir lebih panjang, sediakan pembahasan bertahap.
+
+Jangan memaksa pengguna menulis seluruh langkah penyelesaian pada setiap soal. Sediakan banyak variasi pilihan ganda, numerik, dan interpretasi grafik.
+
+Namun, tetap ajarkan proses berpikir melalui worked examples.
+
+---
+
+# 9. Mastery Engine: kalibrasi ulang
+
+Periksa `src/lib/mastery.ts`.
+
+Saat ini sistem menggunakan:
+- Akurasi.
+- Konsistensi.
+- Cakupan difficulty.
+- Variasi tipe soal.
+- Checkpoint.
+
+Pertahankan prinsip multi-evidence, tetapi evaluasi ulang bobot dan logikanya.
+
+Saya menemukan kemungkinan masalah: satu topik yang hanya mempunyai satu soal medium secara teoritis tidak dapat mencapai skor maksimum mastery karena cakupan difficulty dan variasi pertanyaan terlalu kecil.
+
+Selain itu, pengulangan soal identik tidak boleh dianggap sebagai bukti penguasaan yang setara dengan kemampuan menyelesaikan soal baru.
+
+### Persyaratan revisi
+
+1. Mastery harus mengukur kompetensi, bukan sekadar jumlah percobaan.
+2. Jangan menghukum pengguna karena belum tersedianya variasi soal.
+3. Repeated question tidak boleh memberikan bukti mastery berlebihan.
+4. Checkpoint harus menggunakan ambang kelulusan yang terukur.
+5. Satu jawaban benar tidak boleh otomatis dianggap sebagai keberhasilan seluruh checkpoint.
+6. Topik kompleks dapat memiliki mastery per subtopik.
+7. Pengguna harus bisa melihat alasan mengapa suatu materi belum berstatus Mastered.
+
+Pisahkan:
+- Learning Progress.
+- Practice Performance.
+- Competency Mastery.
+- Retention.
+
+Pastikan spaced repetition berfungsi secara masuk akal.
+
+Error classification juga harus diperbaiki. Jangan otomatis menyimpulkan kesalahan konseptual atau manajemen waktu hanya berdasarkan durasi pengerjaan. Gunakan informasi dari jawaban, tipe soal, dan pola kesalahan.
+
+---
+
+# 10. Mathematical Validation dan Testing
+
+Ini merupakan bagian wajib.
+
+Jangan menganggap grafik sudah benar hanya karena grafik berhasil dirender.
+
+Setiap visualisasi harus diuji terhadap rumus matematis.
+
+Contoh:
+- Grafik fungsi harus sesuai dengan fungsi yang ditampilkan.
+- Akar parabola harus konsisten dengan diskriminan.
+- Determinan matriks harus sama dengan perhitungan matematis.
+- Grafik turunan harus konsisten dengan hasil diferensiasi.
+- Jumlah Riemann harus mendekati integral yang benar.
+- Satuan sudut harus konsisten.
+- Feasible region harus mematuhi seluruh kendala.
+- Jawaban soal harus cocok dengan pembahasan.
+
+### Automated tests
+
+Perluas `academy.test.ts` dengan pengujian:
+- Topic coverage.
+- Unique lesson IDs.
+- Lesson-to-question mapping.
+- Visualization registry completeness.
+- Formula calculation.
+- Boundary conditions.
+- Mastery thresholds.
+- Checkpoint pass conditions.
+- Question answer validation.
+- Worked example consistency.
+
+Buat test cases untuk nilai ekstrem, nilai nol, nilai negatif, nilai pecahan, serta domain yang tidak valid sesuai karakteristik masing-masing rumus.
+
+Untuk visualisasi, gunakan deterministic math functions agar kalkulasi dapat diuji terpisah dari komponen UI.
+
+Jika ada hasil pengujian yang gagal, perbaiki sebelum menyatakan revisi selesai.
+
+---
+
+# 11. Technical Architecture
+
+Pertahankan teknologi dan arsitektur proyek selama masih layak.
+
+Repository sekarang menggunakan React, TypeScript, Vite, Tailwind, KaTeX, dan Recharts.
+
+Jangan mengganti seluruh stack hanya demi preferensi teknologi.
+
+Namun, pecah `MathLabs.tsx` menjadi komponen modular agar lebih mudah dikembangkan dan diuji.
+
+Contoh:
+
+```text
+components/
+└── visualizations/
+    └── math/
+        ├── AbsoluteValueLab.tsx
+        ├── MatrixLab.tsx
+        ├── LogarithmLab.tsx
+        ├── SequenceSeriesLab.tsx
+        ├── QuadraticLab.tsx
+        ├── FunctionLab.tsx
+        ├── LimitLab.tsx
+        ├── PolynomialLab.tsx
+        ├── DerivativeLab.tsx
+        ├── TransformLab.tsx
+        ├── VectorLab.tsx
+        ├── LinearProgrammingLab.tsx
+        ├── TrigonometryLab.tsx
+        ├── GeometryLab.tsx
+        ├── IntegralLab.tsx
+        └── QuantitativeLab.tsx
+```
+
+Gunakan reusable components untuk:
+- Sliders.
+- Coordinate systems.
+- Axes and grids.
+- Function plotting.
+- Math formula display.
+- Legends.
+- Annotation.
+- Interactive controls.
+
+Namun, jangan mengorbankan kekhususan setiap topik hanya demi penggunaan komponen bersama.
+
+Buat data model yang mendukung:
+- Topic.
+- Subtopic.
+- Unit.
+- MicroLesson.
+- Learning Objective.
+- Visualization.
+- Worked Example.
+- Question.
+- Mastery Record.
+- Source Reference.
+
+Seluruh progres yang sudah tersimpan harus dipertahankan selama migrasi data.
+
+Jika ada perubahan schema, implementasikan migrasi yang aman.
+
+---
+
+# 12. Design dan Learning Experience
+
+Pertahankan design language IE ITS Academy yang sudah ada.
+
+Fokus peningkatan:
+- Lesson readability.
+- Interactive mathematics.
+- Formula typography.
+- Visual hierarchy.
+- Smooth lesson transitions.
+- Clear learning progression.
+- Mobile responsiveness.
+- Meaningful feedback.
+
+Pengguna harus dapat mengakses materi tanpa merasa sedang membaca buku digital yang dipindahkan mentah-mentah ke browser.
+
+Pecah teori menjadi bagian kecil.
+
+Gunakan visualisasi di antara penjelasan untuk memperkuat pemahaman.
+
+Sediakan checkpoint singkat setelah satu konsep selesai.
+
+Jangan terlalu sering memutus alur pembelajaran dengan pop-up atau reward animation.
+
+Jaga pengalaman agar tetap menyenangkan tetapi tidak kekanak-kanakan.
+
+---
+
+# 13. Batasan implementasi dan prioritas
+
+Pekerjaan ini merupakan tahap pengembangan instrumen pembelajaran.
+
+Jangan:
+- Mengubah seluruh identitas IE ITS Academy.
+- Membuat ulang enam dunia.
+- Mengubah jadwal belajar pengguna tanpa instruksi.
+- Mengubah isi mata pelajaran lain.
+- Menghapus progres pengguna.
+- Mengganti seluruh arsitektur tanpa alasan.
+- Mengarang konten guidebook yang belum diberikan.
+- Menandai materi sebagai terverifikasi tanpa validasi.
+
+Prioritas pengerjaan:
+
+**Phase 1: Audit and Curriculum Architecture**
+- Periksa seluruh implementasi Matematika.
+- Rekonstruksi taxonomy 16 topik.
+- Bentuk struktur subtopik dan lesson.
+- Persiapkan source traceability untuk guidebook.
+
+**Phase 2: Lesson Engine**
+- Perbaiki generic lesson generator.
+- Perbaiki LessonRunner.
+- Implementasikan lesson-specific examples.
+- Perbaiki question assignments.
+
+**Phase 3: Visualization Engineering**
+- Pecah MathLabs menjadi modul.
+- Perbaiki visualisasi yang sudah ada.
+- Tambahkan visualisasi yang belum tersedia.
+- Uji kebenaran matematis.
+
+**Phase 4: Question Bank and Mastery**
+- Perluas bank soal berdasarkan materi yang tersedia.
+- Susun distribusi kesulitan.
+- Perbaiki mastery engine.
+- Kalibrasi checkpoint.
+
+**Phase 5: Validation**
+- Automated testing.
+- Mathematical testing.
+- UI testing.
+- Responsive testing.
+- Persistence testing.
+
+Jangan mengorbankan kualitas pembelajaran demi menyelesaikan semua fitur secara terburu-buru.
+
+Apabila guidebook belum tersedia, bangun infrastruktur dan lakukan koreksi terhadap masalah matematis yang sudah dapat dipastikan. Tandai konten yang masih memerlukan verifikasi guidebook.
+
+---
+
+# 14. Hasil akhir yang saya harapkan
+
+Setelah revisi, Mathematics World harus mempunyai karakter seperti berikut:
+
+Saya membuka dunia Matematika.
+
+Saya melihat jalur pembelajaran yang terstruktur dari satu unit ke unit lainnya.
+
+Saya memilih topik Matriks.
+
+Saya tidak langsung disuruh menghafal determinan. Saya belajar mengenali elemen dan ordo matriks, bereksperimen dengan operasi matriks, memahami determinan, kemudian mempelajari invers.
+
+Setiap konsep memiliki visualisasi yang relevan.
+
+Saya mempelajari contoh, menyelesaikan latihan, memperoleh feedback, dan melanjutkan ke tantangan yang lebih sulit.
+
+Sistem mengingat kesalahan saya dan memberikan review ketika diperlukan.
+
+Ketika saya selesai, saya mengetahui kompetensi mana yang sudah dikuasai dan mana yang masih perlu diperbaiki.
+
+Kemudian saya masuk ke Competitive Arena untuk menguji kemampuan tersebut dalam kondisi yang lebih menyerupai kompetisi.
+
+**Mathematics World harus menjadi lingkungan belajar matematika yang interaktif, concept-driven, visually rich, dan competition-ready.**
+
+Mulailah dengan menginspeksi repository aktual, dokumentasikan temuan, kemudian implementasikan revisi secara langsung.
+
+Jangan berhenti pada laporan atau proposal.
+
+Setelah pekerjaan selesai, berikan laporan:
+1. Perubahan arsitektur.
+2. Perubahan kurikulum.
+3. Lesson yang berhasil dibuat.
+4. Visualisasi yang diperbaiki dan ditambahkan.
+5. Perubahan bank soal.
+6. Perubahan mastery engine.
+7. Hasil seluruh automated tests.
+8. Bagian yang masih menunggu guidebook.
+9. Risiko atau pekerjaan yang belum selesai.
+
+Ingat: saya akan mengirimkan guidebook lengkap materi Matematika dan pembahasannya pada tahap berikutnya. Persiapkan sistem agar integrasinya mudah, akurat, dan dapat ditelusuri.
+
+**Kualitas materi dan pemahaman pengguna adalah ukuran keberhasilan utama, bukan banyaknya halaman atau komponen yang berhasil dibuat.**

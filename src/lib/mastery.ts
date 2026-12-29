@@ -57,6 +57,9 @@ export function createEmptyMastery(topicId: string, worldId: WorldId): MasteryRe
     lessonsCompleted: [],
     difficultySeen: [],
     questionTypesSeen: [],
+    distinctQuestionsSeen: [],
+    distinctQuestionsCorrect: [],
+    masteryBlockers: [],
     lastReviewedAt: null,
     nextReviewAt: null,
     easeFactor: 2.5,
@@ -65,15 +68,22 @@ export function createEmptyMastery(topicId: string, worldId: WorldId): MasteryRe
   };
 }
 
+export interface MasteryAvailability {
+  availableDifficulties?: Difficulty[];
+  availableTypes?: QuestionType[];
+  totalAvailableQuestions?: number;
+}
+
 /**
  * Multi-evidence mastery calculation (not just raw accuracy %).
- * Factors: accuracy (35%), consistency/streak (15%), difficulty breadth (20%),
- * question type variety (10%), checkpoint completion (20%).
+ * Factors: accuracy (30%), consistency/streak (15%), difficulty breadth (20%),
+ * question type variety (10%), distinct question coverage (5%), checkpoint pass (20%).
  */
 export function computeMasteryScoreAndStatus(
   record: MasteryRecord,
-  totalLessonsInTopic: number
-): { score: number; status: MasteryStatus; stars: 0 | 1 | 2 | 3 } {
+  totalLessonsInTopic: number,
+  availability?: MasteryAvailability
+): { score: number; status: MasteryStatus; stars: 0 | 1 | 2 | 3; blockers: string[] } {
   const hasLessonProgress = record.lessonsCompleted.length > 0;
   const lessonRatio =
     totalLessonsInTopic > 0
@@ -81,40 +91,80 @@ export function computeMasteryScoreAndStatus(
       : 0;
 
   if (record.attempts === 0 && !hasLessonProgress) {
-    return { score: 0, status: 'not_started', stars: 0 };
+    return { score: 0, status: 'not_started', stars: 0, blockers: ['Belum ada lesson atau latihan yang dikerjakan'] };
   }
 
   const accuracy = record.attempts > 0 ? record.correct / record.attempts : 0;
+  const distinctCorrectCount = record.distinctQuestionsCorrect?.length ?? record.correct;
+  const repeatPenaltyFactor =
+    record.correct > 0 && distinctCorrectCount < record.correct
+      ? Math.max(0.75, 0.75 + 0.25 * (distinctCorrectCount / record.correct))
+      : 1;
+  const weightedAccuracy = accuracy * repeatPenaltyFactor;
+
   const consistency = Math.min(1, record.streak / 4);
+
   const difficultyWeight: Record<Difficulty, number> = {
     easy: 0.25,
     medium: 0.35,
     hard: 0.25,
     advanced: 0.15,
   };
-  const diffScore = Math.min(
-    1,
-    record.difficultySeen.reduce((acc, d) => acc + difficultyWeight[d], 0)
-  );
-  const varietyScore = Math.min(1, record.questionTypesSeen.length / 2);
+  const maxAvailDiffWeight =
+    availability?.availableDifficulties && availability.availableDifficulties.length > 0
+      ? availability.availableDifficulties.reduce((acc, d) => acc + difficultyWeight[d], 0)
+      : 1;
+  const rawDiffWeight = record.difficultySeen.reduce((acc, d) => acc + difficultyWeight[d], 0);
+  const diffScore = Math.min(1, maxAvailDiffWeight > 0 ? rawDiffWeight / maxAvailDiffWeight : 0);
+
+  const targetTypeCount =
+    availability?.availableTypes && availability.availableTypes.length > 0
+      ? Math.min(2, availability.availableTypes.length)
+      : 2;
+  const varietyScore = Math.min(1, record.questionTypesSeen.length / Math.max(1, targetTypeCount));
+
+  const targetDistinct =
+    availability?.totalAvailableQuestions && availability.totalAvailableQuestions > 0
+      ? Math.min(4, availability.totalAvailableQuestions)
+      : 3;
+  const distinctRatio = Math.min(1, distinctCorrectCount / Math.max(1, targetDistinct));
+
   const checkpointScore = record.checkpointPassed ? 1 : 0;
 
   const rawScore =
     record.attempts === 0
       ? Math.round(lessonRatio * 20)
       : Math.round(
-          (accuracy * 0.35 +
+          (weightedAccuracy * 0.3 +
             consistency * 0.15 +
             diffScore * 0.2 +
             varietyScore * 0.1 +
+            distinctRatio * 0.05 +
             checkpointScore * 0.2) *
             100
         );
 
   const score = Math.max(0, Math.min(100, rawScore));
 
+  const blockers: string[] = [];
+  if (record.attempts < 3) blockers.push(`Kerjakan minimal 3 percobaan soal (${record.attempts}/3)`);
+  if (accuracy < 0.8) blockers.push(`Tingkatkan akurasi menjadi ≥80% (saat ini ${Math.round(accuracy * 100)}%)`);
+  if (!record.checkpointPassed) blockers.push('Lulus checkpoint topik dengan skor ≥70%');
+  if (distinctCorrectCount < Math.min(2, targetDistinct)) {
+    blockers.push('Jawab benar minimal 2 soal berbeda (hindari mengulang soal identik)');
+  }
+  if (score < 85 && blockers.length === 0) {
+    blockers.push(`Perluas variasi kesulitan atau tipe soal (skor bukti ${score}/85)`);
+  }
+
   let status: MasteryStatus;
-  if (score >= 85 && record.checkpointPassed && record.attempts >= 3 && accuracy >= 0.8) {
+  if (
+    score >= 85 &&
+    record.checkpointPassed &&
+    record.attempts >= 3 &&
+    accuracy >= 0.8 &&
+    distinctCorrectCount >= Math.min(2, targetDistinct)
+  ) {
     status = 'mastered';
   } else if (score >= 68 && record.attempts >= 2) {
     status = 'proficient';
@@ -131,21 +181,26 @@ export function computeMasteryScoreAndStatus(
   else if (status === 'proficient' || status === 'developing') stars = 2;
   else if (status === 'practicing' || hasLessonProgress) stars = 1;
 
-  return { score, status, stars };
+  return { score, status, stars, blockers: status === 'mastered' ? [] : blockers };
 }
 
 /**
  * Updates a MasteryRecord after answering a question, applying SM-2-inspired spaced repetition.
+ * Note: single correct checkpoint answer no longer unconditionally marks checkpointPassed when
+ * `deferCheckpointEval` is true (LessonRunner commits checkpoint pass based on full session score).
  */
 export function applyAttemptToMastery(
   prev: MasteryRecord,
   params: {
+    questionId?: string;
     correct: boolean;
     difficulty: Difficulty;
     questionType: QuestionType;
     responseTimeMs: number;
     isCheckpoint?: boolean;
+    deferCheckpointEval?: boolean;
     totalLessonsInTopic: number;
+    availability?: MasteryAvailability;
     now?: number;
   }
 ): MasteryRecord {
@@ -162,6 +217,17 @@ export function applyAttemptToMastery(
     ? prev.questionTypesSeen
     : [...prev.questionTypesSeen, params.questionType];
 
+  const prevDistinctSeen = prev.distinctQuestionsSeen ?? [];
+  const prevDistinctCorrect = prev.distinctQuestionsCorrect ?? [];
+  const distinctQuestionsSeen =
+    params.questionId && !prevDistinctSeen.includes(params.questionId)
+      ? [...prevDistinctSeen, params.questionId]
+      : prevDistinctSeen;
+  const distinctQuestionsCorrect =
+    params.questionId && params.correct && !prevDistinctCorrect.includes(params.questionId)
+      ? [...prevDistinctCorrect, params.questionId]
+      : prevDistinctCorrect;
+
   // SM-2 adapted interval update
   let easeFactor = prev.easeFactor;
   let intervalDays = prev.intervalDays;
@@ -176,7 +242,9 @@ export function applyAttemptToMastery(
   }
 
   const nextReviewAt = now + Math.round(intervalDays * DAY_MS);
-  const checkpointPassed = prev.checkpointPassed || (Boolean(params.isCheckpoint) && params.correct);
+  const checkpointPassed =
+    prev.checkpointPassed ||
+    (!params.deferCheckpointEval && Boolean(params.isCheckpoint) && params.correct);
 
   const updated: MasteryRecord = {
     ...prev,
@@ -185,6 +253,8 @@ export function applyAttemptToMastery(
     streak,
     difficultySeen,
     questionTypesSeen,
+    distinctQuestionsSeen,
+    distinctQuestionsCorrect,
     checkpointPassed,
     lastReviewedAt: now,
     nextReviewAt,
@@ -193,21 +263,23 @@ export function applyAttemptToMastery(
     totalStudySeconds: prev.totalStudySeconds + Math.max(5, Math.min(600, Math.round(params.responseTimeMs / 1000))),
   };
 
-  const { score, status, stars } = computeMasteryScoreAndStatus(
+  const { score, status, stars, blockers } = computeMasteryScoreAndStatus(
     updated,
-    params.totalLessonsInTopic
+    params.totalLessonsInTopic,
+    params.availability
   );
-  return { ...updated, score, status, stars };
+  return { ...updated, score, status, stars, masteryBlockers: blockers };
 }
 
 /**
- * Classifies likely error category, upgrading to `time_management` if user took > 150s on a wrong answer.
+ * Classifies likely error category honestly.
+ * Only flags `time_management` when response exceeded 180s without masking strong error tags prematurely.
  */
 export function classifyMistake(
   defaultCategory: ErrorCategory,
   responseTimeMs: number
 ): ErrorCategory {
-  if (responseTimeMs > 150_000) {
+  if (responseTimeMs > 180_000) {
     return 'time_management';
   }
   return defaultCategory;

@@ -2,7 +2,9 @@ import { useEffect, useState, useCallback } from 'react';
 import {
   BarChart3,
   BookOpen,
+  Calendar,
   Compass,
+  Flame,
   Home,
   Settings,
   Swords,
@@ -35,12 +37,12 @@ import { AnalyticsView } from './components/views/AnalyticsView';
 import { SettingsView } from './components/views/SettingsView';
 
 const NAV_ITEMS: { id: NavSection; label: string; icon: typeof Home }[] = [
-  { id: 'home', label: 'Home', icon: Home },
-  { id: 'worlds', label: 'Six Worlds', icon: Compass },
-  { id: 'practice', label: 'Practice', icon: BookOpen },
+  { id: 'home', label: 'Hari Ini', icon: Home },
+  { id: 'worlds', label: 'Jalur Belajar', icon: Compass },
+  { id: 'practice', label: 'Latihan', icon: BookOpen },
   { id: 'arena', label: 'Arena', icon: Swords },
-  { id: 'analytics', label: 'Analytics', icon: BarChart3 },
-  { id: 'settings', label: 'Settings', icon: Settings },
+  { id: 'analytics', label: 'Statistik', icon: BarChart3 },
+  { id: 'settings', label: 'Pengaturan', icon: Settings },
 ];
 
 function evaluateAchievements(state: AcademyState): string[] {
@@ -85,7 +87,6 @@ export default function App() {
   useEffect(() => {
     loadAcademyState().then((loaded) => {
       if (loaded) {
-        // Ensure all 65 topics exist in mastery map if upgrading
         const mergedMastery = { ...loaded.mastery };
         for (const t of ALL_TOPICS) {
           if (!mergedMastery[t.id]) {
@@ -103,6 +104,12 @@ export default function App() {
     void saveAcademyState(state);
   }, [state, hydrated]);
 
+  const handleNavigate = useCallback((section: NavSection) => {
+    setActiveLesson(null);
+    setActiveNav(section);
+    window.scrollTo({ top: 0 });
+  }, []);
+
   const handleOpenLesson = useCallback((worldId: WorldId, topicId: string, lessonId: string) => {
     setSelectedWorldId(worldId);
     setActiveLesson({ worldId, topicId, lessonId });
@@ -119,11 +126,18 @@ export default function App() {
       responseTimeMs: number;
       errorCategory?: ErrorCategory;
       isCheckpoint?: boolean;
+      deferCheckpointEval?: boolean;
       source?: AttemptRecord['source'];
     }) => {
       const q = ALL_QUESTIONS.find((item) => item.id === payload.questionId);
       const topic = getTopicById(payload.topicId);
       if (!q || !topic) return;
+      const topicQs = ALL_QUESTIONS.filter((item) => item.topicId === payload.topicId);
+      const availability = {
+        availableDifficulties: Array.from(new Set(topicQs.map((item) => item.difficulty))),
+        availableTypes: Array.from(new Set(topicQs.map((item) => item.type))),
+        totalAvailableQuestions: topicQs.length,
+      };
 
       const today = getJakartaDateString();
       const attempt: AttemptRecord = {
@@ -142,12 +156,15 @@ export default function App() {
       setState((prev) => {
         const prevMastery = prev.mastery[payload.topicId] ?? createEmptyMastery(payload.topicId, payload.worldId);
         const updatedMastery = applyAttemptToMastery(prevMastery, {
+          questionId: payload.questionId,
           correct: payload.correct,
           difficulty: q.difficulty,
           questionType: q.type,
           responseTimeMs: payload.responseTimeMs,
           isCheckpoint: payload.isCheckpoint,
+          deferCheckpointEval: payload.deferCheckpointEval,
           totalLessonsInTopic: topic.lessons.length,
+          availability,
         });
 
         const xpGain = payload.correct ? 15 : 5;
@@ -195,24 +212,49 @@ export default function App() {
       worldId: WorldId;
       xpReward: number;
       studyMinutes: number;
+      isCheckpoint?: boolean;
+      checkpointPassed?: boolean;
+      checkpointAccuracy?: number;
+      checkpointAttemptCount?: number;
     }) => {
       const topic = getTopicById(payload.topicId);
       if (!topic) return;
+      const topicQs = ALL_QUESTIONS.filter((item) => item.topicId === payload.topicId);
+      const availability = {
+        availableDifficulties: Array.from(new Set(topicQs.map((item) => item.difficulty))),
+        availableTypes: Array.from(new Set(topicQs.map((item) => item.type))),
+        totalAvailableQuestions: topicQs.length,
+      };
       const today = getJakartaDateString();
 
       setState((prev) => {
         const prevM = prev.mastery[payload.topicId] ?? createEmptyMastery(payload.topicId, payload.worldId);
+        const shouldMarkLessonDone = !payload.isCheckpoint || Boolean(payload.checkpointPassed);
         const already = prevM.lessonsCompleted.includes(payload.lessonId);
-        const lessonsCompleted = already
-          ? prevM.lessonsCompleted
-          : [...prevM.lessonsCompleted, payload.lessonId];
+        const lessonsCompleted =
+          already || !shouldMarkLessonDone
+            ? prevM.lessonsCompleted
+            : [...prevM.lessonsCompleted, payload.lessonId];
         const updatedM = {
           ...prevM,
           lessonsCompleted,
+          checkpointPassed: prevM.checkpointPassed || Boolean(payload.checkpointPassed),
+          lastCheckpointAccuracy:
+            payload.checkpointAccuracy !== undefined
+              ? payload.checkpointAccuracy
+              : prevM.lastCheckpointAccuracy,
+          lastCheckpointAttemptCount:
+            payload.checkpointAttemptCount !== undefined
+              ? payload.checkpointAttemptCount
+              : prevM.lastCheckpointAttemptCount,
           lastReviewedAt: Date.now(),
           totalStudySeconds: prevM.totalStudySeconds + payload.studyMinutes * 60,
         };
-        const { score, status, stars } = computeMasteryScoreAndStatus(updatedM, topic.lessons.length);
+        const { score, status, stars, blockers } = computeMasteryScoreAndStatus(
+          updatedM,
+          topic.lessons.length,
+          availability
+        );
 
         const prevDay = prev.dailyActivity[today] ?? {
           date: today,
@@ -223,9 +265,10 @@ export default function App() {
           xpEarned: 0,
         };
 
+        const xpDelta = already || !shouldMarkLessonDone ? 10 : payload.xpReward;
         const nextProfile = {
           ...bumpStreak(prev.profile, today),
-          xp: prev.profile.xp + (already ? 10 : payload.xpReward),
+          xp: prev.profile.xp + xpDelta,
         };
 
         const nextState: AcademyState = {
@@ -233,15 +276,15 @@ export default function App() {
           profile: nextProfile,
           mastery: {
             ...prev.mastery,
-            [payload.topicId]: { ...updatedM, score, status, stars },
+            [payload.topicId]: { ...updatedM, score, status, stars, masteryBlockers: blockers },
           },
           dailyActivity: {
             ...prev.dailyActivity,
             [today]: {
               ...prevDay,
               studyMinutes: prevDay.studyMinutes + payload.studyMinutes,
-              lessonsCompleted: prevDay.lessonsCompleted + (already ? 0 : 1),
-              xpEarned: prevDay.xpEarned + (already ? 10 : payload.xpReward),
+              lessonsCompleted: prevDay.lessonsCompleted + (already || !shouldMarkLessonDone ? 0 : 1),
+              xpEarned: prevDay.xpEarned + xpDelta,
             },
           },
         };
@@ -324,6 +367,7 @@ export default function App() {
 
         const prevM = nextMastery[q.topicId] ?? createEmptyMastery(q.topicId, q.worldId);
         nextMastery[q.topicId] = applyAttemptToMastery(prevM, {
+          questionId: qId,
           correct,
           difficulty: q.difficulty,
           questionType: q.type,
@@ -394,7 +438,12 @@ export default function App() {
     setState(createInitialAcademyState());
   }, []);
 
-  const daysLeft = getDaysUntil(state.profile.targetCompetitionDate);
+  const today = getJakartaDateString();
+  const todayXP = state.dailyActivity[today]?.xpEarned ?? 0;
+  const dailyXpTarget = Math.max(30, state.profile.dailyGoalMinutes);
+  const dailyGoalPct = Math.min(100, Math.round((todayXP / dailyXpTarget) * 100));
+  const daysLeft = getDaysUntil(state.profile.targetCompetitionDate, today);
+
   const currentTopic = activeLesson ? getTopicById(activeLesson.topicId) : undefined;
   const currentLesson = currentTopic?.lessons.find((l) => l.id === activeLesson?.lessonId);
   const nextLessonObj =
@@ -402,25 +451,55 @@ export default function App() {
       ? currentTopic.lessons.find((l) => l.order === currentLesson.order + 1)
       : undefined;
 
+  // Distraction-free lesson runner mode (like Brilliant / Love Math screens 4-6)
+  if (hydrated && activeLesson && currentTopic && currentLesson) {
+    return (
+      <div className="min-h-screen bg-[#E5EDF8] text-slate-900">
+        <LessonRunner
+          key={currentLesson.id}
+          topic={currentTopic}
+          lesson={currentLesson}
+          onExit={() => {
+            setActiveLesson(null);
+            window.scrollTo({ top: 0 });
+          }}
+          onRecordAttempt={(p) => handleRecordAttempt({ ...p, source: 'lesson' })}
+          onCompleteLesson={handleCompleteLesson}
+          onNextLesson={
+            nextLessonObj
+              ? () => handleOpenLesson(currentTopic.worldId, currentTopic.id, nextLessonObj.id)
+              : undefined
+          }
+        />
+      </div>
+    );
+  }
+
   return (
-    <div className="min-h-screen bg-[#F7F8FA] text-[#111827] flex flex-col lg:flex-row">
-      {/* Desktop Left Sidebar */}
-      <aside className="hidden lg:flex lg:w-60 lg:shrink-0 lg:flex-col lg:border-r lg:border-slate-200 lg:bg-white lg:sticky lg:top-0 lg:h-screen">
-        <div className="px-6 py-5 border-b border-slate-100">
+    <div className="min-h-screen text-slate-900 flex flex-col lg:flex-row">
+      {/* Tinted Sky-Slate Left Sidebar (balances 60-30-10 vs pure white cards) */}
+      <aside className="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:border-r lg:border-[#CBD8EC] lg:bg-[#EEF3FB] lg:sticky lg:top-0 lg:h-screen">
+        <div className="px-5 py-5 border-b border-[#DCE6F5]">
           <button
             type="button"
-            onClick={() => {
-              setActiveLesson(null);
-              setActiveNav('home');
-            }}
-            className="text-left"
+            onClick={() => handleNavigate('home')}
+            className="flex items-center gap-3 text-left focus-visible:outline-2 w-full"
           >
-            <div className="font-display text-lg font-extrabold tracking-tight text-slate-900 whitespace-nowrap">
-              IE ITS Academy
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] text-white font-display font-bold text-lg shadow-sm">
+              IE
+            </div>
+            <div className="min-w-0">
+              <div className="font-display text-base font-bold tracking-tight text-slate-900 truncate">
+                IE ITS Academy
+              </div>
+              <div className="text-[11px] font-medium text-slate-600 truncate">
+                Belajar visual interaktif
+              </div>
             </div>
           </button>
         </div>
-        <nav className="flex-1 space-y-1 p-3" aria-label="Navigasi utama">
+
+        <nav className="flex-1 space-y-1.5 px-3.5 py-4" aria-label="Navigasi utama">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = activeNav === item.id;
@@ -428,68 +507,95 @@ export default function App() {
               <button
                 key={item.id}
                 type="button"
-                onClick={() => {
-                  setActiveLesson(null);
-                  setActiveNav(item.id);
-                }}
-                className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors whitespace-nowrap ${
+                onClick={() => handleNavigate(item.id)}
+                className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all whitespace-nowrap ${
                   active
-                    ? 'bg-blue-50 text-blue-800'
-                    : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                    ? 'bg-[#2563EB] text-white border border-[#1D4ED8] shadow-[0_3px_10px_rgba(37,99,235,0.22)]'
+                    : 'border border-transparent text-slate-700 hover:bg-white/80 hover:text-slate-900'
                 }`}
               >
-                <Icon className="h-4 w-4 shrink-0" />
+                <Icon
+                  className={`h-4 w-4 shrink-0 ${
+                    active ? 'text-white' : 'text-slate-500'
+                  }`}
+                />
                 <span>{item.label}</span>
               </button>
             );
           })}
         </nav>
-        <div className="border-t border-slate-100 p-4 text-xs text-slate-500 space-y-1">
-          <div className="font-medium text-slate-700">IE ITS 22nd 2027</div>
-          <div className="font-mono tabular-nums">{daysLeft >= 0 ? daysLeft : 0} hari tersisa · WIB</div>
+
+        {/* Bottom Warm Streak & Daily Target Card */}
+        <div className="px-3.5 pb-5 space-y-3">
+          <div className="rounded-2xl border border-[#F59E0B]/60 bg-gradient-to-br from-[#FEF3C7] to-[#FFF9EB] p-3.5 space-y-2.5 shadow-xs">
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-400/25 border border-amber-300 text-amber-700">
+                <Flame className="h-5 w-5 fill-amber-500 text-amber-600" />
+              </div>
+              <div className="min-w-0">
+                <div className="font-display text-sm font-bold text-slate-900 tabular-nums">
+                  {state.profile.currentStreak} hari beruntun
+                </div>
+                <div className="text-[11px] font-semibold text-amber-900 font-mono tabular-nums">
+                  {todayXP} / {dailyXpTarget} XP hari ini
+                </div>
+              </div>
+            </div>
+            <div className="h-2 w-full rounded-full bg-amber-900/15 overflow-hidden">
+              <div
+                className="h-full rounded-full bg-[#16A34A] transition-all"
+                style={{ width: `${dailyGoalPct}%` }}
+              />
+            </div>
+          </div>
+
+          <div className="space-y-1.5 rounded-xl bg-white/75 border border-[#D4E0F2] px-3 py-2.5 text-xs text-slate-600">
+            <div className="flex items-center justify-between font-semibold">
+              <span>IE ITS 22nd 2027</span>
+              <span className="font-mono tabular-nums font-bold text-amber-700">
+                {daysLeft >= 0 ? daysLeft : 0} hari lagi
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => handleNavigate('settings')}
+              className="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#2563EB] transition-colors font-semibold"
+            >
+              <Calendar className="h-3.5 w-3.5" />
+              Atur jadwal &amp; target
+            </button>
+          </div>
         </div>
       </aside>
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Clean Mobile Header */}
-        <header className="flex items-center justify-between gap-4 border-b border-slate-200 bg-white px-4 py-3 lg:hidden sticky top-0 z-20">
+        <header className="flex items-center justify-between gap-4 border-b border-[#CBD8EC] bg-[#EEF3FB]/95 backdrop-blur-sm px-4 py-3 lg:hidden sticky top-0 z-20">
           <button
             type="button"
-            onClick={() => {
-              setActiveLesson(null);
-              setActiveNav('home');
-            }}
-            className="font-display text-base font-extrabold tracking-tight text-slate-900 whitespace-nowrap"
+            onClick={() => handleNavigate('home')}
+            className="flex items-center gap-2.5 whitespace-nowrap"
           >
-            IE ITS Academy
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2563EB] text-white font-display font-bold text-sm">
+              IE
+            </div>
+            <span className="font-display text-base font-bold tracking-tight text-slate-900">
+              IE ITS Academy
+            </span>
           </button>
-          <span className="font-mono text-xs tabular-nums text-slate-600 whitespace-nowrap">
+          <span className="font-mono text-xs font-bold tabular-nums text-amber-700 whitespace-nowrap">
             {daysLeft >= 0 ? daysLeft : 0} hari lagi
           </span>
         </header>
 
-        <main className="flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-8 pb-24 lg:pb-12 max-w-6xl w-full mx-auto">
+        <main className="flex-1 px-4 py-6 sm:px-8 lg:px-10 lg:py-8 pb-24 lg:pb-12 max-w-[1220px] w-full mx-auto">
           {!hydrated ? (
-            <div className="py-16 text-center text-sm text-slate-500">Memuat progres belajar...</div>
-          ) : activeLesson && currentTopic && currentLesson ? (
-            <LessonRunner
-              key={currentLesson.id}
-              topic={currentTopic}
-              lesson={currentLesson}
-              onExit={() => setActiveLesson(null)}
-              onRecordAttempt={(p) => handleRecordAttempt({ ...p, source: 'lesson' })}
-              onCompleteLesson={handleCompleteLesson}
-              onNextLesson={
-                nextLessonObj
-                  ? () => handleOpenLesson(currentTopic.worldId, currentTopic.id, nextLessonObj.id)
-                  : undefined
-              }
-            />
+            <div className="py-20 text-center text-sm text-slate-600">Memuat progres belajar...</div>
           ) : activeNav === 'home' ? (
             <HomeView
               state={state}
-              onNavigate={setActiveNav}
+              onNavigate={handleNavigate}
               onSelectWorld={(id) => setSelectedWorldId(id)}
               onOpenLesson={handleOpenLesson}
               onUpdateScheduleStatus={handleUpdateScheduleStatus}
@@ -500,11 +606,17 @@ export default function App() {
               selectedWorldId={selectedWorldId}
               onSelectWorld={setSelectedWorldId}
               onOpenLesson={handleOpenLesson}
+              onOpenArena={() => handleNavigate('arena')}
+              onRecordAttempt={(p) => handleRecordAttempt({ ...p, source: p.source ?? 'practice' })}
             />
           ) : activeNav === 'practice' ? (
             <PracticeView state={state} onRecordAttempt={handleRecordAttempt} />
           ) : activeNav === 'arena' ? (
-            <ArenaView state={state} onSaveExamAttempt={handleSaveExamAttempt} />
+            <ArenaView
+              state={state}
+              onSaveExamAttempt={handleSaveExamAttempt}
+              onNavigateToTopic={handleOpenLesson}
+            />
           ) : activeNav === 'analytics' ? (
             <AnalyticsView state={state} onOpenTopic={handleOpenLesson} />
           ) : (
@@ -521,10 +633,10 @@ export default function App() {
         </main>
       </div>
 
-      {/* Compact Mobile Bottom Nav (<= 64px, well under 15% cap) */}
+      {/* Compact Mobile Bottom Nav */}
       <nav
         aria-label="Navigasi seluler"
-        className="fixed bottom-0 inset-x-0 z-20 flex items-center justify-around border-t border-slate-200 bg-white px-1 py-1.5 lg:hidden"
+        className="fixed bottom-0 inset-x-0 z-20 flex items-center justify-around border-t border-[#CBD8EC] bg-[#EEF3FB]/95 backdrop-blur-sm px-1 py-1.5 lg:hidden"
       >
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
@@ -533,16 +645,13 @@ export default function App() {
             <button
               key={item.id}
               type="button"
-              onClick={() => {
-                setActiveLesson(null);
-                setActiveNav(item.id);
-              }}
-              className={`flex flex-col items-center gap-0.5 rounded-md px-2 py-1 text-[10px] font-medium whitespace-nowrap ${
-                active ? 'text-blue-700' : 'text-slate-500'
+              onClick={() => handleNavigate(item.id)}
+              className={`flex flex-col items-center gap-0.5 rounded-lg px-2 py-1 text-[10px] font-semibold whitespace-nowrap transition-colors ${
+                active ? 'text-white bg-[#2563EB] shadow-xs' : 'text-slate-600'
               }`}
             >
               <Icon className="h-4 w-4" />
-              <span>{item.label === 'Six Worlds' ? 'Worlds' : item.label}</span>
+              <span>{item.label === 'Jalur Belajar' ? 'Jalur' : item.label}</span>
             </button>
           );
         })}
