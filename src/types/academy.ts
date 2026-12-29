@@ -37,6 +37,7 @@ export type QuestionType =
 
 export type NavSection =
   | 'home'
+  | 'calendar'
   | 'worlds'
   | 'practice'
   | 'arena'
@@ -357,6 +358,27 @@ export interface MasteryRecord {
   totalStudySeconds: number;
 }
 
+export type ScheduleActivityKind =
+  | 'learning'
+  | 'practice'
+  | 'mock_exam'
+  | 'analysis'
+  | 'remediation'
+  | 'light_practice'
+  | 'recovery'
+  | 'competition';
+
+export type SchedulePhaseId =
+  | 'rest_day'
+  | 'core_learning'
+  | 'consolidation'
+  | 'final_mock'
+  | 'analysis'
+  | 'remediation'
+  | 'light_practice'
+  | 'recovery'
+  | 'competition';
+
 export interface ScheduleItem {
   id: string;
   date: string; // YYYY-MM-DD in Asia/Jakarta
@@ -369,6 +391,15 @@ export interface ScheduleItem {
   progressPct: number;
   notes?: string;
   isUserDefined: boolean;
+  activityKind?: ScheduleActivityKind;
+  phaseId?: SchedulePhaseId;
+  lessonId?: string;
+  competencyGoal?: string;
+  practiceActivity?: string;
+  targetWorlds?: WorldId[];
+  isAdaptiveSlot?: boolean;
+  remediationRank?: 1 | 2 | 3;
+  planKey?: string;
 }
 
 export interface ExamAttempt {
@@ -420,6 +451,11 @@ export interface AchievementDef {
   criteria: string;
 }
 
+export interface PlannerMeta {
+  seededPlanVersion: string;
+  seededAt: number;
+}
+
 export interface AcademyState {
   profile: UserProfile;
   mastery: Record<string, MasteryRecord>;
@@ -428,4 +464,5 @@ export interface AcademyState {
   examAttempts: ExamAttempt[];
   dailyActivity: Record<string, DailyActivity>;
   activeLessonRef: { worldId: WorldId; topicId: string; lessonId: string } | null;
+  plannerMeta?: PlannerMeta;
 }

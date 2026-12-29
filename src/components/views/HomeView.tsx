@@ -362,22 +362,22 @@ export function HomeView({
           </div>
         </section>
 
-        {/* User Personal Study Schedule */}
+        {/* User Personal & Strategic Study Schedule */}
         <section className="overflow-hidden rounded-2xl border border-[#CBD8EC] bg-white shadow-[0_2px_10px_rgba(15,23,42,0.04)]">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D5E3F7] bg-[#EEF4FD] px-5 py-4 sm:px-6">
             <div>
               <h3 className="text-base font-bold text-slate-900">Agenda Belajar Hari Ini</h3>
               <p className="text-xs text-slate-600">
-                Sumber agenda pribadi dari pengaturan jadwal IE ITS Anda.
+                Terhubung langsung dengan Pusat Kendali Kalender IE ITS 22nd.
               </p>
             </div>
             <button
               type="button"
-              onClick={() => onNavigate('settings')}
+              onClick={() => onNavigate('calendar')}
               className="inline-flex items-center gap-1.5 rounded-lg border border-[#BFDBFE] bg-white px-3 py-1.5 text-xs font-semibold text-[#1D4ED8] hover:bg-[#EFF6FF] transition-colors whitespace-nowrap"
             >
               <Calendar className="h-3.5 w-3.5" />
-              Atur Jadwal
+              Buka Kalender
             </button>
           </div>
 
@@ -386,18 +386,22 @@ export function HomeView({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-dashed border-[#BFDBFE] bg-[#F1F6FE] p-4">
               <div className="space-y-1">
                 <div className="text-sm font-semibold text-slate-800">
-                  Belum ada agenda untuk hari ini.
+                  {today === '2026-12-29'
+                    ? '29 Desember adalah Hari Bebas (Tanpa Agenda Belajar).'
+                    : 'Belum ada agenda belajar khusus untuk tanggal hari ini.'}
                 </div>
                 <p className="text-xs text-slate-600">
-                  Tambahkan jadwal belajar pribadi di menu Pengaturan agar terpantau setiap hari.
+                  {today === '2026-12-29'
+                    ? 'Rencana pembelajaran utama dimulai 30 Desember 2026. Anda dapat meninjau peta 14 hari di Kalender.'
+                    : 'Buka Kalender Persiapan untuk meninjau fase 30 Des–11 Jan atau menambahkan sesi belajar.'}
                 </p>
               </div>
               <button
                 type="button"
-                onClick={() => onNavigate('settings')}
+                onClick={() => onNavigate('calendar')}
                 className="rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white transition-colors whitespace-nowrap shrink-0"
               >
-                Input Jadwal Hari Ini
+                Lihat Kalender 14 Hari
               </button>
             </div>
           ) : (
@@ -405,12 +409,13 @@ export function HomeView({
               {todaySchedule.map((item) => {
                 const world = WORLD_MAP[item.worldId];
                 const topic = getTopicById(item.topicId);
+                const targetLessonId = item.lessonId ?? topic?.lessons[0]?.id;
                 return (
                   <div
                     key={item.id}
                     className="flex flex-col gap-3 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
                   >
-                    <div className="space-y-1">
+                    <div className="space-y-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
                         <span className="font-bold" style={{ color: world.color }}>
                           {world.shortLabel}
@@ -433,6 +438,9 @@ export function HomeView({
                       <div className="text-sm font-semibold text-slate-900">
                         {item.lessonTitle}
                       </div>
+                      {item.competencyGoal && (
+                        <p className="text-xs text-slate-600 line-clamp-1">{item.competencyGoal}</p>
+                      )}
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
                       <select
@@ -448,19 +456,33 @@ export function HomeView({
                       >
                         <option value="pending">Belum Dimulai</option>
                         <option value="in_progress">Sedang Dikerjakan</option>
-                        <option value="done">Selesai</option>
+                        <option value="done">Selesai Sesi</option>
                       </select>
-                      {topic && (
+                      {item.activityKind === 'mock_exam' ? (
                         <button
                           type="button"
-                          onClick={() =>
-                            onOpenLesson(topic.worldId, topic.id, topic.lessons[0].id)
-                          }
+                          onClick={() => onNavigate('arena')}
+                          className="rounded-lg bg-[#16A34A] hover:bg-[#15803D] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors whitespace-nowrap"
+                        >
+                          Buka Arena
+                        </button>
+                      ) : item.activityKind === 'analysis' ? (
+                        <button
+                          type="button"
+                          onClick={() => onNavigate('analytics')}
+                          className="rounded-lg bg-[#7C3AED] hover:bg-[#6D28D9] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors whitespace-nowrap"
+                        >
+                          Buka Statistik
+                        </button>
+                      ) : topic && targetLessonId ? (
+                        <button
+                          type="button"
+                          onClick={() => onOpenLesson(topic.worldId, topic.id, targetLessonId)}
                           className="rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors whitespace-nowrap"
                         >
                           Buka
                         </button>
-                      )}
+                      ) : null}
                     </div>
                   </div>
                 );
@@ -469,8 +491,17 @@ export function HomeView({
           )}
 
           {unfinishedPast.length > 0 && (
-            <div className="text-xs font-medium text-amber-700">
-              Terdapat <strong>{unfinishedPast.length}</strong> sesi dari hari sebelumnya yang belum selesai.
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-amber-700">
+              <span>
+                Terdapat <strong>{unfinishedPast.length}</strong> sesi dari hari sebelumnya yang belum selesai.
+              </span>
+              <button
+                type="button"
+                onClick={() => onNavigate('calendar')}
+                className="font-semibold text-[#1D4ED8] hover:underline"
+              >
+                Tinjau di Kalender →
+              </button>
             </div>
           )}
           </div>

@@ -34,15 +34,18 @@ import { LessonRunner } from './components/views/LessonRunner';
 import { PracticeView } from './components/views/PracticeView';
 import { ArenaView } from './components/views/ArenaView';
 import { AnalyticsView } from './components/views/AnalyticsView';
+import { CalendarView } from './components/views/CalendarView';
 import { SettingsView } from './components/views/SettingsView';
+import { mergeMissingDefaultSchedule, migrateAcademyStateWithPlanner } from './lib/studyPlanner';
 
-const NAV_ITEMS: { id: NavSection; label: string; icon: typeof Home }[] = [
-  { id: 'home', label: 'Hari Ini', icon: Home },
-  { id: 'worlds', label: 'Jalur Belajar', icon: Compass },
-  { id: 'practice', label: 'Latihan', icon: BookOpen },
-  { id: 'arena', label: 'Arena', icon: Swords },
-  { id: 'analytics', label: 'Statistik', icon: BarChart3 },
-  { id: 'settings', label: 'Pengaturan', icon: Settings },
+const NAV_ITEMS: { id: NavSection; label: string; mobileLabel: string; icon: typeof Home }[] = [
+  { id: 'home', label: 'Hari Ini', mobileLabel: 'Hari Ini', icon: Home },
+  { id: 'calendar', label: 'Kalender', mobileLabel: 'Kalender', icon: Calendar },
+  { id: 'worlds', label: 'Jalur Belajar', mobileLabel: 'Jalur', icon: Compass },
+  { id: 'practice', label: 'Latihan', mobileLabel: 'Latihan', icon: BookOpen },
+  { id: 'arena', label: 'Arena', mobileLabel: 'Arena', icon: Swords },
+  { id: 'analytics', label: 'Statistik', mobileLabel: 'Statistik', icon: BarChart3 },
+  { id: 'settings', label: 'Pengaturan', mobileLabel: 'Atur', icon: Settings },
 ];
 
 function evaluateAchievements(state: AcademyState): string[] {
@@ -83,6 +86,12 @@ export default function App() {
     topicId: string;
     lessonId: string;
   } | null>(null);
+  const [practicePreset, setPracticePreset] = useState<{
+    filter: 'all' | 'due' | WorldId;
+    countHint?: number;
+    nonce: number;
+  } | null>(null);
+  const [arenaPrelimNonce, setArenaPrelimNonce] = useState(0);
 
   useEffect(() => {
     loadAcademyState().then((loaded) => {
@@ -93,7 +102,7 @@ export default function App() {
             mergedMastery[t.id] = createEmptyMastery(t.id, t.worldId);
           }
         }
-        setState({ ...loaded, mastery: mergedMastery });
+        setState(migrateAcademyStateWithPlanner({ ...loaded, mastery: mergedMastery }));
       }
       setHydrated(true);
     });
@@ -114,6 +123,23 @@ export default function App() {
     setSelectedWorldId(worldId);
     setActiveLesson({ worldId, topicId, lessonId });
     setActiveNav('worlds');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleLaunchPractice = useCallback(
+    (preset: { filter: 'all' | 'due' | WorldId; countHint?: number }) => {
+      setPracticePreset({ ...preset, nonce: Date.now() });
+      setActiveLesson(null);
+      setActiveNav('practice');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    []
+  );
+
+  const handleLaunchArenaPrelim = useCallback(() => {
+    setArenaPrelimNonce((n) => n + 1);
+    setActiveLesson(null);
+    setActiveNav('arena');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
@@ -429,6 +455,13 @@ export default function App() {
     setState((prev) => ({ ...prev, schedule: prev.schedule.filter((s) => s.id !== id) }));
   }, []);
 
+  const handleMergeMissingPlan = useCallback(() => {
+    setState((prev) => ({
+      ...prev,
+      schedule: mergeMissingDefaultSchedule(prev.schedule),
+    }));
+  }, []);
+
   const handleUpdateProfile = useCallback((patch: Partial<AcademyState['profile']>) => {
     setState((prev) => ({ ...prev, profile: { ...prev.profile, ...patch } }));
   }, []);
@@ -558,11 +591,11 @@ export default function App() {
             </div>
             <button
               type="button"
-              onClick={() => handleNavigate('settings')}
+              onClick={() => handleNavigate('calendar')}
               className="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#2563EB] transition-colors font-semibold"
             >
               <Calendar className="h-3.5 w-3.5" />
-              Atur jadwal &amp; target
+              Buka kalender persiapan
             </button>
           </div>
         </div>
@@ -600,6 +633,18 @@ export default function App() {
               onOpenLesson={handleOpenLesson}
               onUpdateScheduleStatus={handleUpdateScheduleStatus}
             />
+          ) : activeNav === 'calendar' ? (
+            <CalendarView
+              state={state}
+              onNavigate={handleNavigate}
+              onOpenLesson={handleOpenLesson}
+              onLaunchPractice={handleLaunchPractice}
+              onLaunchArenaPrelim={handleLaunchArenaPrelim}
+              onAddScheduleItem={handleAddScheduleItem}
+              onDeleteScheduleItem={handleDeleteScheduleItem}
+              onUpdateScheduleStatus={handleUpdateScheduleStatus}
+              onMergeMissingPlan={handleMergeMissingPlan}
+            />
           ) : activeNav === 'worlds' ? (
             <WorldsView
               state={state}
@@ -610,10 +655,15 @@ export default function App() {
               onRecordAttempt={(p) => handleRecordAttempt({ ...p, source: p.source ?? 'practice' })}
             />
           ) : activeNav === 'practice' ? (
-            <PracticeView state={state} onRecordAttempt={handleRecordAttempt} />
+            <PracticeView
+              state={state}
+              preset={practicePreset}
+              onRecordAttempt={handleRecordAttempt}
+            />
           ) : activeNav === 'arena' ? (
             <ArenaView
               state={state}
+              highlightPrelimNonce={arenaPrelimNonce}
               onSaveExamAttempt={handleSaveExamAttempt}
               onNavigateToTopic={handleOpenLesson}
             />
@@ -627,7 +677,7 @@ export default function App() {
               onDeleteScheduleItem={handleDeleteScheduleItem}
               onUpdateScheduleStatus={handleUpdateScheduleStatus}
               onResetAllData={handleResetAllData}
-              onImportState={(next) => setState(next)}
+              onImportState={(next) => setState(migrateAcademyStateWithPlanner(next))}
             />
           )}
         </main>
@@ -636,7 +686,7 @@ export default function App() {
       {/* Compact Mobile Bottom Nav */}
       <nav
         aria-label="Navigasi seluler"
-        className="fixed bottom-0 inset-x-0 z-20 flex items-center justify-around border-t border-[#CBD8EC] bg-[#EEF3FB]/95 backdrop-blur-sm px-1 py-1.5 lg:hidden"
+        className="fixed bottom-0 inset-x-0 z-20 grid grid-cols-7 border-t border-[#CBD8EC] bg-[#EEF3FB]/95 backdrop-blur-sm px-1 py-1.5 lg:hidden"
       >
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
@@ -646,12 +696,12 @@ export default function App() {
               key={item.id}
               type="button"
               onClick={() => handleNavigate(item.id)}
-              className={`flex flex-col items-center gap-0.5 rounded-lg px-2 py-1 text-[10px] font-semibold whitespace-nowrap transition-colors ${
+              className={`flex flex-col items-center justify-center gap-0.5 rounded-lg px-1 py-1 text-[9.5px] font-semibold whitespace-nowrap transition-colors ${
                 active ? 'text-white bg-[#2563EB] shadow-xs' : 'text-slate-600'
               }`}
             >
-              <Icon className="h-4 w-4" />
-              <span>{item.label === 'Jalur Belajar' ? 'Jalur' : item.label}</span>
+              <Icon className="h-4 w-4 shrink-0" />
+              <span className="truncate max-w-full">{item.mobileLabel}</span>
             </button>
           );
         })}

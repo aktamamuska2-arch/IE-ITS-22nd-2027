@@ -19,6 +19,7 @@ import { QuestionCard } from '../QuestionCard';
 
 interface ArenaViewProps {
   state: AcademyState;
+  highlightPrelimNonce?: number;
   onSaveExamAttempt: (exam: ExamAttempt) => void;
   onNavigateToTopic?: (worldId: WorldId, topicId: string, lessonId: string) => void;
 }
@@ -43,7 +44,12 @@ function isMcqCompatible(q: Question): boolean {
   );
 }
 
-export function ArenaView({ state, onSaveExamAttempt, onNavigateToTopic }: ArenaViewProps) {
+export function ArenaView({
+  state,
+  highlightPrelimNonce = 0,
+  onSaveExamAttempt,
+  onNavigateToTopic,
+}: ArenaViewProps) {
   const [view, setView] = useState<ArenaMode>('lobby');
   const [selectedMode, setSelectedMode] = useState<'arena_practice' | 'mock_exam' | 'challenge'>('mock_exam');
   const [selectedWorlds, setSelectedWorlds] = useState<WorldId[]>(WORLDS.map((w) => w.id));
@@ -620,7 +626,13 @@ export function ArenaView({ state, onSaveExamAttempt, onNavigateToTopic }: Arena
       </div>
 
       {/* Official Preliminary Preset */}
-      <div className="rounded-2xl border border-[#93C5FD] bg-gradient-to-br from-[#E6F0FF] via-[#F1F6FF] to-[#ECFDF5] p-6 space-y-5 shadow-sm">
+      <div
+        className={`rounded-2xl border bg-gradient-to-br from-[#E6F0FF] via-[#F1F6FF] to-[#ECFDF5] p-6 space-y-5 shadow-sm ${
+          highlightPrelimNonce > 0
+            ? 'border-[#16A34A] ring-2 ring-[#16A34A]/30'
+            : 'border-[#93C5FD]'
+        }`}
+      >
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1.5 max-w-2xl">
             <div className="text-[11px] font-bold uppercase tracking-wider text-[#1D4ED8]">

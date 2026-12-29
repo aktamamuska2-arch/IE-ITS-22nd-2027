@@ -13,6 +13,7 @@ import { ECONOMICS_QUESTIONS } from './questions_econ';
 import { INDUSTRIAL_QUESTIONS } from './questions_ind';
 import { createEmptyMastery } from '../lib/mastery';
 import { getJakartaDateString, TARGET_COMPETITION_DATE } from '../lib/date';
+import { buildStrategicPreliminarySchedule, PLANNER_PLAN_VERSION } from '../lib/studyPlanner';
 
 const OTHER_QUESTIONS = QUESTIONS.filter(
   (q) =>
@@ -110,11 +111,14 @@ export function createInitialAcademyState(): AcademyState {
     },
     mastery,
     attempts: [],
-    // Empty by default so user sets their own IE ITS schedule as the single source of truth
-    schedule: [],
+    schedule: buildStrategicPreliminarySchedule(),
     examAttempts: [],
     dailyActivity: {},
     activeLessonRef: null,
+    plannerMeta: {
+      seededPlanVersion: PLANNER_PLAN_VERSION,
+      seededAt: Date.now(),
+    },
   };
 }
 

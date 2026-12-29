@@ -51,12 +51,15 @@ export function SettingsView({
       date,
       worldId,
       topicId: topic.id,
+      lessonId: topic.lessons[0]?.id,
       lessonTitle: topic.title,
       durationMinutes: duration,
       priority,
       status: 'pending',
       progressPct: 0,
       isUserDefined: true,
+      activityKind: 'learning',
+      competencyGoal: `Target penguasaan topik ${topic.title}.`,
     });
     setSavedNotice('Agenda berhasil ditambahkan ke jadwal.');
     window.setTimeout(() => setSavedNotice(''), 2500);
@@ -100,7 +103,7 @@ export function SettingsView({
           Profil, Jadwal &amp; Pengaturan
         </h2>
         <p className="text-sm text-slate-700">
-          Jadwal yang Anda input di bawah ini menjadi satu-satunya sumber kebenaran bagi Agenda Belajar Hari Ini.
+          Jadwal di sini tersinkronisasi langsung dengan tab Kalender dan Agenda Belajar Hari Ini.
         </p>
       </div>
 

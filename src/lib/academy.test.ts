@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import type { AcademyState } from '../types/academy';
 import {
   arithmeticSum,
   arithmeticTerm,
@@ -46,7 +47,16 @@ import {
   computeReadinessComponents,
   createEmptyMastery,
 } from './mastery';
-import { ALL_QUESTIONS, ALL_TOPICS, getQuestionsByTopic, getTopicsByWorld } from '../data/curriculum';
+import { ALL_QUESTIONS, ALL_TOPICS, createInitialAcademyState, getQuestionsByTopic, getTopicById, getTopicsByWorld } from '../data/curriculum';
+import {
+  PLANNER_PLAN_VERSION,
+  buildStrategicPreliminarySchedule,
+  computePlannerMetrics,
+  computeTopPreliminaryWeaknesses,
+  mergeMissingDefaultSchedule,
+  migrateAcademyStateWithPlanner,
+  resolveAdaptiveScheduleItem,
+} from './studyPlanner';
 import {
   cldLoopPolarity,
   costMetrics,
@@ -1268,6 +1278,196 @@ test('English linguistic engines: 12 tenses, voice intransitive trap, 4-competen
     assert.ok(langLabsSrc.includes(`${key}:`), `LanguageLabs registry missing key ${key}`);
   }
   assert.ok(langLabsSrc.includes('if (!Component)'), 'LanguageLabs should guard unknown vizType explicitly');
+});
+
+test('Strategic IE ITS 22nd Preliminary Planner: timeline invariants, strict prerequisite chain, 6-world balance, and zero mock after Jan 6', () => {
+  const schedule = buildStrategicPreliminarySchedule();
+  assert.ok(schedule.length >= 25);
+
+  // Zero duplicate planKeys
+  const planKeys = new Set(schedule.map((s) => s.planKey ?? s.id));
+  assert.equal(planKeys.size, schedule.length);
+
+  // Dec 29 MUST have 0 study agendas
+  assert.equal(schedule.filter((s) => s.date === '2026-12-29').length, 0);
+
+  // Every topicId and lessonId must exist in the official 65-topic curriculum
+  for (const item of schedule) {
+    const topic = getTopicById(item.topicId);
+    assert.ok(topic, `schedule references unknown topicId ${item.topicId}`);
+    assert.equal(topic.worldId, item.worldId, `worldId mismatch on ${item.planKey}`);
+    if (item.lessonId) {
+      assert.ok(
+        topic.lessons.some((l) => l.id === item.lessonId),
+        `schedule references unknown lessonId ${item.lessonId} on ${item.topicId}`
+      );
+    }
+  }
+
+  // Core + Consolidation (Dec 30 - Jan 5) must strictly satisfy prerequisites on earlier dates
+  const learningPhase = schedule.filter((s) => s.date >= '2026-12-30' && s.date <= '2027-01-05');
+  const firstScheduledDate = new Map<string, string>();
+  for (const item of learningPhase) {
+    const prev = firstScheduledDate.get(item.topicId);
+    if (!prev || item.date < prev) firstScheduledDate.set(item.topicId, item.date);
+  }
+  for (const item of learningPhase) {
+    const topic = getTopicById(item.topicId)!;
+    for (const prereqId of topic.prerequisites) {
+      const prereqDate = firstScheduledDate.get(prereqId);
+      assert.ok(prereqDate, `prerequisite ${prereqId} for ${item.topicId} missing from Dec 30-Jan 5 schedule`);
+      assert.ok(
+        prereqDate < item.date,
+        `prerequisite ${prereqId} (${prereqDate}) must be earlier than ${item.topicId} (${item.date})`
+      );
+    }
+  }
+
+  // Weight alignment: 15-Q worlds (stats, language, economics, industrial) get 4 sessions; 10-Q worlds (math, physics) get 3
+  const countsByWorld = new Map<string, number>();
+  for (const item of learningPhase) {
+    countsByWorld.set(item.worldId, (countsByWorld.get(item.worldId) ?? 0) + 1);
+  }
+  assert.equal(countsByWorld.get('math'), 3);
+  assert.equal(countsByWorld.get('physics'), 3);
+  assert.equal(countsByWorld.get('stats'), 4);
+  assert.equal(countsByWorld.get('language'), 4);
+  assert.equal(countsByWorld.get('economics'), 4);
+  assert.equal(countsByWorld.get('industrial'), 4);
+
+  // Only ONE full mock exam on Jan 6 (150m) and NONE after Jan 6
+  const mocks = schedule.filter((s) => s.activityKind === 'mock_exam');
+  assert.equal(mocks.length, 1);
+  assert.equal(mocks[0].date, '2027-01-06');
+  assert.equal(mocks[0].durationMinutes, 150);
+  assert.equal(schedule.filter((s) => s.date > '2027-01-06' && s.activityKind === 'mock_exam').length, 0);
+
+  // Jan 7 analysis, Jan 8 three adaptive remediations, Jan 9 light practice, Jan 10 recovery, Jan 11 competition
+  assert.ok(schedule.some((s) => s.date === '2027-01-07' && s.activityKind === 'analysis'));
+  assert.equal(schedule.filter((s) => s.date === '2027-01-08' && s.activityKind === 'remediation' && s.isAdaptiveSlot).length, 3);
+  assert.ok(schedule.some((s) => s.date === '2027-01-09' && s.activityKind === 'light_practice'));
+  assert.ok(schedule.some((s) => s.date === '2027-01-10' && s.activityKind === 'recovery'));
+  assert.ok(schedule.some((s) => s.date === '2027-01-11' && s.activityKind === 'competition'));
+});
+
+test('Safe planner migration, user-edit preservation, and dynamic weakness engine (never fabricates pre-exam data)', () => {
+  const fresh = createInitialAcademyState();
+  assert.equal(fresh.plannerMeta?.seededPlanVersion, PLANNER_PLAN_VERSION);
+  assert.ok(fresh.schedule.length >= 25);
+
+  // 1. Legacy empty schedule (no plannerMeta) gets seeded while preserving mastery & attempts
+  const legacyEmpty = {
+    ...fresh,
+    schedule: [],
+    plannerMeta: undefined,
+    profile: { ...fresh.profile, xp: 120 },
+  };
+  const migratedEmpty = migrateAcademyStateWithPlanner(legacyEmpty);
+  assert.ok(migratedEmpty.schedule.length >= 25);
+  assert.equal(migratedEmpty.profile.xp, 120);
+  assert.equal(migratedEmpty.plannerMeta?.seededPlanVersion, PLANNER_PLAN_VERSION);
+
+  // 2. Legacy non-empty user schedule (no plannerMeta) is NEVER overwritten
+  const customItem = {
+    id: 'user-custom-1',
+    date: '2027-01-02',
+    worldId: 'math' as const,
+    topicId: 'math-02',
+    lessonTitle: 'Matriks Custom',
+    durationMinutes: 40,
+    priority: 'high' as const,
+    status: 'in_progress' as const,
+    progressPct: 50,
+    isUserDefined: true,
+  };
+  const legacyWithUserSchedule = {
+    ...fresh,
+    schedule: [customItem],
+    plannerMeta: undefined,
+  };
+  const migratedCustom = migrateAcademyStateWithPlanner(legacyWithUserSchedule);
+  assert.equal(migratedCustom.schedule.length, 1);
+  assert.equal(migratedCustom.schedule[0].id, 'user-custom-1');
+
+  // 3. Intentionally deleted items stay deleted when plannerMeta already matches
+  const userDeletedAll = {
+    ...fresh,
+    schedule: [],
+  };
+  assert.equal(migrateAcademyStateWithPlanner(userDeletedAll).schedule.length, 0);
+
+  // mergeMissingDefaultSchedule only restores missing defaults without duplicating custom items
+  const merged = mergeMissingDefaultSchedule([customItem]);
+  assert.ok(merged.some((s) => s.id === 'user-custom-1'));
+  assert.ok(merged.length > 20);
+  const mergedTwice = mergeMissingDefaultSchedule(merged);
+  assert.equal(mergedTwice.length, merged.length);
+
+  // 4. Before any ExamAttempt exists, weakness report MUST NOT fabricate weaknesses
+  const preExamReport = computeTopPreliminaryWeaknesses(fresh, ALL_QUESTIONS);
+  assert.equal(preExamReport.hasSimulationData, false);
+  assert.equal(preExamReport.weaknesses.length, 0);
+  const slot1 = fresh.schedule.find((s) => s.planKey === 'prelim-2027-01-08-remediation-1')!;
+  const resolvedWaiting = resolveAdaptiveScheduleItem(slot1, preExamReport);
+  assert.ok(resolvedWaiting.lessonTitle.includes('Menunggu Hasil Simulasi'));
+
+  // 5. After real ExamAttempt exists, weakness report ranks Top 3 weakest weighted subjects accurately
+  const stateWithExam: AcademyState = {
+    ...fresh,
+    examAttempts: [
+      {
+        id: 'exam-sim-1',
+        mode: 'mock_exam' as const,
+        title: 'Simulasi Preliminary IE Games 22nd Edition',
+        startedAt: 1000,
+        completedAt: 2000,
+        durationLimitSeconds: 9000,
+        elapsedSeconds: 8200,
+        totalQuestions: 80,
+        correctCount: 50,
+        accuracy: 63,
+        worldIds: ['math', 'physics', 'stats', 'language', 'economics', 'industrial'],
+        answers: {},
+        flaggedIds: [],
+        questionIds: ALL_QUESTIONS.slice(0, 10).map((q) => q.id),
+        errorBreakdown: {
+          conceptual: 12,
+          formula_selection: 8,
+          calculation: 5,
+          interpretation: 3,
+          procedural: 2,
+          time_management: 0,
+        },
+        difficultyBreakdown: {
+          easy: { total: 30, correct: 25 },
+          medium: { total: 30, correct: 18 },
+          hard: { total: 20, correct: 7 },
+          advanced: { total: 0, correct: 0 },
+        },
+        subjectBreakdown: {
+          math: { total: 10, correct: 8 },
+          physics: { total: 10, correct: 7 },
+          stats: { total: 15, correct: 5 }, // lowest 15-Q subject -> #1
+          language: { total: 15, correct: 12 },
+          economics: { total: 15, correct: 7 }, // 2nd lowest 15-Q -> #2
+          industrial: { total: 15, correct: 11 }, // 3rd -> #3 or physics
+        },
+      },
+    ],
+  };
+  const postExamReport = computeTopPreliminaryWeaknesses(stateWithExam, ALL_QUESTIONS);
+  assert.equal(postExamReport.hasSimulationData, true);
+  assert.equal(postExamReport.weaknesses.length, 3);
+  assert.equal(postExamReport.weaknesses[0].worldId, 'stats');
+  assert.equal(postExamReport.weaknesses[1].worldId, 'economics');
+
+  const hydratedSlot1 = resolveAdaptiveScheduleItem(slot1, postExamReport);
+  assert.equal(hydratedSlot1.worldId, 'stats');
+  assert.ok(hydratedSlot1.lessonTitle.includes('Remediasi #1'));
+
+  const metrics = computePlannerMetrics(fresh.schedule, fresh.mastery);
+  assert.equal(metrics.doneSessions, 0);
+  assert.equal(metrics.masteredTopicsCount, 0);
 });
 
 

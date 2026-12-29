@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { RefreshCw } from 'lucide-react';
 import type { AcademyState, Difficulty, ErrorCategory, WorldId } from '../../types/academy';
 import { WORLDS, WORLD_MAP } from '../../data/worlds';
@@ -8,6 +8,11 @@ import { QuestionCard } from '../QuestionCard';
 
 interface PracticeViewProps {
   state: AcademyState;
+  preset?: {
+    filter: 'all' | 'due' | WorldId;
+    countHint?: number;
+    nonce: number;
+  } | null;
   onRecordAttempt: (payload: {
     questionId: string;
     topicId: string;
@@ -19,11 +24,21 @@ interface PracticeViewProps {
   }) => void;
 }
 
-export function PracticeView({ state, onRecordAttempt }: PracticeViewProps) {
-  const [worldFilter, setWorldFilter] = useState<'all' | 'due' | WorldId>('all');
+export function PracticeView({ state, preset, onRecordAttempt }: PracticeViewProps) {
+  const [worldFilter, setWorldFilter] = useState<'all' | 'due' | WorldId>(preset?.filter ?? 'all');
   const [diffFilter, setDiffFilter] = useState<'all' | Difficulty>('all');
   const [idx, setIdx] = useState(0);
   const [sessionStats, setSessionStats] = useState({ total: 0, correct: 0 });
+  const [targetCount, setTargetCount] = useState<number | null>(preset?.countHint ?? null);
+
+  useEffect(() => {
+    if (!preset) return;
+    setWorldFilter(preset.filter);
+    setDiffFilter('all');
+    setIdx(0);
+    setSessionStats({ total: 0, correct: 0 });
+    setTargetCount(preset.countHint ?? null);
+  }, [preset]);
 
   const filteredQuestions = useMemo(() => {
     return ALL_QUESTIONS.filter((q) => {
@@ -53,8 +68,15 @@ export function PracticeView({ state, onRecordAttempt }: PracticeViewProps) {
             Latihan lintas format (pilihan ganda, numerik, isian, multi-pilih, bacaan, dan grafik) dengan diagnostik langsung.
           </p>
         </div>
-        <div className="rounded-xl border border-[#93C5FD] bg-white px-4 py-2 text-xs font-mono tabular-nums text-slate-700 shadow-xs">
-          Sesi ini: <strong className="text-[#1D4ED8]">{sessionStats.correct}/{sessionStats.total}</strong> benar
+        <div className="rounded-xl border border-[#93C5FD] bg-white px-4 py-2 text-xs font-mono tabular-nums text-slate-700 shadow-xs space-y-0.5">
+          <div>
+            Sesi ini: <strong className="text-[#1D4ED8]">{sessionStats.correct}/{sessionStats.total}</strong> benar
+          </div>
+          {targetCount !== null && (
+            <div className="text-[11px] font-semibold text-emerald-700">
+              Target Latihan Ringan: {Math.min(sessionStats.total, targetCount)}/{targetCount} soal
+            </div>
+          )}
         </div>
       </div>
 
