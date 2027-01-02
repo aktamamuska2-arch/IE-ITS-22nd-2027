@@ -10,6 +10,16 @@ import type {
 
 export const DAY_MS = 86_400_000;
 
+/**
+ * Normalizes a checkpoint pass threshold into a decimal ratio in (0, 1].
+ * Guards against legacy integer percentages like 67 or 75 rendering as 6700%/7500%.
+ */
+export function normalizeCheckpointThreshold(raw?: number, fallback = 0.7): number {
+  if (raw === undefined || !Number.isFinite(raw) || raw <= 0) return fallback;
+  const ratio = raw > 1 ? raw / 100 : raw;
+  return Math.max(0.01, Math.min(1, ratio));
+}
+
 export const MASTERY_LABELS: Record<MasteryStatus, string> = {
   not_started: 'Belum Dimulai',
   introduced: 'Diperkenalkan',

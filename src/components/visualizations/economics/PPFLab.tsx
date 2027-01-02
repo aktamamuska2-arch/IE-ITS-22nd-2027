@@ -109,10 +109,22 @@ export function PPFLab({ initialMode }: Props) {
             )}
 
             {/* User test point */}
-            <line x1={sx(xVal)} y1={sy(yVal)} x2={sx(xVal)} y2={pad.t + ph} stroke="#5B8DEF" strokeWidth="1" strokeDasharray="3 3" />
-            <line x1={pad.l} y1={sy(yVal)} x2={sx(xVal)} y2={sy(yVal)} stroke="#5B8DEF" strokeWidth="1" strokeDasharray="3 3" />
-            <circle cx={sx(xVal)} cy={sy(yVal)} r="6" fill="#5B8DEF" stroke="#FFFFFF" strokeWidth="2" />
-            <text x={sx(xVal) + 9} y={sy(yVal) - 8} fill="#DCE9FF" fontSize="10" fontFamily="IBM Plex Mono, monospace">
+            <line x1={sx(xVal)} y1={sy(yVal)} x2={sx(xVal)} y2={pad.t + ph} stroke="#2563EB" strokeWidth="1" strokeDasharray="3 3" />
+            <line x1={pad.l} y1={sy(yVal)} x2={sx(xVal)} y2={sy(yVal)} stroke="#2563EB" strokeWidth="1" strokeDasharray="3 3" />
+            <circle cx={sx(xVal)} cy={sy(yVal)} r="6" fill="#2563EB" stroke="#FFFFFF" strokeWidth="2" />
+            <text
+              x={xVal > 50 ? sx(xVal) - 10 : sx(xVal) + 10}
+              y={yVal < 25 ? sy(yVal) - 10 : sy(yVal) + 16}
+              textAnchor={xVal > 50 ? 'end' : 'start'}
+              fill="#1D4ED8"
+              stroke="#F8FAFC"
+              strokeWidth="4"
+              strokeLinejoin="round"
+              paintOrder="stroke"
+              fontSize="10"
+              fontWeight="600"
+              fontFamily="IBM Plex Mono, monospace"
+            >
               ({xVal}, {yVal})
             </text>
 

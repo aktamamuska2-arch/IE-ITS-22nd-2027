@@ -291,7 +291,234 @@ export interface MicroLesson {
   xpReward: number;
   verificationStatus?: VerificationStatus;
   sourceRef?: SourceReference;
+  flowSteps?: LessonStep[];
 }
+
+export interface LessonDeepDive {
+  title: string;
+  body: string;
+  latex?: string;
+  bullets?: string[];
+}
+
+export type LessonStep =
+  | {
+      id: string;
+      kind: 'hook';
+      phaseLabel?: string;
+      title: string;
+      story: string;
+      promptQuestion: string;
+      highlights?: { label: string; value: string; note?: string }[];
+      emoji?: string;
+    }
+  | {
+      id: string;
+      kind: 'concept';
+      phaseLabel?: string;
+      title: string;
+      body: string;
+      analogy?: { label: string; text: string };
+      points?: { term: string; desc: string }[];
+      latex?: string;
+      deepDive?: LessonDeepDive;
+    }
+  | {
+      id: string;
+      kind: 'compare';
+      phaseLabel?: string;
+      title: string;
+      intro?: string;
+      left: { title: string; subtitle?: string; points: string[]; example?: string };
+      right: { title: string; subtitle?: string; points: string[]; example?: string };
+      ruleOfThumb?: string;
+      deepDive?: LessonDeepDive;
+    }
+  | {
+      id: string;
+      kind: 'mini_check';
+      phaseLabel?: string;
+      title: string;
+      question: string;
+      options: string[];
+      correctIndex: number;
+      feedbackCorrect: string;
+      feedbackWrong: string;
+      takeaway?: string;
+    }
+  | {
+      id: string;
+      kind: 'viz';
+      phaseLabel?: string;
+      title: string;
+      mission: string;
+      watchFor?: string;
+      vizType?: string;
+      vizMode?: string;
+    }
+  | {
+      id: string;
+      kind: 'formula_reveal';
+      phaseLabel?: string;
+      title: string;
+      plainWords: string;
+      latex: string;
+      symbols?: { symbol: string; meaning: string }[];
+      quickCheck?: string;
+      deepDive?: LessonDeepDive;
+    }
+  | {
+      id: string;
+      kind: 'example_walk';
+      phaseLabel?: string;
+      title: string;
+      scenario: string;
+      formula?: string;
+      steps: { label: string; explanation: string; math?: string }[];
+      conclusion: string;
+      tip?: string;
+    }
+  | {
+      id: string;
+      kind: 'trap';
+      phaseLabel?: string;
+      title: string;
+      myth: string;
+      fact: string;
+      whyItMatters?: string;
+      quickExample?: string;
+    }
+  | {
+      id: string;
+      kind: 'flashcard_deck';
+      phaseLabel?: string;
+      title: string;
+      intro?: string;
+      mnemonic?: { code: string; expansion: string; hint?: string };
+      cards: {
+        front: string;
+        cue?: string;
+        back: string;
+        example?: string;
+      }[];
+      deepDive?: LessonDeepDive;
+    }
+  | {
+      id: string;
+      kind: 'sorter';
+      phaseLabel?: string;
+      title: string;
+      prompt: string;
+      buckets: { id: string; label: string; hint?: string }[];
+      items: {
+        text: string;
+        bucketId: string;
+        why: string;
+      }[];
+      takeaway?: string;
+    }
+  | {
+      id: string;
+      kind: 'sequence_order';
+      phaseLabel?: string;
+      title: string;
+      prompt: string;
+      mnemonic?: string;
+      stepsInOrder: { label: string; detail?: string }[];
+      whyOrderMatters?: string;
+    }
+  | {
+      id: string;
+      kind: 'algebra_stepper';
+      phaseLabel?: string;
+      title: string;
+      problem: string;
+      givenExpression: string;
+      stages: {
+        prompt: string;
+        currentExpression: string;
+        options: string[];
+        correctIndex: number;
+        resultingExpression: string;
+        feedbackCorrect: string;
+        feedbackWrong: string;
+      }[];
+      finalResult: string;
+      boundaryTip?: string;
+    }
+  | {
+      id: string;
+      kind: 'phenomenon_predict';
+      phaseLabel?: string;
+      title: string;
+      phenomenon: string;
+      question: string;
+      options: string[];
+      correctIndex: number;
+      mechanism: string;
+      scalingRule?: string;
+      unitCheck?: string;
+    }
+  | {
+      id: string;
+      kind: 'data_detective';
+      phaseLabel?: string;
+      title: string;
+      scenario: string;
+      dataSnapshot?: { label: string; value: string }[];
+      question: string;
+      options: string[];
+      correctIndex: number;
+      diagnosis: string;
+      ruleOrFormula?: string;
+      biasWatch?: string;
+    }
+  | {
+      id: string;
+      kind: 'evidence_spotter';
+      phaseLabel?: string;
+      title: string;
+      skillTag: string;
+      excerpt: string;
+      cluePhrase: string;
+      question: string;
+      options: string[];
+      correctIndex: number;
+      reasoning: string;
+      distractorTip?: string;
+    }
+  | {
+      id: string;
+      kind: 'grammar_repair';
+      phaseLabel?: string;
+      title: string;
+      instruction: string;
+      originalSentence: string;
+      stages: {
+        prompt: string;
+        currentSentence: string;
+        options: string[];
+        correctIndex: number;
+        repairedSentence: string;
+        feedbackCorrect: string;
+        feedbackWrong: string;
+      }[];
+      finalSentence: string;
+      grammarRule?: string;
+    }
+  | {
+      id: string;
+      kind: 'question';
+      phaseLabel?: string;
+      questionId: string;
+    }
+  | {
+      id: string;
+      kind: 'checkpoint_exam';
+      phaseLabel?: string;
+      title?: string;
+      intro?: string;
+    };
 
 export interface Topic {
   id: string;

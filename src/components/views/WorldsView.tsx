@@ -17,7 +17,7 @@ import type {
 } from '../../types/academy';
 import { WORLDS, WORLD_MAP } from '../../data/worlds';
 import { getTopicsByWorld } from '../../data/curriculum';
-import { MASTERY_LABELS, isTopicDueForReview } from '../../lib/mastery';
+import { MASTERY_LABELS, isTopicDueForReview, normalizeCheckpointThreshold } from '../../lib/mastery';
 import { ENGLISH_STRAND_META } from '../../lib/englishEval';
 import { TopicVisualizer } from '../visualizations/TopicVisualizer';
 import { ReadingMissionPanel } from './ReadingMissionPanel';
@@ -532,7 +532,9 @@ export function WorldsView({
                           >
                             <div className="text-[11px] font-semibold text-slate-600">
                               {lesson.kind === 'checkpoint'
-                                ? 'Checkpoint'
+                                ? `Ujian Checkpoint (≥${Math.round(
+                                    normalizeCheckpointThreshold(lesson.checkpointPassThreshold) * 100
+                                  )}%)`
                                 : lesson.kind === 'concept'
                                 ? 'Konsep'
                                 : 'Latihan'}{' '}

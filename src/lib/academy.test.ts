@@ -4,6 +4,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { AcademyState } from '../types/academy';
+import { ECON_FLOW_MAP } from '../data/econ_flows';
+import { IND_FLOW_MAP } from '../data/ind_flows';
+import { MATH_FLOW_MAP } from '../data/math_flows';
+import { PHYS_FLOW_MAP } from '../data/phys_flows';
+import { STAT_FLOW_MAP } from '../data/stat_flows';
+import { LANG_FLOW_MAP } from '../data/lang_flows';
+import { computeFlowProgress, resolveLessonFlow, summarizeMiniChecks } from './lessonFlow';
 import {
   arithmeticSum,
   arithmeticTerm,
@@ -46,7 +53,13 @@ import {
   computeMasteryScoreAndStatus,
   computeReadinessComponents,
   createEmptyMastery,
+  normalizeCheckpointThreshold,
 } from './mastery';
+import {
+  buildTieredCheckpointQuestions,
+  DIFFICULTY_RANK,
+  summarizeCheckpointByTier,
+} from './checkpoint';
 import { ALL_QUESTIONS, ALL_TOPICS, createInitialAcademyState, getQuestionsByTopic, getTopicById, getTopicsByWorld } from '../data/curriculum';
 import {
   PLANNER_PLAN_VERSION,
@@ -592,7 +605,7 @@ test('PTSI Time Study dual allowance, CLD polarity, and TOWS classification are 
   assert.equal(towsQuadrantClassify('W', 'T').code, 'WT');
 });
 
-test('PIE (11 topics, 33 lessons, 88 Q) and PTSI (13 topics, 39 lessons, 104 Q) curriculum integrity', () => {
+test('PIE (11 topics, 33 lessons, 132 Q) and PTSI (13 topics, 39 lessons, 156 Q) curriculum integrity', () => {
   const econTopics = getTopicsByWorld('economics');
   const indTopics = getTopicsByWorld('industrial');
   assert.equal(econTopics.length, 11);
@@ -1469,6 +1482,641 @@ test('Safe planner migration, user-edit preservation, and dynamic weakness engin
   assert.equal(metrics.doneSessions, 0);
   assert.equal(metrics.masteredTopicsCount, 0);
 });
+
+test('All 65 topics enforce normalized checkpoint thresholds (no 6700%/7500% bug) and 10–15 tiered checkpoint exams', () => {
+  // Defensive normalizer
+  assert.equal(normalizeCheckpointThreshold(0.75), 0.75);
+  assert.equal(normalizeCheckpointThreshold(0.67), 0.67);
+  assert.equal(normalizeCheckpointThreshold(75), 0.75);
+  assert.equal(normalizeCheckpointThreshold(67), 0.67);
+  assert.equal(normalizeCheckpointThreshold(undefined), 0.7);
+  assert.equal(normalizeCheckpointThreshold(0), 0.7);
+  assert.equal(normalizeCheckpointThreshold(150), 1);
+
+  let checkpointCount = 0;
+  for (const topic of ALL_TOPICS) {
+    for (const lesson of topic.lessons) {
+      if (lesson.checkpointPassThreshold !== undefined) {
+        assert.ok(
+          lesson.checkpointPassThreshold > 0 && lesson.checkpointPassThreshold <= 1,
+          `lesson ${lesson.id} has unnormalized checkpointPassThreshold: ${lesson.checkpointPassThreshold}`
+        );
+      }
+
+      if (lesson.kind === 'checkpoint') {
+        checkpointCount++;
+        const exam = buildTieredCheckpointQuestions({
+          topic,
+          lesson,
+          allTopics: ALL_TOPICS,
+          allQuestions: ALL_QUESTIONS,
+          minCount: 10,
+          maxCount: 15,
+          targetCount: 12,
+        });
+        assert.ok(
+          exam.length >= 10 && exam.length <= 15,
+          `checkpoint ${lesson.id} expected 10–15 questions (got ${exam.length})`
+        );
+        // Zero duplicate ids
+        assert.equal(new Set(exam.map((q) => q.id)).size, exam.length, `duplicate questions in checkpoint ${lesson.id}`);
+        // All dedicated checkpoint questions preserved
+        for (const qId of lesson.questionIds) {
+          assert.ok(exam.some((q) => q.id === qId), `checkpoint ${lesson.id} dropped its own question ${qId}`);
+        }
+        // Strictly ordered from easiest to hardest
+        for (let i = 1; i < exam.length; i++) {
+          assert.ok(
+            DIFFICULTY_RANK[exam[i - 1].difficulty] <= DIFFICULTY_RANK[exam[i].difficulty],
+            `checkpoint ${lesson.id} not sorted easy→advanced at index ${i}`
+          );
+        }
+      }
+    }
+  }
+  assert.ok(checkpointCount >= 65, `expected at least 65 checkpoints across curriculum (got ${checkpointCount})`);
+
+  // Economics specifically: 11 topics × 12 Q = 132 Q, every topic has ALL 4 difficulty tiers + derivationSteps
+  const econTopics = getTopicsByWorld('economics');
+  const econQs = ALL_QUESTIONS.filter((q) => q.worldId === 'economics');
+  assert.equal(econQs.length, 132);
+  for (const t of econTopics) {
+    const tQs = getQuestionsByTopic(t.id);
+    assert.equal(tQs.length, 12, `expected 12 questions in ${t.id} (got ${tQs.length})`);
+    for (const diff of ['easy', 'medium', 'hard', 'advanced'] as const) {
+      assert.ok(tQs.some((q) => q.difficulty === diff), `econ topic ${t.id} missing difficulty tier '${diff}'`);
+    }
+    assert.ok(
+      t.lessons.some((l) => (l.derivationSteps?.length ?? 0) > 0),
+      `econ topic ${t.id} should include logical derivationSteps`
+    );
+  }
+
+  // PTSI specifically: 13 topics × 12 Q = 156 Q, every topic has ALL 4 difficulty tiers + derivationSteps + clean prose
+  const indTopics = getTopicsByWorld('industrial');
+  const indQs = ALL_QUESTIONS.filter((q) => q.worldId === 'industrial');
+  assert.equal(indQs.length, 156);
+  for (const t of indTopics) {
+    const tQs = getQuestionsByTopic(t.id);
+    assert.equal(tQs.length, 12, `expected 12 questions in ${t.id} (got ${tQs.length})`);
+    for (const diff of ['easy', 'medium', 'hard', 'advanced'] as const) {
+      assert.ok(tQs.some((q) => q.difficulty === diff), `ind topic ${t.id} missing difficulty tier '${diff}'`);
+    }
+    assert.ok(
+      t.lessons.some((l) => (l.derivationSteps?.length ?? 0) > 0),
+      `ind topic ${t.id} should include logical derivationSteps`
+    );
+    for (const l of t.lessons) {
+      assert.ok(!l.intro.includes('CORE (Guidebook'), `ind lesson ${l.id} still has raw CORE (Guidebook prefix`);
+    }
+  }
+  for (const q of indQs) {
+    assert.ok(!/\bhlm\./i.test(q.prompt), `ind question ${q.id} prompt still cites hlm.`);
+    assert.ok(!/\bhlm\./i.test(q.explanation), `ind question ${q.id} explanation still cites hlm.`);
+    assert.ok(!/\bhlm\./i.test(q.competency), `ind question ${q.id} competency still cites hlm.`);
+  }
+
+  // Tier summary helper accuracy
+  const sampleTopic = getTopicById('econ-01')!;
+  const sampleCp = sampleTopic.lessons.find((l) => l.kind === 'checkpoint')!;
+  const exam = buildTieredCheckpointQuestions({
+    topic: sampleTopic,
+    lesson: sampleCp,
+    allTopics: ALL_TOPICS,
+    allQuestions: ALL_QUESTIONS,
+  });
+  const answers: Record<string, boolean> = {};
+  exam.forEach((q, idx) => {
+    answers[q.id] = idx % 2 === 0;
+  });
+  const summaries = summarizeCheckpointByTier(exam, answers);
+  assert.equal(summaries.length, 4);
+  assert.equal(summaries.reduce((acc, s) => acc + s.total, 0), exam.length);
+});
+
+test('Economics Duolingo-style dynamic flows cover all 33 lessons with zero dropped questions or markdown leaks', () => {
+  const econTopics = getTopicsByWorld('economics');
+  assert.equal(econTopics.length, 11);
+
+  let lessonCount = 0;
+  for (const topic of econTopics) {
+    for (const lesson of topic.lessons) {
+      lessonCount += 1;
+      const custom = ECON_FLOW_MAP[lesson.id];
+      assert.ok(custom && custom.length >= 3, `econ lesson ${lesson.id} missing bespoke dynamic flow`);
+
+      const resolved = resolveLessonFlow(topic, lesson, ALL_QUESTIONS, custom);
+      const serialized = JSON.stringify(resolved);
+      assert.ok(!serialized.includes('**'), `econ flow ${lesson.id} contains raw markdown asterisks`);
+
+      if (lesson.kind === 'checkpoint') {
+        assert.ok(
+          resolved.some((s) => s.kind === 'checkpoint_exam'),
+          `econ checkpoint ${lesson.id} missing checkpoint_exam step`
+        );
+        assert.ok(
+          resolved.some((s) => s.kind === 'mini_check'),
+          `econ checkpoint ${lesson.id} missing warm-up mini_check`
+        );
+      } else {
+        assert.ok(
+          resolved.some((s) => s.kind === 'mini_check') && resolved.some((s) => s.kind === 'viz'),
+          `econ lesson ${lesson.id} should include both mini_check and interactive viz steps`
+        );
+        const qIds = resolved
+          .filter((s) => s.kind === 'question')
+          .map((s) => (s.kind === 'question' ? s.questionId : ''));
+        for (const expectedQ of lesson.questionIds) {
+          assert.ok(
+            qIds.includes(expectedQ),
+            `econ flow ${lesson.id} dropped question ${expectedQ}`
+          );
+        }
+      }
+    }
+  }
+  assert.equal(lessonCount, 33);
+
+  // Auto-synthesizer keeps non-Economics worlds working cleanly
+  const sampleInd = getTopicById('ind-06')!;
+  const sampleIndLesson = sampleInd.lessons[1];
+  const autoFlow = resolveLessonFlow(sampleInd, sampleIndLesson, ALL_QUESTIONS);
+  assert.ok(autoFlow.length >= 5, 'auto-synthesized PTSI flow should split content into bite-sized steps');
+  assert.ok(autoFlow.some((s) => s.kind === 'viz'));
+  assert.ok(autoFlow.some((s) => s.kind === 'example_walk'));
+
+  // Progress & mini-check helpers
+  assert.equal(computeFlowProgress({ stepIndex: 0, totalSteps: 10, isDone: false, isInCheckpointExam: false }), 10);
+  assert.equal(computeFlowProgress({ stepIndex: 9, totalSteps: 10, isDone: true, isInCheckpointExam: false }), 100);
+  assert.ok(
+    computeFlowProgress({
+      stepIndex: 2,
+      totalSteps: 3,
+      isDone: false,
+      isInCheckpointExam: true,
+      examQuestionIndex: 5,
+      examQuestionTotal: 12,
+    }) > 70
+  );
+
+  const miniSteps = ECON_FLOW_MAP['econ-01-l1'];
+  const summary = summarizeMiniChecks(miniSteps, { 'e01l1-mc-oc': true });
+  assert.equal(summary.total, 1);
+  assert.equal(summary.answered, 1);
+  assert.equal(summary.correct, 1);
+});
+
+test('PTSI memory-first active-recall flows cover all 39 lessons with valid drills, zero dropped questions or markdown leaks', () => {
+  const indTopics = getTopicsByWorld('industrial');
+  assert.equal(indTopics.length, 13);
+
+  let lessonCount = 0;
+  let flashcardSteps = 0;
+  let sorterSteps = 0;
+  let sequenceSteps = 0;
+
+  for (const topic of indTopics) {
+    for (const lesson of topic.lessons) {
+      lessonCount += 1;
+      const custom = IND_FLOW_MAP[lesson.id];
+      assert.ok(custom && custom.length >= 2, `PTSI lesson ${lesson.id} missing bespoke memory-first flow`);
+
+      const resolved = resolveLessonFlow(topic, lesson, ALL_QUESTIONS, custom);
+      const serialized = JSON.stringify(resolved);
+      assert.ok(!serialized.includes('**'), `PTSI flow ${lesson.id} contains raw markdown asterisks`);
+
+      // Validate sorter buckets & sequence steps
+      for (const s of resolved) {
+        if (s.kind === 'flashcard_deck') {
+          flashcardSteps += 1;
+          assert.ok(s.cards.length >= 3, `flashcard_deck ${s.id} should have >= 3 cards`);
+        }
+        if (s.kind === 'sorter') {
+          sorterSteps += 1;
+          const bucketIds = new Set(s.buckets.map((b) => b.id));
+          assert.ok(s.buckets.length >= 2 && s.items.length >= 3, `sorter ${s.id} needs >= 2 buckets and >= 3 items`);
+          for (const it of s.items) {
+            assert.ok(bucketIds.has(it.bucketId), `sorter ${s.id} item references invalid bucket ${it.bucketId}`);
+          }
+        }
+        if (s.kind === 'sequence_order') {
+          sequenceSteps += 1;
+          assert.ok(s.stepsInOrder.length >= 4, `sequence_order ${s.id} should have >= 4 ordered steps`);
+        }
+      }
+
+      if (lesson.kind === 'checkpoint') {
+        assert.ok(
+          resolved.some((s) => s.kind === 'checkpoint_exam'),
+          `PTSI checkpoint ${lesson.id} missing checkpoint_exam step`
+        );
+        assert.ok(
+          resolved.some((s) => s.kind === 'trap' || s.kind === 'sequence_order' || s.kind === 'sorter'),
+          `PTSI checkpoint ${lesson.id} missing warm-up trap/drill before exam`
+        );
+      } else {
+        assert.ok(
+          resolved.some(
+            (s) => s.kind === 'flashcard_deck' || s.kind === 'sorter' || s.kind === 'sequence_order'
+          ),
+          `PTSI lesson ${lesson.id} should include at least one active-recall memory drill`
+        );
+        assert.ok(
+          resolved.some((s) => s.kind === 'viz'),
+          `PTSI lesson ${lesson.id} should include an interactive viz step`
+        );
+        const qIds = resolved
+          .filter((s) => s.kind === 'question')
+          .map((s) => (s.kind === 'question' ? s.questionId : ''));
+        for (const expectedQ of lesson.questionIds) {
+          assert.ok(
+            qIds.includes(expectedQ),
+            `PTSI flow ${lesson.id} dropped question ${expectedQ}`
+          );
+        }
+      }
+    }
+  }
+
+  assert.equal(lessonCount, 39);
+  assert.ok(flashcardSteps >= 12, `expected >= 12 flashcard_deck drills across PTSI (got ${flashcardSteps})`);
+  assert.ok(sorterSteps >= 6, `expected >= 6 sorter drills across PTSI (got ${sorterSteps})`);
+  assert.ok(sequenceSteps >= 6, `expected >= 6 sequence_order drills across PTSI (got ${sequenceSteps})`);
+});
+
+test('Math pattern-first flows cover all 53 lessons with algebra_stepper drills, zero dropped questions or prose leaks', () => {
+  const mathTopics = getTopicsByWorld('math');
+  assert.equal(mathTopics.length, 16);
+
+  let lessonCount = 0;
+  let algebraStepperCount = 0;
+
+  for (const topic of mathTopics) {
+    for (const lesson of topic.lessons) {
+      lessonCount += 1;
+      const custom = MATH_FLOW_MAP[lesson.id];
+      assert.ok(custom && custom.length >= 2, `Math lesson ${lesson.id} missing bespoke flow`);
+
+      const resolved = resolveLessonFlow(topic, lesson, ALL_QUESTIONS, custom);
+      const serialized = JSON.stringify(resolved);
+      assert.ok(!serialized.includes('**'), `Math flow ${lesson.id} contains raw markdown asterisks`);
+
+      for (const s of resolved) {
+        if (s.kind === 'hook') {
+          assert.ok(!s.story.includes('$'), `Math hook ${s.id} prose should use clean Unicode instead of $ delimiters`);
+        }
+        if (s.kind === 'concept') {
+          assert.ok(!s.body.includes('$'), `Math concept ${s.id} body should not contain raw $ delimiters`);
+        }
+        if (s.kind === 'algebra_stepper') {
+          algebraStepperCount += 1;
+          assert.ok(!s.problem.includes('$'), `algebra_stepper ${s.id} problem prose has raw $`);
+          assert.ok(s.stages.length >= 2, `algebra_stepper ${s.id} should have >= 2 stages`);
+          for (const st of s.stages) {
+            assert.ok(st.options.length >= 2, `algebra_stepper ${s.id} stage needs >= 2 options`);
+            assert.ok(
+              st.correctIndex >= 0 && st.correctIndex < st.options.length,
+              `algebra_stepper ${s.id} invalid correctIndex`
+            );
+            assert.ok(!st.prompt.includes('$') && !st.feedbackCorrect.includes('$') && !st.feedbackWrong.includes('$'), `algebra_stepper ${s.id} stage prose has raw $`);
+          }
+        }
+        if (s.kind === 'sorter') {
+          const bucketIds = new Set(s.buckets.map((b) => b.id));
+          assert.ok(s.buckets.length >= 2 && s.items.length >= 3, `Math sorter ${s.id} invalid`);
+          for (const it of s.items) {
+            assert.ok(bucketIds.has(it.bucketId), `Math sorter ${s.id} invalid bucket ${it.bucketId}`);
+          }
+        }
+      }
+
+      if (lesson.kind === 'checkpoint') {
+        assert.ok(
+          resolved.some((s) => s.kind === 'checkpoint_exam'),
+          `Math checkpoint ${lesson.id} missing checkpoint_exam`
+        );
+        assert.ok(
+          resolved.some(
+            (s) => s.kind === 'trap' || s.kind === 'algebra_stepper' || s.kind === 'mini_check' || s.kind === 'compare'
+          ),
+          `Math checkpoint ${lesson.id} missing warm-up step before exam`
+        );
+      } else {
+        assert.ok(
+          resolved.some((s) => s.kind === 'viz'),
+          `Math lesson ${lesson.id} should include interactive viz step`
+        );
+        const qIds = resolved
+          .filter((s) => s.kind === 'question')
+          .map((s) => (s.kind === 'question' ? s.questionId : ''));
+        for (const expectedQ of lesson.questionIds) {
+          assert.ok(
+            qIds.includes(expectedQ),
+            `Math flow ${lesson.id} dropped question ${expectedQ}`
+          );
+        }
+        assert.equal(qIds.length, lesson.questionIds.length, `Math flow ${lesson.id} question count mismatch`);
+      }
+    }
+  }
+
+  assert.equal(lessonCount, 53);
+  assert.ok(
+    algebraStepperCount >= 16,
+    `expected >= 16 algebra_stepper drills across Math (got ${algebraStepperCount})`
+  );
+});
+
+test('Physics IPA inquiry flows cover all 36 lessons with phenomenon_predict drills, zero dropped questions or prose leaks', () => {
+  const physTopics = getTopicsByWorld('physics');
+  assert.equal(physTopics.length, 10);
+
+  let lessonCount = 0;
+  let phenomenonPredictCount = 0;
+
+  for (const topic of physTopics) {
+    for (const lesson of topic.lessons) {
+      lessonCount += 1;
+      const custom = PHYS_FLOW_MAP[lesson.id];
+      assert.ok(custom && custom.length >= 2, `Physics lesson ${lesson.id} missing bespoke flow`);
+
+      const resolved = resolveLessonFlow(topic, lesson, ALL_QUESTIONS, custom);
+      const serialized = JSON.stringify(resolved);
+      assert.ok(!serialized.includes('**'), `Physics flow ${lesson.id} contains raw markdown asterisks`);
+
+      for (const s of resolved) {
+        if (s.kind === 'hook') {
+          assert.ok(!s.story.includes('$'), `Physics hook ${s.id} prose should use clean Unicode instead of $ delimiters`);
+        }
+        if (s.kind === 'concept') {
+          assert.ok(!s.body.includes('$'), `Physics concept ${s.id} body should not contain raw $ delimiters`);
+        }
+        if (s.kind === 'phenomenon_predict') {
+          phenomenonPredictCount += 1;
+          assert.ok(s.options.length >= 2, `phenomenon_predict ${s.id} needs >= 2 options`);
+          assert.ok(
+            s.correctIndex >= 0 && s.correctIndex < s.options.length,
+            `phenomenon_predict ${s.id} invalid correctIndex`
+          );
+          assert.ok(
+            s.phenomenon.trim().length > 20 && s.mechanism.trim().length > 20,
+            `phenomenon_predict ${s.id} requires clear phenomenon & mechanism`
+          );
+          assert.ok(
+            !s.phenomenon.includes('$') && !s.mechanism.includes('$') && !s.question.includes('$'),
+            `phenomenon_predict ${s.id} prose has raw $`
+          );
+        }
+        if (s.kind === 'sorter') {
+          const bucketIds = new Set(s.buckets.map((b) => b.id));
+          assert.ok(s.buckets.length >= 2 && s.items.length >= 3, `Physics sorter ${s.id} invalid`);
+          for (const it of s.items) {
+            assert.ok(bucketIds.has(it.bucketId), `Physics sorter ${s.id} invalid bucket ${it.bucketId}`);
+          }
+        }
+      }
+
+      if (lesson.kind === 'checkpoint') {
+        assert.ok(
+          resolved.some((s) => s.kind === 'checkpoint_exam'),
+          `Physics checkpoint ${lesson.id} missing checkpoint_exam`
+        );
+        assert.ok(
+          resolved.some(
+            (s) => s.kind === 'trap' || s.kind === 'sorter' || s.kind === 'phenomenon_predict' || s.kind === 'compare'
+          ),
+          `Physics checkpoint ${lesson.id} missing warm-up step before exam`
+        );
+      } else {
+        assert.ok(
+          resolved.some((s) => s.kind === 'viz'),
+          `Physics lesson ${lesson.id} should include interactive viz step`
+        );
+        const qIds = resolved
+          .filter((s) => s.kind === 'question')
+          .map((s) => (s.kind === 'question' ? s.questionId : ''));
+        for (const expectedQ of lesson.questionIds) {
+          assert.ok(
+            qIds.includes(expectedQ),
+            `Physics flow ${lesson.id} dropped question ${expectedQ}`
+          );
+        }
+        assert.equal(qIds.length, lesson.questionIds.length, `Physics flow ${lesson.id} question count mismatch`);
+      }
+    }
+  }
+
+  assert.equal(lessonCount, 36);
+  assert.ok(
+    phenomenonPredictCount >= 12,
+    `expected >= 12 phenomenon_predict drills across Physics (got ${phenomenonPredictCount})`
+  );
+});
+
+test('Statistics data-literacy flows cover all 24 lessons with data_detective drills, zero dropped questions or prose leaks', () => {
+  const statsTopics = getTopicsByWorld('stats');
+  assert.equal(statsTopics.length, 6);
+
+  let lessonCount = 0;
+  let dataDetectiveCount = 0;
+
+  for (const topic of statsTopics) {
+    for (const lesson of topic.lessons) {
+      lessonCount += 1;
+      const custom = STAT_FLOW_MAP[lesson.id];
+      assert.ok(custom && custom.length >= 2, `Stats lesson ${lesson.id} missing bespoke flow`);
+
+      const resolved = resolveLessonFlow(topic, lesson, ALL_QUESTIONS, custom);
+      const serialized = JSON.stringify(resolved);
+      assert.ok(!serialized.includes('**'), `Stats flow ${lesson.id} contains raw markdown asterisks`);
+
+      for (const s of resolved) {
+        if (s.kind === 'hook') {
+          assert.ok(!s.story.includes('$'), `Stats hook ${s.id} prose should use clean Unicode instead of $ delimiters`);
+        }
+        if (s.kind === 'concept') {
+          assert.ok(!s.body.includes('$'), `Stats concept ${s.id} body should not contain raw $ delimiters`);
+        }
+        if (s.kind === 'data_detective') {
+          dataDetectiveCount += 1;
+          assert.ok(s.options.length >= 2, `data_detective ${s.id} needs >= 2 options`);
+          assert.ok(
+            s.correctIndex >= 0 && s.correctIndex < s.options.length,
+            `data_detective ${s.id} invalid correctIndex`
+          );
+          assert.ok(
+            s.scenario.trim().length > 15 && s.diagnosis.trim().length > 15,
+            `data_detective ${s.id} requires clear scenario & diagnosis`
+          );
+          assert.ok(
+            !s.scenario.includes('$') && !s.diagnosis.includes('$') && !s.question.includes('$'),
+            `data_detective ${s.id} prose has raw $`
+          );
+        }
+        if (s.kind === 'sorter') {
+          const bucketIds = new Set(s.buckets.map((b) => b.id));
+          assert.ok(s.buckets.length >= 2 && s.items.length >= 3, `Stats sorter ${s.id} invalid`);
+          for (const it of s.items) {
+            assert.ok(bucketIds.has(it.bucketId), `Stats sorter ${s.id} invalid bucket ${it.bucketId}`);
+          }
+        }
+        if (s.kind === 'algebra_stepper') {
+          assert.ok(s.stages.length >= 2, `Stats algebra_stepper ${s.id} needs >= 2 stages`);
+          for (const st of s.stages) {
+            assert.ok(st.options.length >= 2 && st.correctIndex >= 0 && st.correctIndex < st.options.length);
+          }
+        }
+      }
+
+      if (lesson.kind === 'checkpoint') {
+        assert.ok(
+          resolved.some((s) => s.kind === 'checkpoint_exam'),
+          `Stats checkpoint ${lesson.id} missing checkpoint_exam`
+        );
+        assert.ok(
+          resolved.some(
+            (s) => s.kind === 'trap' || s.kind === 'data_detective' || s.kind === 'sorter' || s.kind === 'compare'
+          ),
+          `Stats checkpoint ${lesson.id} missing warm-up step before exam`
+        );
+      } else {
+        assert.ok(
+          resolved.some((s) => s.kind === 'viz'),
+          `Stats lesson ${lesson.id} should include interactive viz step`
+        );
+        const qIds = resolved
+          .filter((s) => s.kind === 'question')
+          .map((s) => (s.kind === 'question' ? s.questionId : ''));
+        for (const expectedQ of lesson.questionIds) {
+          assert.ok(
+            qIds.includes(expectedQ),
+            `Stats flow ${lesson.id} dropped question ${expectedQ}`
+          );
+        }
+        assert.equal(qIds.length, lesson.questionIds.length, `Stats flow ${lesson.id} question count mismatch`);
+      }
+    }
+  }
+
+  assert.equal(lessonCount, 24);
+  assert.ok(
+    dataDetectiveCount >= 6,
+    `expected >= 6 data_detective drills across Stats (got ${dataDetectiveCount})`
+  );
+});
+
+test('English multi-strand flows cover all 36 lessons with evidence_spotter & grammar_repair drills, exact cluePhrase highlights, zero dropped questions', () => {
+  const langTopics = getTopicsByWorld('language');
+  assert.equal(langTopics.length, 9);
+
+  let lessonCount = 0;
+  let evidenceSpotterCount = 0;
+  let grammarRepairCount = 0;
+
+  for (const topic of langTopics) {
+    for (const lesson of topic.lessons) {
+      lessonCount += 1;
+      const custom = LANG_FLOW_MAP[lesson.id];
+      assert.ok(custom && custom.length >= 2, `English lesson ${lesson.id} missing bespoke flow`);
+
+      const resolved = resolveLessonFlow(topic, lesson, ALL_QUESTIONS, custom);
+      const serialized = JSON.stringify(resolved);
+      assert.ok(!serialized.includes('**'), `English flow ${lesson.id} contains raw markdown asterisks`);
+
+      for (const s of resolved) {
+        if (s.kind === 'hook') {
+          assert.ok(!s.story.includes('$'), `English hook ${s.id} prose should use clean Unicode instead of $ delimiters`);
+        }
+        if (s.kind === 'concept') {
+          assert.ok(!s.body.includes('$'), `English concept ${s.id} body should not contain raw $ delimiters`);
+        }
+        if (s.kind === 'evidence_spotter') {
+          evidenceSpotterCount += 1;
+          assert.ok(s.options.length >= 2, `evidence_spotter ${s.id} needs >= 2 options`);
+          assert.ok(
+            s.correctIndex >= 0 && s.correctIndex < s.options.length,
+            `evidence_spotter ${s.id} invalid correctIndex`
+          );
+          assert.ok(
+            s.excerpt.trim().length > 15 && s.cluePhrase.trim().length > 1,
+            `evidence_spotter ${s.id} requires non-empty excerpt & cluePhrase`
+          );
+          assert.ok(
+            s.excerpt.toLowerCase().includes(s.cluePhrase.toLowerCase()),
+            `evidence_spotter ${s.id} cluePhrase "${s.cluePhrase}" not found verbatim in excerpt`
+          );
+        }
+        if (s.kind === 'grammar_repair') {
+          grammarRepairCount += 1;
+          assert.ok(
+            s.originalSentence.trim().length > 5 && s.finalSentence.trim().length > 5,
+            `grammar_repair ${s.id} requires originalSentence and finalSentence`
+          );
+          assert.ok(s.stages.length >= 1, `grammar_repair ${s.id} needs >= 1 stage`);
+          for (const st of s.stages) {
+            assert.ok(st.options.length >= 2, `grammar_repair ${s.id} stage needs >= 2 options`);
+            assert.ok(
+              st.correctIndex >= 0 && st.correctIndex < st.options.length,
+              `grammar_repair ${s.id} invalid correctIndex`
+            );
+          }
+        }
+        if (s.kind === 'sorter') {
+          const bucketIds = new Set(s.buckets.map((b) => b.id));
+          assert.ok(s.buckets.length >= 2 && s.items.length >= 3, `English sorter ${s.id} invalid`);
+          for (const it of s.items) {
+            assert.ok(bucketIds.has(it.bucketId), `English sorter ${s.id} invalid bucket ${it.bucketId}`);
+          }
+        }
+      }
+
+      if (lesson.kind === 'checkpoint') {
+        assert.ok(
+          resolved.some((s) => s.kind === 'checkpoint_exam'),
+          `English checkpoint ${lesson.id} missing checkpoint_exam`
+        );
+        assert.ok(
+          resolved.some(
+            (s) =>
+              s.kind === 'trap' ||
+              s.kind === 'evidence_spotter' ||
+              s.kind === 'grammar_repair' ||
+              s.kind === 'sorter' ||
+              s.kind === 'compare'
+          ),
+          `English checkpoint ${lesson.id} missing warm-up step before exam`
+        );
+      } else {
+        assert.ok(
+          resolved.some((s) => s.kind === 'viz'),
+          `English lesson ${lesson.id} should include interactive viz step`
+        );
+        const qIds = resolved
+          .filter((s) => s.kind === 'question')
+          .map((s) => (s.kind === 'question' ? s.questionId : ''));
+        for (const expectedQ of lesson.questionIds) {
+          assert.ok(
+            qIds.includes(expectedQ),
+            `English flow ${lesson.id} dropped question ${expectedQ}`
+          );
+        }
+        assert.equal(qIds.length, lesson.questionIds.length, `English flow ${lesson.id} question count mismatch`);
+      }
+    }
+  }
+
+  assert.equal(lessonCount, 36);
+  assert.ok(
+    evidenceSpotterCount >= 8,
+    `expected >= 8 evidence_spotter drills across English (got ${evidenceSpotterCount})`
+  );
+  assert.ok(
+    grammarRepairCount >= 5,
+    `expected >= 5 grammar_repair drills across English (got ${grammarRepairCount})`
+  );
+});
+
+
 
 
 

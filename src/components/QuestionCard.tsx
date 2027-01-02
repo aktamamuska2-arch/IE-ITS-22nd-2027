@@ -173,7 +173,7 @@ export function QuestionCard({
     easy: 'Dasar',
     medium: 'Menengah',
     hard: 'Sulit',
-    advanced: 'Lanjut',
+    advanced: 'Sangat Susah',
   }[question.difficulty];
 
   const wrongOptionObj =

@@ -139,7 +139,7 @@ export const STATS_QUESTIONS_A: Question[] = [
       { id: 'd', label: 'Statistik selalu merujuk pada parameter seluruh populasi, sedangkan statistika merujuk pada sampel.', distractorReason: 'Nilai ringkasan populasi disebut parameter, sedangkan statistik adalah ukuran sampel.' },
     ],
     'a',
-    'Menurut Guidebook IE 101 (hlm. 116), statistik adalah angka atau ukuran numerik ringkasan sampel (misalnya rata-rata 84,5 atau tingkat cacat 1,2%), sedangkan statistika adalah ilmu yang mempelajari perencanaan, pengumpulan, analisis, hingga interpretasi data.',
+    'Statistik adalah besaran atau ukuran numerik ringkasan sampel (misalnya rata-rata sampel 84,5 atau persentase cacat 1,2%), sedangkan statistika adalah ilmu yang mempelajari metode perencanaan pengumpulan data, analisis, hingga interpretasi dan penarikan kesimpulan.',
     'conceptual',
     S1
   ),
@@ -157,7 +157,7 @@ export const STATS_QUESTIONS_A: Question[] = [
       { id: 'd', label: 'Berupaya menyesuaikan hasil analisis agar sejalan dengan dugaan awal manajer.', distractorReason: 'Statistika justru bersifat objektif, tidak memihak opini subjektif.' },
     ],
     ['a', 'b', 'c'],
-    'Guidebook hlm. 116–117 menegaskan tiga ciri statistika (angka, objektif, universal) serta aplikasi utamanya di Teknik Sistem dan Industri: SQC, Demand Forecasting, dan Perancangan Eksperimen.',
+    'Tiga ciri utama statistika adalah berbasis angka kuantitatif, bersifat objektif mengikuti bukti data, dan berlaku universal; aplikasi kuncinya di teknik industri meliputi Statistical Quality Control (SQC), Demand Forecasting, dan Perancangan Eksperimen.',
     'conceptual',
     S1
   ),
@@ -322,7 +322,7 @@ export const STATS_QUESTIONS_A: Question[] = [
       { id: 'a', label: 'Fakta Mentah (Data) → Pengolahan Data → Informasi → Keputusan.' },
       { id: 'b', label: 'Informasi → Fakta Mentah → Keputusan → Pengolahan Data.', distractorReason: 'Informasi dihasilkan sesudah fakta mentah diolah.' },
       { id: 'c', label: 'Keputusan → Statistik → Fakta Mentah → Pengolahan.', distractorReason: 'Keputusan yang objektif berawal dari pengumpulan dan pengolahan data.' },
-      { id: 'd', label: 'Fakta Mentah langsung menjadi Keputusan tanpa pengolahan.', distractorReason: 'Guidebook hlm. 120 menegaskan data mentah belum bermakna tanpa diolah terlebih dahulu.' },
+      { id: 'd', label: 'Fakta Mentah langsung menjadi Keputusan tanpa pengolahan.', distractorReason: 'Data mentah belum memiliki konteks dan makna operasional sebelum diproses dan diorganisasikan.' },
     ],
     'a',
     'Data berawal sebagai fakta mentah (angka, simbol, kategori) yang setelah melalui proses pengolahan menghasilkan informasi bermakna untuk mendukung pengambilan keputusan.',
@@ -382,7 +382,7 @@ export const STATS_QUESTIONS_A: Question[] = [
       { id: 'd', label: 'Skala Rasio; seluruh operasi matematika berlaku.', distractorReason: 'Label kategori tidak memiliki nol mutlak maupun jarak konstan.' },
     ],
     'a',
-    'Skala Nominal hanya membedakan kategori tanpa urutan; menurut tabel Groebner/guidebook, hanya frekuensi dan Modus yang sah digunakan.',
+    'Skala Nominal hanya membedakan kategori tanpa tingkatan atau urutan besaran; oleh karena itu, ukuran pemusatan statistik yang sah secara matematis hanyalah frekuensi modus.',
     'conceptual',
     S2
   ),
@@ -601,7 +601,7 @@ export const STATS_QUESTIONS_A: Question[] = [
       { id: 'd', label: 'Snowball Sampling.', distractorReason: 'Tidak mengandalkan rujukan berantai antarresponden.' },
     ],
     'a',
-    'Pemilihan acak sebagian kelompok wilayah (10 dari 38 provinsi) merupakan contoh klasik Cluster Sampling di guidebook (hlm. 125).',
+    'Pemilihan acak terhadap gugus kelompok wilayah (sebagian klaster provinsi) lalu meneliti unit di dalamnya merupakan prinsip dasar Cluster Sampling.',
     'interpretation',
     S3
   ),
@@ -649,7 +649,7 @@ export const STATS_QUESTIONS_A: Question[] = [
     'Taksonomi Non-Probability',
     'medium',
     'Non-Probability Sampling',
-    'Pilih SEMUA metode yang termasuk kategori Non-Probability Sampling menurut Guidebook IE 101:',
+    'Dalam metodologi penarikan sampel industri, pilih SEMUA metode yang tergolong ke dalam Non-Probability Sampling:',
     [
       { id: 'a', label: 'Purposive / Judgement Sampling (berdasarkan pertimbangan kriteria pakar)' },
       { id: 'b', label: 'Quota Sampling (memenuhi target kuota ciri tertentu tanpa pengacakan ketat)' },
@@ -657,7 +657,7 @@ export const STATS_QUESTIONS_A: Question[] = [
       { id: 'd', label: 'Systematic Sampling dengan interval k = N/n dan titik awal acak', distractorReason: 'Systematic Sampling merupakan bagian dari Probability Sampling.' },
     ],
     ['a', 'b', 'c'],
-    'Lima metode non-probability di guidebook adalah Quota, Convenience/Accidental, Purposive/Judgement, Saturation, dan Snowball; Systematic adalah probability sampling.',
+    'Metode non-probability meliputi Quota, Convenience/Accidental, Purposive/Judgement, Saturation, dan Snowball Sampling; sedangkan Systematic Sampling merupakan teknik Probability Sampling.',
     'conceptual',
     S3
   ),
